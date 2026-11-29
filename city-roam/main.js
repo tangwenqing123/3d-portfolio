@@ -241,16 +241,179 @@ timePause.addEventListener('click', () => {
   timePause.textContent = state.dayPaused ? '▶' : '⏸';
 });
 
+// ---- 控制模式（Task 5）：F 第一人称 / P 夜景巡航 / Esc 退出 ----
+const hint = document.getElementById('modeHint');
+const fp = { active: false, keys: {}, dragging: false, lastX: 0, lastY: 0, saved: null, lookEuler: new THREE.Euler(0, 0, 0, 'YXZ') };
+const cruise = { active: false, elapsed: 0, dur: 45, savedTime: 0.5, savedPaused: false, savedCam: null, savedTarget: null, curve: null };
+
+Object.defineProperty(window, '__fpActive', { get: () => fp.active });
+Object.defineProperty(window, '__cruiseActive', { get: () => cruise.active });
+
+const _fwd = new THREE.Vector3(), _right = new THREE.Vector3(), _move = new THREE.Vector3(), _UP = new THREE.Vector3(0, 1, 0);
+
+function blockedAt(x, z) {
+  for (const { box } of state.buildingBoxes) {
+    if (box.max.y < 2.0) continue;
+    if (x > box.min.x - 0.5 && x < box.max.x + 0.5 && z > box.min.z - 0.5 && z < box.max.z + 0.5) return true;
+  }
+  return false;
+}
+
+function enterFP() {
+  if (cruise.active) stopCruise();
+  if (fp.active) return;
+  fp.saved = { cam: camera.position.clone(), target: controls.target.clone() };
+  let px = camera.position.x, pz = camera.position.z;
+  if (blockedAt(px, pz)) {                      // 出生点卡楼：螺旋外推找空位
+    outer: for (let d = 2; d <= 300; d += 2) {
+      for (let a = 0; a < Math.PI * 2; a += Math.PI / 8) {
+        const x = px + Math.cos(a) * d, z = pz + Math.sin(a) * d;
+        if (!blockedAt(x, z)) { px = x; pz = z; break outer; }
+      }
+    }
+  }
+  camera.position.set(px, 1.7, pz);
+  controls.enabled = false;
+  fp.active = true;
+  try {
+    const pl = renderer.domElement.requestPointerLock?.();   // 自动化/无手势环境会拒绝 → 降级拖拽环视
+    if (pl && typeof pl.catch === 'function') pl.catch(() => {});
+  } catch (_) { /* 同上 */ }
+  hint.textContent = '第一人称：WASD 移动 · 鼠标环视（指针锁定失败时按住拖拽） · Esc 退出';
+}
+
+function exitFP() {
+  if (!fp.active) return;
+  if (document.pointerLockElement) document.exitPointerLock?.();
+  fp.active = false;
+  fp.keys = {};
+  camera.position.copy(fp.saved.cam);
+  controls.target.copy(fp.saved.target);
+  controls.enabled = true;
+  controls.update();
+  hint.textContent = '拖拽环视 · 滚轮缩放 · 点击建筑查看信息 · F 第一人称 / P 夜景巡航';
+}
+
+function startCruise() {
+  if (cruise.active) return;
+  if (fp.active) exitFP();
+  cruise.savedTime = state.dayTime;
+  cruise.savedPaused = state.dayPaused;
+  cruise.savedCam = camera.position.clone();
+  cruise.savedTarget = controls.target.clone();
+  if (!cruise.curve) {
+    cruise.curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-310, 55, 340), new THREE.Vector3(-320, 60, 0), new THREE.Vector3(-310, 62, -380),
+      new THREE.Vector3(-140, 95, -620), new THREE.Vector3(320, 150, -560),
+      new THREE.Vector3(760, 230, -430), new THREE.Vector3(950, 200, -40), new THREE.Vector3(640, 150, 280),
+      new THREE.Vector3(120, 80, 430),
+    ], true, 'catmullrom', 0.5);
+  }
+  cruise.elapsed = 0;
+  state.dayPaused = true;                       // 暂停自动昼夜
+  window.__setDayTime(0.02);                    // 强制夜间
+  controls.enabled = false;
+  cruise.active = true;
+  hint.textContent = '夜景巡航中 · 任意键/点击退出';
+}
+
+function stopCruise() {
+  if (!cruise.active) return;
+  cruise.active = false;
+  window.__setDayTime(cruise.savedTime);        // 恢复时段
+  state.dayPaused = cruise.savedPaused;         // 恢复循环
+  timePause.textContent = state.dayPaused ? '▶' : '⏸';
+  camera.position.copy(cruise.savedCam);
+  controls.target.copy(cruise.savedTarget);
+  controls.enabled = true;
+  controls.update();
+  hint.textContent = '拖拽环视 · 滚轮缩放 · 点击建筑查看信息 · F 第一人称 / P 夜景巡航';
+}
+
+window.__enterFP = enterFP;
+window.__exitFP = exitFP;
+window.__startCruise = startCruise;
+window.__stopCruise = stopCruise;
+
+window.addEventListener('keydown', (e) => {
+  if (cruise.active) { if (!e.repeat) stopCruise(); return; }      // 任意键退出巡航
+  if (e.key === 'f' || e.key === 'F') { fp.active ? exitFP() : enterFP(); return; }
+  if (e.key === 'p' || e.key === 'P') { startCruise(); return; }
+  if (e.key === 'Escape') { if (fp.active) exitFP(); return; }
+  fp.keys[e.code] = true;
+});
+window.addEventListener('keyup', (e) => { fp.keys[e.code] = false; });
+
+renderer.domElement.addEventListener('mousedown', (e) => {
+  if (cruise.active) { stopCruise(); return; }
+  if (fp.active && document.pointerLockElement !== renderer.domElement) {
+    fp.dragging = true; fp.lastX = e.clientX; fp.lastY = e.clientY;
+  }
+});
+window.addEventListener('mouseup', () => { fp.dragging = false; });
+window.addEventListener('mousemove', (e) => {
+  if (!fp.active) return;
+  if (document.pointerLockElement === renderer.domElement) {
+    lookBy(e.movementX, e.movementY);
+  } else if (fp.dragging) {
+    lookBy((e.clientX - fp.lastX) * 1.6, (e.clientY - fp.lastY) * 1.6);
+    fp.lastX = e.clientX; fp.lastY = e.clientY;
+  }
+});
+
+function lookBy(dx, dy) {
+  fp.lookEuler.setFromQuaternion(camera.quaternion);
+  fp.lookEuler.y -= dx * 0.0022;
+  fp.lookEuler.x = THREE.MathUtils.clamp(fp.lookEuler.x - dy * 0.0022, -1.45, 1.45);
+  camera.quaternion.setFromEuler(fp.lookEuler);
+}
+
+function updateFP(dtSec) {
+  _move.set(0, 0, 0);
+  camera.getWorldDirection(_fwd); _fwd.y = 0;
+  if (_fwd.lengthSq() < 1e-8) _fwd.set(0, 0, -1); else _fwd.normalize();
+  _right.crossVectors(_fwd, _UP);               // fwd × up = 相机右侧（验证：面朝 -Z 时得 +X）
+  if (fp.keys['KeyW']) _move.add(_fwd);
+  if (fp.keys['KeyS']) _move.sub(_fwd);
+  if (fp.keys['KeyD']) _move.add(_right);
+  if (fp.keys['KeyA']) _move.sub(_right);
+  if (_move.lengthSq() > 0) {
+    _move.normalize().multiplyScalar(6 * dtSec);
+    const p = camera.position;
+    const nx = p.x + _move.x, nz = p.z + _move.z;
+    if (!blockedAt(nx, nz)) { p.x = nx; p.z = nz; }
+    else if (!blockedAt(nx, p.z)) p.x = nx;      // 滑墙：仅 X
+    else if (!blockedAt(p.x, nz)) p.z = nz;      // 滑墙：仅 Z
+  }
+  camera.position.y = 1.7;
+}
+
+function updateCruise(dtSec) {
+  cruise.elapsed += dtSec;
+  const u = (cruise.elapsed / cruise.dur) % 1;
+  const pos = cruise.curve.getPointAt(u);
+  const ahead = cruise.curve.getPointAt((u + 0.02) % 1);
+  camera.position.copy(pos);
+  camera.lookAt(ahead);
+}
+
 // ---- 渲染循环（可见=rAF 全速；后台=1Hz 兜底 + 按需渲染 __renderOnce） ----
 let _last = performance.now();
 let _rafAlive = 0;
 function frame(now) {
-  const dt = Math.min((now - _last) / 1000, 0.1);   // 标签页冻结恢复时防止时间跳变
+  const raw = Math.min((now - _last) / 1000, 2.0);  // 后台兜底帧按真实步长驱动移动/巡航
+  const dt = Math.min(raw, 0.1);                    // 昼夜循环仍钳制，防时间跳变
   _last = now;
   if (!state.dayPaused && !state.cruiseActive) {
     state.dayTime = (state.dayTime + dt / DAY_LEN) % 1;
     applyDayNight();
     syncTimeUI();
+  }
+  if (fp.active) updateFP(raw);
+  if (cruise.active) updateCruise(raw);
+  if (fp.active || cruise.active) {
+    renderer.render(scene, camera);   // 控制模式下直接渲染（OrbitControls 关闭）
+    return;
   }
   controls.update();
   renderer.render(scene, camera);
@@ -260,6 +423,11 @@ setInterval(() => {                                  // 后台兜底：rAF 冻�
   if (performance.now() - _rafAlive > 2000) frame(performance.now());
 }, 1000);
 window.__renderOnce = () => frame(performance.now());
+window.__insideBuilding = (x, z) => blockedAt(x, z);   // 调试读回：与移动共用同一阻挡判定
+window.__camInfo = () => ({
+  pos: camera.position.toArray(),
+  look: camera.getWorldDirection(new THREE.Vector3()).toArray(),
+});
 
 applyDayNight();
 syncTimeUI();
