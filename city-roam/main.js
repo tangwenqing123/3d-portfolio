@@ -17,7 +17,7 @@ document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9db8d0);              // 白昼基调（Task 4 接管）
-scene.fog = new THREE.Fog(0x9db8d0, 1500, 4200);
+scene.fog = new THREE.Fog(0x9db8d0, 1800, 5600);
 
 const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.5, 8000);
 camera.position.set(-1200, 750, 900);
@@ -113,6 +113,11 @@ renderer.domElement.addEventListener('click', (e) => {
 });
 
 window.__pickBuildingAt = (x, y) => pickAt(x, y);
+window.__camSet = (px, py, pz, tx, ty, tz) => {
+  camera.position.set(px, py, pz);
+  controls.target.set(tx, ty, tz);
+  controls.update();
+};
 
 // ---- 加载城市 ----
 const loadBar = document.getElementById('loadBar');
@@ -147,11 +152,11 @@ new GLTFLoader().load(
       .then(r => r.json())
       .then(meta => {
         for (const [name, m] of Object.entries(meta.buildings || {})) state.metaByNode.set(name, m);
-        // 初始镜头：外滩上空看向陆家嘴（-Z 为北）
+        // 初始镜头：西南侧高空俯瞰全城，看向陆家嘴（-Z 为北）
         const box = new THREE.Box3().setFromObject(city);
         const c = box.getCenter(new THREE.Vector3());
         controls.target.copy(c).setY(0);
-        camera.position.set(c.x - 1150, 820, c.z + 760);
+        camera.position.set(c.x - 2100, 1500, c.z + 1900);
         controls.update();
 
         loaderEl.classList.add('hide');
@@ -166,11 +171,98 @@ new GLTFLoader().load(
   },
 );
 
-// ---- 渲染循环 ----
-renderer.setAnimationLoop(() => {
+// ---- 昼夜循环（Task 4）：t∈[0,1)，0=午夜 0.5=正午；唯一时间来源 ----
+const DAY_LEN = 60;                       // 60s/圈
+const skyNight = new THREE.Color(0x0a1226);
+const skyDay = new THREE.Color(0x9db8d0);
+const skyDawn = new THREE.Color(0xe08a4a);
+const _sky = new THREE.Color();
+
+state.dayTime = 0.5;
+state.dayPaused = false;
+state.cruiseActive = false;               // Task 5 占位：巡航期间暂停自动循环
+
+function applyDayNight() {
+  const t = state.dayTime;
+  const elev = Math.sin((t - 0.25) * Math.PI * 2) * 1.0;          // 高度角 [-1,1]，日出=0.25/0.75
+  const az = t * Math.PI * 2;
+  const R = 2000;
+  sun.position.set(Math.cos(az) * R * Math.sqrt(1 - elev * elev), elev * R, Math.sin(az) * R * Math.sqrt(1 - elev * elev));
+  const dayF = THREE.MathUtils.clamp(elev / 0.35, 0, 1);          // 0 夜 → 1 昼
+  const dawnF = THREE.MathUtils.clamp(1 - Math.abs(elev) / 0.18, 0, 1);
+
+  _sky.copy(skyNight).lerp(skyDay, dayF).lerp(skyDawn, dawnF * 0.55);
+  scene.background = _sky;
+  scene.fog.color.copy(_sky);
+
+  sun.intensity = 0.05 + 1.6 * dayF;
+  hemi.intensity = 0.22 + 0.68 * dayF;
+
+  const lampI = 1 - dayF;                                          // 夜间点亮
+  const lamphead = state.matByName.get('lamphead');
+  const glass = state.matByName.get('glass');
+  if (lamphead && 'emissiveIntensity' in lamphead) lamphead.emissiveIntensity = 2.0 * lampI;
+  if (glass && 'emissiveIntensity' in glass) glass.emissiveIntensity = 0.15 + 0.55 * lampI;
+}
+
+window.__setDayTime = (t) => {
+  state.dayTime = ((t % 1) + 1) % 1;
+  applyDayNight();
+  syncTimeUI();
+};
+window.__getDayTime = () => state.dayTime;
+window.__dayState = () => ({
+  sun: sun.intensity,
+  sky: scene.background.getHexString(),
+  fog: scene.fog.color.getHexString(),
+  lamp: state.matByName.get('lamphead')?.emissiveIntensity ?? null,
+  glass: state.matByName.get('glass')?.emissiveIntensity ?? null,
+});
+
+const timeSlider = document.getElementById('timeSlider');
+const timeLabel = document.getElementById('timeLabel');
+const timePause = document.getElementById('timePause');
+
+function clockText(t) {
+  const mins = Math.round(t * 24 * 60) % (24 * 60);
+  return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+}
+function syncTimeUI() {
+  timeSlider.value = String(state.dayTime);
+  timeLabel.textContent = clockText(state.dayTime);
+}
+timeSlider.addEventListener('input', () => {
+  state.dayPaused = true;
+  timePause.textContent = '▶';
+  window.__setDayTime(parseFloat(timeSlider.value));
+});
+timePause.addEventListener('click', () => {
+  state.dayPaused = !state.dayPaused;
+  timePause.textContent = state.dayPaused ? '▶' : '⏸';
+});
+
+// ---- 渲染循环（可见=rAF 全速；后台=1Hz 兜底 + 按需渲染 __renderOnce） ----
+let _last = performance.now();
+let _rafAlive = 0;
+function frame(now) {
+  const dt = Math.min((now - _last) / 1000, 0.1);   // 标签页冻结恢复时防止时间跳变
+  _last = now;
+  if (!state.dayPaused && !state.cruiseActive) {
+    state.dayTime = (state.dayTime + dt / DAY_LEN) % 1;
+    applyDayNight();
+    syncTimeUI();
+  }
   controls.update();
   renderer.render(scene, camera);
-});
+}
+renderer.setAnimationLoop((now) => { _rafAlive = performance.now(); frame(now ?? performance.now()); });
+setInterval(() => {                                  // 后台兜底：rAF 冻结时 1Hz 续渲染
+  if (performance.now() - _rafAlive > 2000) frame(performance.now());
+}, 1000);
+window.__renderOnce = () => frame(performance.now());
+
+applyDayNight();
+syncTimeUI();
 
 window.addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;

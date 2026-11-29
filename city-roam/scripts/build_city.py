@@ -260,19 +260,19 @@ def link_obj(bpy, name, me, mat, location=(0.0, 0.0, 0.0)):
 
 
 def build_building_meshes(bpy, model, mats):
-    """每建筑：底环 z=0 顶环 z=h + 耳裁剪顶盖 + 侧壁。返回 meta dict。"""
+    """每建筑：Blender 原生 Z-up——底环 z=0、顶环 z=h + 耳裁剪顶盖 + 侧壁。返回 meta dict。"""
     meta = {"buildings": {}}
     tris_total = 0
     for b in model["buildings"]:
-        ring = [(p[0], -p[1]) for p in b["footprint"]]  # 城市坐标 (x,y=北) → Blender (X, Z=-y)
+        ring = [(p[0], p[1]) for p in b["footprint"]]   # 城市坐标 (x=东, y=北) → Blender (X, Y)
         h = final_height(b)
         n = len(ring)
         caps = triangulate(ring)
-        verts = [(x, 0.0, z) for (x, z) in ring] + [(x, h, z) for (x, z) in ring]
+        verts = [(x, y, 0.0) for (x, y) in ring] + [(x, y, h) for (x, y) in ring]
         tris = []
-        for (i, j, k) in caps:                       # 顶盖（法线 +Y）
+        for (i, j, k) in caps:                       # 顶盖（法线 +Z）
             tris.append((n + i, n + j, n + k))
-        for (i, j, k) in caps:                       # 底盖（反转，法线 -Y）
+        for (i, j, k) in caps:                       # 底盖（反转，法线 -Z）
             tris.append((i, k, j))
         for i in range(n):                           # 侧壁
             j = (i + 1) % n
@@ -294,24 +294,24 @@ def build_building_meshes(bpy, model, mats):
 
 
 def build_roads(bpy, model, mats):
-    """折线 → 条带 mesh（逐段法线偏移，无斜接；白膜风格可接受），合并为单一节点。"""
+    """折线 → 条带 mesh（XY 平面，z=0.02；逐段法线偏移，无斜接），合并为单一节点。"""
     verts, tris, base = [], [], 0
-    y = 0.02
+    z = 0.02
     for r in model["roads"]:
         cls = r["class"]
         if cls not in RENDER_ROADS:
             continue
         hw = ROAD_WIDTH[cls] / 2.0
-        pts = [(p[0], -p[1]) for p in r["points"]]
+        pts = [(p[0], p[1]) for p in r["points"]]
         for i in range(len(pts) - 1):
-            (x1, z1), (x2, z2) = pts[i], pts[i + 1]
-            dx, dz = x2 - x1, z2 - z1
-            L = math.hypot(dx, dz) or 1.0
-            nx, nz = -dz / L * hw, dx / L * hw
-            verts.extend([(x1 + nx, y, z1 + nz), (x1 - nx, y, z1 - nz),
-                          (x2 + nx, y, z2 + nz), (x2 - nx, y, z2 - nz)])
+            (x1, y1), (x2, y2) = pts[i], pts[i + 1]
+            dx, dy = x2 - x1, y2 - y1
+            L = math.hypot(dx, dy) or 1.0
+            nx, ny = -dy / L * hw, dx / L * hw
+            verts.extend([(x1 + nx, y1 + ny, z), (x1 - nx, y1 - ny, z),
+                          (x2 + nx, y2 + ny, z), (x2 - nx, y2 - ny, z)])
             a, b_, c, d = base, base + 1, base + 2, base + 3
-            tris.extend([(a, c, d), (a, d, b_)])
+            tris.extend([(a, d, c), (a, b_, d)])   # +Z 朝上
             base += 4
     me = mesh_from_tris(bpy, "roads", verts, tris)
     link_obj(bpy, "roads", me, mats["road"])
@@ -321,11 +321,11 @@ def build_roads(bpy, model, mats):
 def build_water(bpy, model, mats):
     tris_total = 0
     verts, tris, base = [], [], 0
-    y = 0.05
+    z = 0.05
     for w in model["water"]:
-        ring = [(p[0], -p[1]) for p in w["outer"]]
+        ring = [(p[0], p[1]) for p in w["outer"]]
         caps = triangulate(ring)
-        for (x, z) in ring:
+        for (x, y) in ring:
             verts.append((x, y, z))
         for (i, j, k) in caps:
             tris.append((base + i, base + j, base + k))
@@ -339,10 +339,11 @@ def build_water(bpy, model, mats):
 def build_ground(bpy, model, mats):
     s, w, n, e = model["meta"]["bbox"]
     lat0 = (s + n) / 2.0
-    W = (n - s) * 110540.0 * 1.15      # 出图 15% 余量
-    D = (e - w) * 111320.0 * math.cos(math.radians(lat0)) * 1.15
-    verts = [(-W / 2, 0, -D / 2), (-W / 2, 0, D / 2), (W / 2, 0, D / 2), (W / 2, 0, -D / 2)]
-    me = mesh_from_tris(bpy, "ground", verts, [(0, 1, 2), (0, 2, 3)])
+    # X 轴=东西（Δlon），Y 轴=南北（Δlat），各留 15% 余量；Z=0 水平面
+    W = (e - w) * 111320.0 * math.cos(math.radians(lat0)) * 1.15   # X 跨度
+    D = (n - s) * 110540.0 * 1.15                                   # Y 跨度
+    verts = [(-W / 2, -D / 2, 0), (-W / 2, D / 2, 0), (W / 2, D / 2, 0), (W / 2, -D / 2, 0)]
+    me = mesh_from_tris(bpy, "ground", verts, [(0, 2, 1), (0, 3, 2)])   # +Z 朝上
     link_obj(bpy, "ground", me, mats["road"])
     return 2
 
@@ -356,7 +357,7 @@ def build_lamps(bpy, model, mats):
         bmesh.ops.create_cone(bm, cap_ends=True, segments=segments,
                               radius1=r, radius2=r, depth=depth)
         for v in bm.verts:
-            v.co.y += depth / 2.0     # 原点移到杆底
+            v.co.z += depth / 2.0     # 原点移到杆底（Blender Z-up）
         me = bpy.data.meshes.new(name)
         bm.to_mesh(me)
         bm.free()
@@ -376,25 +377,25 @@ def build_lamps(bpy, model, mats):
         if r["class"] not in LAMP_CLASSES:
             continue
         hw = ROAD_WIDTH[r["class"]] / 2.0 + 1.0
-        pts = [(p[0], -p[1]) for p in r["points"]]
+        pts = [(p[0], p[1]) for p in r["points"]]
         acc, side = 0.0, 1.0
         for i in range(len(pts) - 1):
-            (x1, z1), (x2, z2) = pts[i], pts[i + 1]
-            seg = math.hypot(x2 - x1, z2 - z1)
+            (x1, y1), (x2, y2) = pts[i], pts[i + 1]
+            seg = math.hypot(x2 - x1, y2 - y1)
             if seg < 1e-6:
                 continue
-            dx, dz = (x2 - x1) / seg, (z2 - z1) / seg
-            nx, nz = -dz, dx
+            dx, dy = (x2 - x1) / seg, (y2 - y1) / seg
+            nx, ny = -dy, dx
             # 每段按全局弧长相位取点，保证跨段 30m 均匀
             start_phase = acc % LAMP_SPACING
             t = (LAMP_SPACING - start_phase) if start_phase > 0 else 0.0
             while t <= seg:
-                x, z = x1 + dx * t + nx * hw * side, z1 + dz * t + nz * hw * side
+                x, y = x1 + dx * t + nx * hw * side, y1 + dy * t + ny * hw * side
                 ob = bpy.data.objects.new("lamp", pole_me)
-                ob.location = (x, 0.0, z)
+                ob.location = (x, y, 0.0)
                 bpy.context.scene.collection.objects.link(ob)
                 ob2 = bpy.data.objects.new("lamp", head_me)
-                ob2.location = (x, LAMP_POLE_H, z)
+                ob2.location = (x, y, LAMP_POLE_H)
                 bpy.context.scene.collection.objects.link(ob2)
                 count += 1
                 side = -side
@@ -432,6 +433,16 @@ def run_build(args):
 
     lamp_count = build_lamps(bpy, model, mats)
     print(f"[build] 路灯 {lamp_count} 盏")
+
+    # 取向探针：最高建筑必须 Z 轴最长（Blender Z-up；否则 glTF 导出后城市侧躺）
+    tallest = max(model["buildings"], key=final_height)
+    ob = bpy.data.objects.get(f"bld_{tallest['id']}")
+    dims = tuple(round(d, 1) for d in ob.dimensions) if ob else None
+    orient_ok = bool(ob) and ob.dimensions.z > ob.dimensions.x and ob.dimensions.z > ob.dimensions.y
+    print(f"[build] 取向探针: 最高建筑 bld_{tallest['id']} 维度(X,Y,Z)={dims} → {'OK' if orient_ok else '错误：高度不在 Z 轴！'}")
+    if not orient_ok:
+        print("校验失败: 城市取向错误（高度轴不在 Z）")
+        sys.exit(1)
 
     meta["generatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with open(args.meta, "w", encoding="utf-8") as f:
