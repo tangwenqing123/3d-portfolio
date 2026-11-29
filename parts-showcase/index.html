@@ -68,6 +68,25 @@
   #bar { width: 220px; height: 3px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
   #bar div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2));
     transition: width .3s; }
+
+  /* 数字孪生面板 + 重置 */
+  #panel { position: fixed; right: 26px; bottom: 60px; z-index: 11; width: 268px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    backdrop-filter: blur(8px); padding: 12px 14px; }
+  #panel .ptitle { font-size: 12px; color: var(--accent2); letter-spacing: 2px; margin-bottom: 8px; }
+  .prow { display: flex; align-items: center; gap: 8px; padding: 3px 4px; font-size: 11.5px; }
+  .prow.fault { background: rgba(224,90,58,0.14); border-radius: 4px; }
+  .pname { width: 76px; color: var(--txt); white-space: nowrap; }
+  .pbar { flex: 1; height: 6px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
+  .pfill { height: 100%; width: 40%; background: #4f8ef7; border-radius: 3px; transition: width .3s; }
+  .pval { width: 56px; text-align: right; color: var(--dim); }
+  .pstat { width: 32px; text-align: right; color: var(--dim); }
+  .prow.fault .pstat { color: #e05a3a; font-weight: 600; }
+  #panelOffline { font-size: 12px; color: var(--dim); padding: 4px 0 2px; }
+  #btnReset { position: fixed; left: 26px; bottom: 16px; z-index: 12; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); color: var(--txt);
+    border-radius: 18px; padding: 7px 18px; font-size: 12.5px; backdrop-filter: blur(6px); }
+  #btnReset:hover { border-color: var(--accent); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -95,6 +114,13 @@
   <div class="sec">传感器</div>
   <div id="sbSensors">传感器: 加载中…</div>
 </div>
+
+<div id="panel">
+  <div class="ptitle">数字孪生 · 温度监控</div>
+  <div id="panelRows"></div>
+  <div id="panelOffline" style="display:none">⚠ 传感器离线（数据文件缺失），模拟未启动</div>
+</div>
+<button id="btnReset">↺ 重置模拟</button>
 
 <div id="loader">
   <div class="ring"></div>
@@ -313,6 +339,15 @@ async function build() {
     document.getElementById('barFill').style.width = (done / N * 100) + '%';
     document.getElementById('loadText').textContent = `加载零件 ${done}/${N} · ${p.name_zh}`;
   }
+
+  // 传感器基线加载（失败降级为离线模式，Phase 1 功能不受影响）
+  // 时间戳查询参数: 绕过静态服务器无 Cache-Control 时的启发式缓存
+  let sensors = null;
+  try {
+    const res = await fetch('./assets/sensors.json?v=' + Date.now());
+    if (res.ok) sensors = await res.json();
+  } catch (e) { sensors = null; }
+  initTwin(sensors);
 }
 
 /* ---- 爆炸拆解（多 shell 零件） ---- */
@@ -389,6 +424,153 @@ function toggleWireframe(i) {
   return on;
 }
 
+/* ---- 数字孪生模拟（温度漂移 / 故障预警 / 重置） ---- */
+const HOT_LINE = 70;
+const INJECT_INTERVAL = 5000, FAULT_RAMP = 3000, FAULT_HOLD = 12000, FAULT_FALL = 3000, RESET_COOLDOWN = 8000;
+const twin = [];                 // 每零件孪生状态（sensors.json 基线 + 运行时）
+let sensorsData = null;          // null = 传感器离线（降级运行）
+let nextInjectAt = Infinity, cooldownUntil = 0, lastPanelAt = 0;
+const warningSprites = [];       // ⚠ sprite 复用池（每零件至多一个，禁止每帧新建）
+const HEAT_RED = new THREE.Color(0xd23b2e);
+const _v3 = new THREE.Vector3();
+
+function initTwin(data) {
+  sensorsData = data;
+  const offlineEl = document.getElementById('panelOffline');
+  if (!data) {
+    if (offlineEl) offlineEl.style.display = 'block';
+    document.getElementById('panelRows').innerHTML = '';
+    return;
+  }
+  if (offlineEl) offlineEl.style.display = 'none';
+  const byId = new Map(data.parts.map(p => [p.id, p]));
+  partEntries.forEach((e, i) => {
+    const s = byId.get(e.meta.id);
+    twin[i] = s ? { ...s, temp: s.baseTemp, vib: s.vibBase, tempNormal: s.baseTemp,
+      faulted: false, faultStart: 0, faultPeak: 0, phase: Math.random() * Math.PI * 2 } : null;
+  });
+  document.getElementById('panelRows').innerHTML = twin.map((t, i) => t ? `
+    <div class="prow" id="prow-${i}">
+      <span class="pname">${partEntries[i].meta.name_zh}</span>
+      <div class="pbar"><div class="pfill" id="pfill-${i}"></div></div>
+      <span class="pval" id="pval-${i}">--</span>
+      <span class="pstat" id="pstat-${i}">正常</span>
+    </div>` : '').join('');
+  nextInjectAt = performance.now() + INJECT_INTERVAL;
+  refreshPanel();
+}
+
+function injectFault(i) {
+  const t = twin[i];
+  if (!t || t.faulted) return;
+  t.faulted = true;
+  t.faultStart = performance.now();
+  t.faultPeak = 85 + Math.random() * 10;          // 3s 内升至 85~95°C
+}
+
+function resetTwin() {
+  cooldownUntil = performance.now() + RESET_COOLDOWN;   // 重置后 8s 故障冷却
+  nextInjectAt = cooldownUntil + INJECT_INTERVAL;
+  for (let i = 0; i < twin.length; i++) {
+    const t = twin[i];
+    if (!t) continue;
+    t.faulted = false;
+    t.temp = t.tempNormal = t.baseTemp;
+    t.vib = t.vibBase;
+    partEntries[i].mat.color.copy(partEntries[i].baseColor);
+    const sp = warningSprites[i];
+    if (sp) sp.visible = false;
+  }
+  refreshPanel();
+}
+
+function getWarningSprite(i) {
+  if (warningSprites[i]) return warningSprites[i];
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.beginPath(); g.moveTo(64, 10); g.lineTo(118, 110); g.lineTo(10, 110); g.closePath();
+  g.fillStyle = '#f7b84f'; g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 5; g.stroke();
+  g.fillStyle = '#1a1a1a'; g.font = 'bold 58px sans-serif'; g.textAlign = 'center';
+  g.fillText('!', 64, 100);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.scale.set(0.42, 0.42, 1);
+  sp.visible = false;
+  scene.add(sp);
+  warningSprites[i] = sp;
+  return sp;
+}
+
+function twinTick(now) {
+  for (let i = 0; i < partEntries.length; i++) {
+    const t = twin[i];
+    if (!t) continue;
+    if (t.faulted) {                                   // 故障生命周期: 3s 升温 → 保持 12s → 3s 回落
+      const ft = now - t.faultStart;
+      if (ft < FAULT_RAMP) t.temp = t.tempNormal + (t.faultPeak - t.tempNormal) * (ft / FAULT_RAMP);
+      else if (ft < FAULT_HOLD) t.temp = t.faultPeak;
+      else if (ft < FAULT_HOLD + FAULT_FALL) t.temp = t.faultPeak - (t.faultPeak - t.tempNormal) * ((ft - FAULT_HOLD) / FAULT_FALL);
+      else { t.faulted = false; t.temp = t.tempNormal; }
+      t.vib = t.vibBase + (t.vibSpike - t.vibBase) * Math.min(1, ft / FAULT_RAMP);
+    } else {                                           // 常态: 基线 + 正弦漂移 + 轻噪声
+      const tt = now / 1000;
+      t.tempNormal = t.baseTemp + t.tempAmp * Math.sin(2 * Math.PI * tt / t.tempPeriod + t.phase) + (Math.random() - 0.5);
+      t.temp = t.tempNormal;
+      t.vib = t.vibBase;
+    }
+    // 热色（color 通道）—— 悬停高亮占用 emissive 通道，互不覆盖
+    const heat = Math.max(0, Math.min(1, (t.temp - HOT_LINE) / 25));
+    partEntries[i].mat.color.copy(partEntries[i].baseColor).lerp(HEAT_RED, heat * 0.85);
+    const sp = getWarningSprite(i);
+    sp.visible = t.faulted;
+    if (t.faulted) {
+      partEntries[i].holder.getWorldPosition(_v3);
+      sp.position.set(_v3.x, _v3.y + 1.25, _v3.z);
+      sp.material.opacity = (now % 1000) < 500 ? 1 : 0.12;   // 1Hz 闪烁
+    }
+  }
+  if (now >= nextInjectAt && now >= cooldownUntil) {       // 每 5s 随机故障（不叠加）
+    const cands = twin.map((t, i) => (t && !t.faulted) ? i : -1).filter(i => i >= 0);
+    if (cands.length) injectFault(cands[Math.floor(Math.random() * cands.length)]);
+    nextInjectAt = now + INJECT_INTERVAL;
+  }
+  if (now - lastPanelAt > 400) {                           // 面板/侧边栏节流刷新
+    lastPanelAt = now;
+    refreshPanel();
+    refreshSidebarSensors();
+  }
+}
+
+function refreshPanel() {
+  for (let i = 0; i < twin.length; i++) {
+    const t = twin[i];
+    if (!t) continue;
+    const fill = document.getElementById('pfill-' + i);
+    if (!fill) continue;
+    fill.style.width = Math.min(100, t.temp) + '%';
+    fill.style.background = t.temp > HOT_LINE ? '#e05a3a' : '#4f8ef7';
+    document.getElementById('pval-' + i).textContent = t.temp.toFixed(1) + '°C';
+    const st = document.getElementById('pstat-' + i);
+    const row = document.getElementById('prow-' + i);
+    if (t.faulted) { st.textContent = '故障'; row.classList.add('fault'); }
+    else if (t.temp > HOT_LINE) { st.textContent = '预警'; row.classList.remove('fault'); }
+    else { st.textContent = '正常'; row.classList.remove('fault'); }
+  }
+}
+
+function refreshSidebarSensors() {
+  if (sidebarOpenIndex < 0 || !twin[sidebarOpenIndex]) return;
+  const t = twin[sidebarOpenIndex];
+  const st = t.faulted ? '故障' : (t.temp > HOT_LINE ? '预警' : '正常');
+  document.getElementById('sbSensors').textContent =
+    `温度 ${t.temp.toFixed(1)}°C · 振动 ${t.vib.toFixed(1)} mm/s · ${st}`;
+}
+
+document.getElementById('btnReset').onclick = () => resetTwin();
+
 /* ------------------------------------------------ 拾取交互（悬停高亮 + 点击详情） */
 const ray = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
@@ -463,7 +645,7 @@ document.getElementById('sbClose').onclick = () => {
 };
 
 addEventListener('click', ev => {
-  if (ev.target.closest('#sidebar,#badge,#hint')) return;
+  if (ev.target.closest('#sidebar,#panel,#btnReset,#badge,#hint')) return;
   mouse.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(mouse, camera);
   const hit = ray.intersectObjects(pickables, false)[0];
@@ -504,6 +686,7 @@ function frame() {          // 单帧更新（rAF 驱动；验收环境可手动
     });
     e.label.position.y = 0.32 + Math.sin(t * 1.4 + e.holder.position.x * 2.1) * 0.02;
   }
+  if (sensorsData) twinTick(now);
   controls.update();
   renderer.render(scene, camera);
 }
@@ -539,6 +722,7 @@ function pickAt(x, y) {
 // 验收桥: 暴露最小状态/控制面给自动化断言（Task 3-6 使用）
 window.__showcase = { partEntries, setExploded, renderer, camera, screenPosOf, pickAt,
   applyExplode, toggleWireframe, frame,   // frame: 单帧步进（rAF 暂停环境下替代驱动）
+  resetTwin, injectFault, twin, warningSprites,
   renderOnce: () => { controls.update(); renderer.render(scene, camera); } };
 
 build().then(() => {
