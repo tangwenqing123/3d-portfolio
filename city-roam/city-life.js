@@ -75,12 +75,12 @@ function offsetPolyline(pts, off) {
   return n;
 }
 
-// 子路径 → 可采样路径 {v2 点列, cum 累计弧长, total}
-function toPath(pts) {
+// 子路径 → 可采样路径 {v2 点列, cum 累计弧长, total, cls 道路等级}
+function toPath(pts, cls) {
   const v = pts.map(p => new THREE.Vector2(p[0], p[1]));
   const cum = [0];
   for (let i = 1; i < v.length; i++) cum.push(cum[i - 1] + v[i].distanceTo(v[i - 1]));
-  return { v, cum, total: cum[cum.length - 1] };
+  return { v, cum, total: cum[cum.length - 1], cls };
 }
 
 function pointAt(path, dist, out) {
@@ -108,13 +108,20 @@ export function startCityLife(roads, buildingBoxes, scene) {
       if (sub.length < 2) continue;
       if (CAR_CLASSES.includes(cls)) {
         const lane = Math.max(w / 2 - 1.1, 1.0);
-        carPaths.push(toPath(offsetPolyline(sub, lane)));
-        carPaths.push(toPath(offsetPolyline(sub, -lane)));
+        // 终审修复补充：剔除检测必须针对偏移后的车道线本身（中线干净≠车道干净）
+        for (const off of [lane, -lane]) {
+          for (const laneSub of splitPaths(offsetPolyline(sub, off), buildingBoxes)) {
+            if (laneSub.length >= 2) carPaths.push(toPath(laneSub, cls));
+          }
+        }
       }
       if (PED_CLASSES.includes(cls)) {
         const sw = w / 2 + 1.2;
-        pedPaths.push(toPath(offsetPolyline(sub, sw)));
-        pedPaths.push(toPath(offsetPolyline(sub, -sw)));
+        for (const off of [sw, -sw]) {
+          for (const pedSub of splitPaths(offsetPolyline(sub, off), buildingBoxes)) {
+            if (pedSub.length >= 2) pedPaths.push(toPath(pedSub, cls));
+          }
+        }
       }
     }
   }
@@ -129,7 +136,7 @@ export function startCityLife(roads, buildingBoxes, scene) {
     color: 0x202830, roughness: 0.4, metalness: 0.3,
     emissive: 0xfff2c8, emissiveIntensity: 1.6,
   });
-  const carCount = Math.max(80, Math.min(260, Math.round(carLaneTotal / 1000 * 2.2 * 1000 / 100)));
+  const carCount = Math.max(80, Math.min(260, Math.round(carLaneTotal / 1000 * 2.2)));
   state.carCount = carCount;
   state.cars = new THREE.InstancedMesh(carGeometry(), state.dayMat, carCount);
   state.cars.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -141,7 +148,7 @@ export function startCityLife(roads, buildingBoxes, scene) {
     const dir = Math.random() < 0.5 ? 1 : -1;
     state.carStates.push({
       path, dist: Math.random() * path.total, dir,
-      speed: (SPEED[Object.keys(SPEED)[Math.floor(Math.random() * 4)]] ?? 8) * (0.85 + Math.random() * 0.3),
+      speed: (SPEED[path.cls] ?? 8) * (0.85 + Math.random() * 0.3),   // 终审 #3：按所绑道路等级限速
     });
     dummy.position.set(0, -50, 0); dummy.updateMatrix();
     state.cars.setMatrixAt(i, dummy.matrix);
@@ -193,7 +200,8 @@ export function updateCityLife(dt) {
     st.dist += st.speed * dt;
     pointAt(st.path, st.dist * st.dir, state._v2);
     dummy.position.set(state._v2.x, 0.02, state._v2.y);
-    dummy.lookAt(state._v2.x + (state._v2.x - state._v1.x) * st.dir * 10, 0.02, state._v2.y + (state._v2.y - state._v1.y) * st.dir * 10);
+    // 终审 #2：lookAt 使 +Z 指向目标（车头=+Z）；不得再乘 dir，否则对向车道全部倒行
+    dummy.lookAt(state._v2.x + (state._v2.x - state._v1.x) * 10, 0.02, state._v2.y + (state._v2.y - state._v1.y) * 10);
     dummy.updateMatrix();
     state.cars.setMatrixAt(i, dummy.matrix);
   }

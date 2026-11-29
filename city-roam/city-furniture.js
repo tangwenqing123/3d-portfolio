@@ -78,7 +78,8 @@ function pushCrosswalk(geos, cross, along, across, roadW) {
   const dirC = new THREE.Vector3(across[0], 0, -across[1]).normalize();
   const lanes = Math.max(3, Math.round((roadW * 0.82) / 1.1));
   for (let k = 0; k < lanes; k++) {
-    const bar = new THREE.BoxGeometry(2.3, 0.03, 0.55);
+    // 终审 #4：局部 Z 对齐车行方向 → 长边 2.3m 必须在 Z（沿 dirL），0.55 宽在堆叠轴
+    const bar = new THREE.BoxGeometry(0.55, 0.03, 2.3);
     const offC = (k - (lanes - 1) / 2) * 1.15;
     const m = new THREE.Matrix4()
       .makeRotationY(Math.atan2(dirL.x, dirL.z))

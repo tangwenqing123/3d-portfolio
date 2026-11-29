@@ -22,6 +22,19 @@ RENDER_ROADS = ("trunk", "primary", "secondary", "tertiary")
 LAMP_CLASSES = ("trunk", "primary", "secondary")
 LAMP_SPACING = 30.0
 MATERIALS = ("glass", "concrete", "road", "water", "pole", "lamphead", "ground", "grass", "roofcap")
+
+
+# ---------------------------------------------------------------------------
+# 纯函数：侧壁 UV（窗距 3m；闭合面接缝取周长值；极小楼 clamp 每向 ≥1 窗）
+# ---------------------------------------------------------------------------
+def face_side_uv(ring_id, z, cum, n, h, closing_zero_corner):
+    """单 loop 的侧壁 UV。closing_zero_corner: 该 loop 属于闭合面且 ring_id==0。"""
+    per = cum[n]
+    u = cum[n] if (closing_zero_corner and ring_id == 0) else cum[ring_id]
+    # 每向窗数 clamp ≥1（plan Review Focus #2）：周长/高不足 3m 时整面归一为一窗
+    u_out = (u / 3.0) if per >= 3.0 else (u / per)
+    v_out = (z / 3.0) if h >= 3.0 else (z / h)
+    return (u_out, v_out)
 MAX_TRIS = 3_000_000
 MAX_GLB_MB = 20.0
 LAMP_POLE_R, LAMP_POLE_H, LAMP_HEAD_R = 0.12, 6.0, 0.35
@@ -290,21 +303,24 @@ def build_building_meshes(bpy, model, mats):
         for pi, poly in enumerate(me.polygons):
             poly.material_index = 1 if pi < n_cap_faces else 0
 
-        # UV（窗距 3m）：顶/底盖平面投影；侧面 u=周长累计/3, v=高度/3
+        # UV（窗距 3m）：顶/底盖平面投影；侧面走 face_side_uv（闭合面接缝/clamp 修复）
         uv = me.uv_layers.new(name="UVMap")
         cum = [0.0]
         for i in range(1, n):
             cum.append(cum[-1] + math.dist(ring[i], ring[i - 1]))
-        cum.append(cum[-1] + math.dist(ring[0], ring[n - 1]))   # ring[0] 闭合处
+        cum.append(cum[-1] + math.dist(ring[0], ring[n - 1]))   # ring[0] 闭合处 = cum[n]
         for pi, poly in enumerate(me.polygons):
             is_cap = pi < n_cap_faces
+            ring_ids = [me.loops[li].vertex_index % n for li in poly.loop_indices]
+            closing = (0 in ring_ids) and ((n - 1) in ring_ids)
             for li in poly.loop_indices:
                 vi = me.loops[li].vertex_index
                 x, y, z = verts[vi]
                 if is_cap:
                     uv.data[li].uv = (x / 3.0, y / 3.0)
                 else:
-                    uv.data[li].uv = (cum[vi % n] / 3.0, z / 3.0)
+                    ri = vi % n
+                    uv.data[li].uv = face_side_uv(ri, z, cum, n, h, closing and ri == 0)
 
         link_obj(bpy, name, me, None)
         meta["buildings"][name] = {
@@ -533,7 +549,30 @@ def main():
     ap.add_argument("--out", default=os.path.join(assets, "city.glb"))
     ap.add_argument("--meta", default=os.path.join(assets, "city_meta.json"))
     ap.add_argument("--check", action="store_true", help="仅校验已生成的 glb+meta（无需 Blender 依赖）")
+    ap.add_argument("--uvtest", action="store_true", help="侧壁 UV 纯函数回归锁（无需 Blender）")
     args = ap.parse_args(argv)
+
+    if args.uvtest:
+        # 终审 Critical#1 回归锁：闭合面接缝 ring[0] 角点必须取周长 cum[n]
+        cum = [0.0, 20.0, 40.0, 60.0, 80.0]
+        u = face_side_uv(0, 30.0, cum, 4, 30.0, True)[0]
+        assert abs(u - 80.0 / 3) < 1e-9, f"闭合角 u={u:.3f}, 期望 {80/3:.3f}"
+        u = face_side_uv(3, 30.0, cum, 4, 30.0, True)[0]
+        assert abs(u - 60.0 / 3) < 1e-9
+        u = face_side_uv(1, 30.0, cum, 4, 30.0, False)[0]
+        assert abs(u - 20.0 / 3) < 1e-9
+        # Review Focus #2 回归锁：极小楼（周长 1.5m、高 1m）——整环/全高归一为 ≥1 窗
+        cum3 = [0.0, 0.5, 1.0, 1.5]
+        u_end = face_side_uv(0, 0.5, cum3, 3, 1.0, True)     # 闭合面 ring0 角：u=周长/周长=1
+        assert abs(u_end[0] - 1.0) < 1e-9, f"tiny u 端点: {u_end}"
+        u_mid = face_side_uv(1, 0.5, cum3, 3, 1.0, False)
+        assert 0.0 < u_mid[0] < 1.0, f"tiny u 中段越界: {u_mid}"
+        v_top = face_side_uv(1, 1.0, cum3, 3, 1.0, False)    # 楼顶 v=1（全高恰一窗）
+        assert abs(v_top[1] - 1.0) < 1e-9, f"tiny v top: {v_top}"
+        uv = face_side_uv(1, 2.0, cum, 4, 2.0, False)        # 低楼（h2<3）：楼顶 v=1
+        assert abs(uv[1] - 1.0) < 1e-9, f"低楼 v clamp 失效: {uv}"
+        print("uvtest: PASS")
+        sys.exit(0)
 
     if args.check:
         ok, errors, report = check(args.out, args.meta, args.in_)
