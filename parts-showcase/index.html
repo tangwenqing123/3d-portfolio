@@ -30,24 +30,31 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 7px 18px; }
   #hint i { font-style: normal; color: var(--accent); margin: 0 3px; }
 
-  /* 信息面板 */
-  #info { position: fixed; right: 26px; bottom: 60px; z-index: 12; width: 288px;
+  /* 详情侧边栏（取代 Phase 1 信息卡） */
+  #sidebar { position: fixed; left: 26px; top: 50%; z-index: 12; width: 300px;
+    max-height: 76vh; overflow-y: auto;
     background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
     backdrop-filter: blur(10px); padding: 18px 20px; display: none;
     box-shadow: 0 12px 40px rgba(0,0,0,.45); }
-  #info.show { display: block; animation: slide .25s ease; }
-  @keyframes slide { from { opacity: 0; transform: translateY(12px);} to { opacity: 1; transform: none;} }
-  #info h2 { font-size: 19px; margin-bottom: 2px; }
-  #info .en { font-size: 12px; color: var(--dim); margin-bottom: 12px; }
-  #info .row { display: flex; justify-content: space-between; font-size: 12.5px;
+  #sidebar.show { display: block; animation: slideIn .25s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-50%) translateX(-16px);}
+    to { opacity: 1; transform: translateY(-50%); } }
+  #sidebar { transform: translateY(-50%); }
+  #sidebar h2 { font-size: 19px; margin-bottom: 2px; }
+  #sidebar .en { font-size: 12px; color: var(--dim); margin-bottom: 12px; }
+  #sidebar .row { display: flex; justify-content: space-between; font-size: 12.5px;
     padding: 7px 0; border-top: 1px dashed var(--line); }
-  #info .row span:first-child { color: var(--dim); }
-  #info .row span:last-child { color: var(--txt); font-weight: 500; }
-  #info .cat { display: inline-block; font-size: 11px; color: var(--accent);
+  #sidebar .row span:first-child { color: var(--dim); }
+  #sidebar .row span:last-child { color: var(--txt); font-weight: 500; text-align: right; }
+  #sidebar .cat { display: inline-block; font-size: 11px; color: var(--accent);
     border: 1px solid rgba(79,142,247,.4); border-radius: 4px; padding: 2px 8px; margin-bottom: 10px; }
-  #infoClose { position: absolute; top: 10px; right: 12px; cursor: pointer; color: var(--dim);
+  #sidebar .sec { font-size: 11px; color: var(--accent2); letter-spacing: 2px; margin: 12px 0 6px; }
+  #sbShellList .shell-row { display: flex; justify-content: space-between;
+    font-size: 11.5px; color: var(--dim); padding: 3px 0; }
+  #sbSensors { font-size: 12.5px; color: var(--txt); }
+  #sbClose { position: absolute; top: 10px; right: 12px; cursor: pointer; color: var(--dim);
     font-size: 15px; background: none; border: none; }
-  #infoClose:hover { color: var(--txt); }
+  #sbClose:hover { color: var(--txt); }
 
   /* 加载层 */
   #loader { position: fixed; inset: 0; z-index: 50; background: var(--bg);
@@ -73,15 +80,19 @@
 <div id="badge">数据源 · <b>参数化 CAD 模型 v1</b>（格式对标 ABC Dataset）</div>
 <div id="hint"><i>拖拽</i>旋转视角 · <i>滚轮</i>缩放 · <i>悬停</i>高亮 · <i>点击</i>查看零件详情</div>
 
-<div id="info">
-  <button id="infoClose">✕</button>
-  <h2 id="iName">—</h2>
-  <div class="en" id="iEn">—</div>
-  <div class="cat" id="iCat">—</div>
-  <div class="row"><span>规格 / 材料</span><span id="iSpec">—</span></div>
-  <div class="row"><span>几何壳体</span><span id="iShells">—</span></div>
-  <div class="row"><span>三角面数</span><span id="iTris">—</span></div>
-  <div class="row"><span>模型文件</span><span id="iFile">—</span></div>
+<div id="sidebar">
+  <button id="sbClose">✕</button>
+  <h2 id="sbName">—</h2>
+  <div class="en" id="sbEn">—</div>
+  <div class="cat" id="sbCat">—</div>
+  <div class="row"><span>规格 / 材料</span><span id="sbSpec">—</span></div>
+  <div class="row"><span>几何壳体</span><span id="sbShells">—</span></div>
+  <div class="row"><span>三角面数</span><span id="sbTris">—</span></div>
+  <div class="row"><span>模型文件</span><span id="sbFile">—</span></div>
+  <div class="sec">SHELL 构成</div>
+  <div id="sbShellList"></div>
+  <div class="sec">传感器</div>
+  <div id="sbSensors">传感器: 加载中…</div>
 </div>
 
 <div id="loader">
@@ -330,33 +341,61 @@ addEventListener('pointermove', ev => {
   }
 });
 
-const infoEl = document.getElementById('info');
-function showInfo(idx) {
-  const p = partEntries[idx].meta;
-  document.getElementById('iName').textContent = p.name_zh;
-  document.getElementById('iEn').textContent = p.name_en;
-  document.getElementById('iCat').textContent = p.category;
-  document.getElementById('iSpec').textContent = p.spec;
-  document.getElementById('iShells').textContent = p.shells;
-  document.getElementById('iTris').textContent = p.triangles.toLocaleString();
-  document.getElementById('iFile').textContent = p.file.split('/').pop();
-  infoEl.classList.add('show');
+/* ---- 详情侧边栏（取代 Phase 1 信息卡，"点击看详情"能力保留） ---- */
+const sidebarEl = document.getElementById('sidebar');
+let sidebarOpenIndex = -1;
+
+function refreshSidebarShellList(entry) {
+  const listEl = document.getElementById('sbShellList');
+  const byName = new Map();
+  for (const m of entry.meshes) {
+    const tri = Math.round(m.geometry.attributes.position.count / 3);
+    byName.set(m.name || 'shell', (byName.get(m.name || 'shell') || 0) + tri);
+  }
+  listEl.innerHTML = [...byName.entries()]
+    .map(([n, t]) => `<div class="shell-row"><span>${n}</span><span>${t.toLocaleString()} △</span></div>`)
+    .join('');
 }
-document.getElementById('infoClose').onclick = () => {
-  infoEl.classList.remove('show');
+
+function updateSidebarStatic(entry) {
+  const p = entry.meta;
+  document.getElementById('sbName').textContent = p.name_zh;
+  document.getElementById('sbEn').textContent = p.name_en;
+  document.getElementById('sbCat').textContent = p.category;
+  document.getElementById('sbSpec').textContent = p.spec;
+  document.getElementById('sbShells').textContent = p.shells;
+  document.getElementById('sbTris').textContent = p.triangles.toLocaleString();
+  document.getElementById('sbFile').textContent = p.file.split('/').pop();
+  document.getElementById('sbSensors').textContent = '传感器: 加载中…';
+  refreshSidebarShellList(entry);
+}
+
+function openSidebar(idx) {
+  updateSidebarStatic(partEntries[idx]);
+  sidebarOpenIndex = idx;
+  sidebarEl.classList.add('show');
+}
+
+function closeSidebar() {
+  sidebarOpenIndex = -1;
+  sidebarEl.classList.remove('show');
+}
+
+document.getElementById('sbClose').onclick = () => {
+  closeSidebar();
   if (selected >= 0) setHighlight(selected, false);
   selected = -1;
 };
 
 addEventListener('click', ev => {
-  if (ev.target.closest('#info')) return;
+  if (ev.target.closest('#sidebar,#badge,#hint')) return;
   mouse.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(mouse, camera);
   const hit = ray.intersectObjects(pickables, false)[0];
   const idx = hit ? hit.object.userData.partIndex : -1;
   if (selected >= 0 && selected !== idx) setHighlight(selected, false);
-  if (idx >= 0) { setHighlight(idx, true, true); selected = idx; showInfo(idx); }
-  else { selected = -1; infoEl.classList.remove('show'); }
+  if (idx >= 0) { setHighlight(idx, true, true); selected = idx; openSidebar(idx); }
+  else { selected = -1; closeSidebar(); }
 });
 
 /* ------------------------------------------------ 主循环 */
