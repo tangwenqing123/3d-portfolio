@@ -30,6 +30,7 @@ ROAD_CLASSES = ("trunk", "primary", "secondary", "tertiary", "residential")
 MIN_BUILDINGS = 1000          # V1 门禁（首次构建）
 MIN_COVERAGE = 0.35           # tag+levels 高度覆盖率门禁
 MIN_WATER_AREA_M2 = 500.0     # 过滤数据噪声
+MIN_GREEN_AREA_M2 = 30.0      # 绿地碎片过滤
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ZCodePortfolio/1.0"}
 _NUM_RE = re.compile(r"^\d+(?:\.\d+)?$")
 
@@ -115,13 +116,14 @@ def check(path):
         except json.JSONDecodeError as e:
             return False, [f"JSON 解析失败: {e}"], {}
 
-    for key in ("meta", "buildings", "roads", "water"):
+    for key in ("meta", "buildings", "roads", "water", "greenAreas", "trees", "busStops", "signals"):
         if key not in data:
             errors.append(f"缺少顶层键: {key}")
     if errors:
         return False, errors, {}
 
     buildings, roads, water = data["buildings"], data["roads"], data["water"]
+    green_areas, trees, bus_stops, signals = data["greenAreas"], data["trees"], data["busStops"], data["signals"]
     counts = data["meta"].get("counts", {})
 
     if len(buildings) < MIN_BUILDINGS:
@@ -161,6 +163,10 @@ def check(path):
     if water_area <= 0:
         errors.append("水系面积 <= 0（黄浦江缺失？）")
 
+    green_area = sum(shoelace_area(g.get("outer") or []) for g in green_areas)
+    if green_area <= 0:
+        errors.append("绿地面积 <= 0（公园缺失？）")
+
     if counts.get("buildings") != len(buildings):
         errors.append("meta.counts.buildings 与实际不符")
 
@@ -170,6 +176,11 @@ def check(path):
         "roads": len(roads),
         "water": len(water),
         "waterAreaM2": water_area,
+        "greenAreas": len(green_areas),
+        "greenAreaM2": green_area,
+        "trees": len(trees),
+        "busStops": len(bus_stops),
+        "signals": len(signals),
     }
     return not errors, errors, report
 
@@ -180,6 +191,10 @@ def print_report(report, errors):
     print(f"高度覆盖率:  {report.get('coverage', 0):.1%} (tag+levels)")
     print(f"道路条数:    {report.get('roads')}")
     print(f"水面多边形:  {report.get('water')}  面积 {report.get('waterAreaM2', 0)/1e6:.2f} km2")
+    print(f"绿地多边形:  {report.get('greenAreas')}  面积 {report.get('greenAreaM2', 0)/1e4:.1f} 万m2")
+    print(f"行道树点位:  {report.get('trees')}  公交站: {report.get('busStops')}  信号灯: {report.get('signals')}")
+    if report.get("trees", 0) == 0:
+        print("警告: OSM 无树点，页面将沿次干道程序化补植（README 注明）")
     if errors:
         print(f"校验失败 {len(errors)} 项:")
         for e in errors[:20]:
@@ -253,9 +268,10 @@ def build_city_model(raw, bbox):
                 for g in geometry if g.get("lat") is not None and g.get("lon") is not None]
 
     buildings, roads, water_rings = [], [], []
+    green_rings, trees, bus_stops, signals = [], [], [], []
 
     for el in elements:
-        if el.get("type") != "way" and el.get("type") != "relation":
+        if el.get("type") not in ("way", "relation", "node"):
             continue
         tags = el.get("tags") or {}
 
@@ -301,6 +317,41 @@ def build_city_model(raw, bbox):
                 if len(ring) >= 3:
                     water_rings.append({"id": el["id"], "outer": ring})
 
+        elif el["type"] == "way" and (tags.get("leisure") in ("park", "garden")
+                                      or tags.get("landuse") in ("grass", "forest")
+                                      or tags.get("natural") == "wood"):
+            cls = tags.get("leisure") or tags.get("landuse") or "forest"
+            pts = way_points(el.get("geometry") or [])
+            if len(pts) >= 4 and pts[0] == pts[-1]:
+                green_rings.append({"id": el["id"], "class": cls, "outer": pts[:-1]})
+
+        elif el["type"] == "relation" and (tags.get("leisure") in ("park", "garden") or tags.get("natural") == "wood"):
+            cls = tags.get("leisure") or "forest"
+            segs, closed = [], []
+            for m in el.get("members") or []:
+                if m.get("type") == "way" and m.get("role") == "outer" and m.get("geometry"):
+                    pts = way_points(m["geometry"])
+                    if len(pts) >= 2:
+                        if pts[0] == pts[-1]:
+                            closed.append(pts[:-1])
+                        else:
+                            segs.append(pts)
+            for ring in closed + stitch_segments(segs):
+                if len(ring) >= 3:
+                    green_rings.append({"id": el["id"], "class": cls, "outer": ring})
+
+        elif el["type"] == "node":
+            ntags = tags
+            if ntags.get("natural") == "tree":
+                p = project(el["lat"], el["lon"], origin_lat, origin_lon)
+                trees.append({"x": p[0], "y": p[1]})
+            elif ntags.get("highway") == "bus_stop":
+                p = project(el["lat"], el["lon"], origin_lat, origin_lon)
+                bus_stops.append({"x": p[0], "y": p[1], "name": ntags.get("name")})
+            elif ntags.get("highway") == "traffic_signals":
+                p = project(el["lat"], el["lon"], origin_lat, origin_lon)
+                signals.append({"x": p[0], "y": p[1]})
+
     # 高度三级规则：tag → levels×3 → 中位数兜底（噪声 ±15% 在 Blender 侧施加）
     known = []
     for b in buildings:
@@ -319,6 +370,7 @@ def build_city_model(raw, bbox):
             est_count += 1
 
     water = [w for w in water_rings if shoelace_area(w["outer"]) > MIN_WATER_AREA_M2]
+    green = [g for g in green_rings if shoelace_area(g["outer"]) > MIN_GREEN_AREA_M2]
     road_len_m = sum(polyline_length(r["points"]) for r in roads)
 
     model = {
@@ -329,13 +381,19 @@ def build_city_model(raw, bbox):
             "originLat": round(origin_lat, 6),
             "originLon": round(origin_lon, 6),
             "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "counts": {"buildings": len(buildings), "roads": len(roads), "water": len(water)},
+            "counts": {"buildings": len(buildings), "roads": len(roads), "water": len(water),
+                       "greenAreas": len(green), "trees": len(trees),
+                       "busStops": len(bus_stops), "signals": len(signals)},
             "roadLengthM": round(road_len_m, 1),
             "estBuildings": est_count,
         },
         "buildings": buildings,
         "roads": roads,
         "water": water,
+        "greenAreas": green,
+        "trees": trees,
+        "busStops": bus_stops,
+        "signals": signals,
     }
     return model
 
@@ -363,6 +421,14 @@ def main_download(bbox, data_dir):
         f'way["highway"~"^(trunk|primary|secondary|tertiary|residential)$"]["tunnel"!~"yes"]({s},{w},{n},{e});'
         f'way["natural"="water"]({s},{w},{n},{e});'
         f'relation["natural"="water"]({s},{w},{n},{e});'
+        f'way["leisure"~"^(park|garden)$"]({s},{w},{n},{e});'
+        f'relation["leisure"~"^(park|garden)$"]({s},{w},{n},{e});'
+        f'way["landuse"~"^(grass|forest)$"]({s},{w},{n},{e});'
+        f'way["natural"="wood"]({s},{w},{n},{e});'
+        f'relation["natural"="wood"]({s},{w},{n},{e});'
+        f'node["natural"="tree"]({s},{w},{n},{e});'
+        f'node["highway"="bus_stop"]({s},{w},{n},{e});'
+        f'node["highway"="traffic_signals"]({s},{w},{n},{e});'
         ");out geom;"
     )
     city_json = os.path.join(data_dir, "city.json")
@@ -424,6 +490,22 @@ def main():
         model = build_city_model(raw, BBOX)
         ids = [r["id"] for r in model["roads"]]
         assert ids == [2], f"隧道未过滤: roads={ids}"
+
+        # V2 数据四类合成样例（Task V2-0）
+        raw2 = json.dumps({"elements": [
+            {"type": "way", "id": 10, "tags": {"leisure": "park"},
+             "geometry": [{"lat": 31.232, "lon": 121.492}, {"lat": 31.232, "lon": 121.493},
+                          {"lat": 31.2325, "lon": 121.493}, {"lat": 31.2325, "lon": 121.492},
+                          {"lat": 31.232, "lon": 121.492}]},
+            {"type": "node", "id": 11, "lat": 31.233, "lon": 121.491, "tags": {"natural": "tree"}},
+            {"type": "node", "id": 12, "lat": 31.234, "lon": 121.491, "tags": {"highway": "bus_stop", "name": "测试站"}},
+            {"type": "node", "id": 13, "lat": 31.235, "lon": 121.491, "tags": {"highway": "traffic_signals"}},
+        ]}).encode()
+        m2 = build_city_model(raw2, BBOX)
+        assert len(m2["greenAreas"]) == 1 and m2["greenAreas"][0]["class"] == "park", f"公园未解析: {m2['greenAreas']}"
+        assert len(m2["trees"]) == 1 and abs(m2["trees"][0]["y"]) > 0, f"树未解析: {m2['trees']}"
+        assert len(m2["busStops"]) == 1 and m2["busStops"][0]["name"] == "测试站", f"公交站未解析: {m2['busStops']}"
+        assert len(m2["signals"]) == 1, f"信号灯未解析: {m2['signals']}"
 
         print("selftest: PASS")
         sys.exit(0)
