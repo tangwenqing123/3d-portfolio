@@ -21,7 +21,7 @@ ROAD_WIDTH = {"trunk": 12.0, "primary": 10.0, "secondary": 8.0, "tertiary": 6.0}
 RENDER_ROADS = ("trunk", "primary", "secondary", "tertiary")
 LAMP_CLASSES = ("trunk", "primary", "secondary")
 LAMP_SPACING = 30.0
-MATERIALS = ("glass", "concrete", "road", "water", "pole", "lamphead", "ground")
+MATERIALS = ("glass", "concrete", "road", "water", "pole", "lamphead", "ground", "grass")
 MAX_TRIS = 3_000_000
 MAX_GLB_MB = 20.0
 LAMP_POLE_R, LAMP_POLE_H, LAMP_HEAD_R = 0.12, 6.0, 0.35
@@ -346,6 +346,33 @@ def build_water(bpy, model, mats):
     return len(me.polygons)
 
 
+def build_green(bpy, model, mats):
+    """绿地：n-gon 交 Blender 原生三角化（水面同款工艺，Review Focus #1），z=0.03 低于道路。"""
+    import bmesh
+    verts, faces, base = [], [], 0
+    z = 0.03
+    for g in model["greenAreas"]:
+        ring = [(p[0], p[1]) for p in g["outer"]]
+        n = len(ring)
+        if n < 3:
+            continue
+        for (x, y) in ring:
+            verts.append((x, y, z))
+        faces.append(list(range(base, base + n)))
+        base += n
+    me = bpy.data.meshes.new("green")
+    me.from_pydata(verts, [], faces)
+    me.validate()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    link_obj(bpy, "green", me, mats["grass"])
+    return len(me.polygons)
+
+
 def build_ground(bpy, model, mats):
     s, w, n, e = model["meta"]["bbox"]
     lat0 = (s + n) / 2.0
@@ -429,6 +456,7 @@ def run_build(args):
         "road": make_mat(bpy, "road", (0.20, 0.21, 0.23), 0.0, 1.0),
         "ground": make_mat(bpy, "ground", (0.55, 0.54, 0.52), 0.0, 1.0),   # 评审 I-1：与道路分色
         "water": make_mat(bpy, "water", (0.10, 0.30, 0.45), 0.2, 0.15),
+        "grass": make_mat(bpy, "grass", (0.32, 0.52, 0.28), 0.0, 0.95),
         "pole": make_mat(bpy, "pole", (0.15, 0.15, 0.17), 0.0, 0.7),
         "lamphead": make_mat(bpy, "lamphead", (1.0, 0.95, 0.8), 0.0, 0.5,
                              emission=(1.0, 0.9, 0.6), emis_strength=2.0),
@@ -439,8 +467,9 @@ def run_build(args):
 
     road_tris = build_roads(bpy, model, mats)
     water_tris = build_water(bpy, model, mats)
+    green_tris = build_green(bpy, model, mats)
     ground_tris = build_ground(bpy, model, mats)
-    print(f"[build] 道路 {len(model['roads'])} 条（三角形 {road_tris}）｜水面多边形 {len(model['water'])}（三角形 {water_tris}）｜地面三角形 {ground_tris}")
+    print(f"[build] 道路 {len(model['roads'])} 条（三角形 {road_tris}）｜水面 {len(model['water'])}（三角形 {water_tris}）｜绿地 {len(model['greenAreas'])}（三角形 {green_tris}）｜地面三角形 {ground_tris}")
 
     lamp_count = build_lamps(bpy, model, mats)
     print(f"[build] 路灯 {lamp_count} 盏")
