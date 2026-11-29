@@ -41,12 +41,13 @@ OBJ 格式与 ABC Dataset 一致，展示层代码与数据来源完全解耦。
 | 验收项 | 证据 |
 |---|---|
 | V1 爆炸 11 壳分离/收回 | `screenshot-explode.png` + DOM 断言（shell0Up/shell1Down/ballsDistinctDirs=9） |
-| V2 线框切换/转台 | `screenshot-wireframe.png` + 速率比 16.4（理论 2π/0.9s ÷ 基速 = 16.6） |
-| V3 过热+预警 | `screenshot-twin.png`（全红 + 10 ⚠ + 10 行故障高亮，minTemp 85.7°C） |
-| V4 重置全清 | `screenshot-reset.png` + colorsRestored/tempsBackToBase 断言 |
+| V2 线框切换/转台 | `screenshot-wireframe.png`（needsUpdate 修复后线框渲染实拍）+ 速率比 16.4（理论 2π/0.9s ÷ 基速 = 16.6） |
+| V3 过热+预警 | `screenshot-twin.png`（过热红色 + ⚠ 预警 + 面板故障行高亮，混合工况实拍：8 故障 / 2 已自动恢复） |
+| V4 重置全清 | `screenshot-reset.png`（面板全"正常"实拍）+ colorsRestored/tempsBackToBase 断言 |
 | V5 DOM 断言 | 旧信息卡移除、面板 10 行、侧边栏槽位齐全 |
 | V6 控制台 | 全程 0 error / 0 unhandled rejection（错误收集器实测） |
 | 泄漏观察 | 60s 含多轮故障恢复：geometries 恒 63、textures 封顶 24（警告精灵一次性上传，池上限 10） |
+| 降级容错 | 404 与结构损坏（合法 JSON+错误 schema）均实测：面板"传感器离线"、零白屏、Phase 1 功能完好 |
 
 ## 目录结构
 

@@ -340,12 +340,15 @@ async function build() {
     document.getElementById('loadText').textContent = `加载零件 ${done}/${N} · ${p.name_zh}`;
   }
 
-  // 传感器基线加载（失败降级为离线模式，Phase 1 功能不受影响）
+  // 传感器基线加载（失败/损坏降级为离线模式，Phase 1 功能不受影响）
   // 时间戳查询参数: 绕过静态服务器无 Cache-Control 时的启发式缓存
   let sensors = null;
   try {
     const res = await fetch('./assets/sensors.json?v=' + Date.now());
-    if (res.ok) sensors = await res.json();
+    if (res.ok) {
+      const data = await res.json();
+      if (isValidSensorData(data)) sensors = data;   // 合法 JSON ≠ 可用数据: 结构错误同样降级
+    }
   } catch (e) { sensors = null; }
   initTwin(sensors);
 }
@@ -414,6 +417,7 @@ function setWireframe(i, on) {
   const e = partEntries[i];
   e.wireframeOn = on;
   e.mat.wireframe = on;
+  e.mat.needsUpdate = true;    // wireframe 是 program 参数, 运行时切换必须重编译（终审 Important #1 根因）
   updateSidebarWire(i, on);
 }
 
@@ -433,6 +437,13 @@ let nextInjectAt = Infinity, cooldownUntil = 0, lastPanelAt = 0;
 const warningSprites = [];       // ⚠ sprite 复用池（每零件至多一个，禁止每帧新建）
 const HEAT_RED = new THREE.Color(0xd23b2e);
 const _v3 = new THREE.Vector3();
+
+function isValidSensorData(data) {
+  // schema 守卫: 防御"合法 JSON + 错误结构"导致的页面卡死（终审 Important #2）
+  if (!data || !Array.isArray(data.parts) || !data.parts.length) return false;
+  return data.parts.every(p => p && typeof p === 'object' && typeof p.id === 'string' &&
+    [p.baseTemp, p.tempAmp, p.tempPeriod, p.vibBase, p.vibSpike].every(Number.isFinite));
+}
 
 function initTwin(data) {
   sensorsData = data;
