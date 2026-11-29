@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { applyFacade } from './city-facade.js';
+import { startCityLife, updateCityLife, setCityLifeNight } from './city-life.js';
 
 // ---- 错误收集（收集器本体在 index.html 内联脚本；这里只挂 console.error） ----
 window.__errors = window.__errors || [];
@@ -173,6 +174,12 @@ new GLTFLoader().load(
         window.__cityReady = true;
       })
       .catch(err => { window.__errors.push('meta: ' + err); window.__cityReady = true; });
+
+    // V2：交通与行人（city.json 道路网 + 建筑盒剔除）
+    fetch('./assets/data/city.json')
+      .then(r => r.json())
+      .then(cityData => startCityLife(cityData.roads || [], state.buildingBoxes, scene))
+      .catch(err => window.__errors.push('life: ' + err));
   },
   (ev) => { if (ev.total) setProgress(ev.loaded / ev.total); },
   (err) => {
@@ -213,6 +220,7 @@ function applyDayNight() {
   const glass = state.matByName.get('glass');
   if (lamphead && 'emissiveIntensity' in lamphead) lamphead.emissiveIntensity = 2.0 * lampI;
   if (glass && 'emissiveIntensity' in glass) glass.emissiveIntensity = 0.15 + 0.55 * lampI;
+  setCityLifeNight(lampI > 0.5);
 }
 
 window.__setDayTime = (t) => {
@@ -421,6 +429,7 @@ function frame(now) {
   }
   if (fp.active) updateFP(raw);
   if (cruise.active) updateCruise(raw);
+  updateCityLife(raw);
   if (fp.active || cruise.active) {
     renderer.render(scene, camera);   // 控制模式下直接渲染（OrbitControls 关闭）
     return;
