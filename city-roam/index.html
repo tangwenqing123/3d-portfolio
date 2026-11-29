@@ -17,6 +17,34 @@
   #loader.hide { opacity: 0; pointer-events: none; }
   #loader .bar { width: 240px; height: 4px; background: rgba(255,255,255,.12); border-radius: 2px; overflow: hidden; }
   #loader .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #infoCard {
+    position: fixed; top: 16px; right: 16px; width: 300px; padding: 14px 16px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    color: #e8eef6; font: 13px/1.7 "Microsoft YaHei", sans-serif; z-index: 50;
+    backdrop-filter: blur(6px); display: none;
+  }
+  #infoCard.show { display: block; }
+  #infoCard h3 { font-size: 15px; margin: 0 28px 6px 0; color: #fff; }
+  #infoCard #infoClose {
+    position: absolute; top: 8px; right: 10px; border: 0; background: none; color: #9fb0c3;
+    font-size: 18px; cursor: pointer;
+  }
+  #infoCard .row { display: flex; justify-content: space-between; gap: 8px; }
+  #infoCard .row b { color: #cfe6f8; font-weight: 600; }
+  #infoCard .badge {
+    display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11px;
+    background: rgba(76,194,255,.18); color: var(--accent); border: 1px solid rgba(76,194,255,.35);
+  }
+  #attrib {
+    position: fixed; right: 10px; bottom: 6px; color: rgba(255,255,255,.45);
+    font: 11px/1.4 "Microsoft YaHei", sans-serif; z-index: 40; pointer-events: none;
+  }
+  #modeHint {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    color: rgba(255,255,255,.7); font: 12px/1.6 "Microsoft YaHei", sans-serif;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 4px 16px; z-index: 40; pointer-events: none;
+  }
 </style>
 <script type="importmap">
 {
@@ -28,7 +56,24 @@
 </script>
 </head>
 <body>
+  <script>
+    // 错误收集器必须是内联经典脚本：模块解析失败时仍能捕获（验收 V8 依赖）
+    window.__errors = window.__errors || [];
+    window.addEventListener('error', function (e) {
+      window.__errors.push(String(e.message || e.type) + ' @' + String(e.filename || '') + ':' + e.lineno);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      window.__errors.push('rejection: ' + (e.reason && e.reason.message || e.reason));
+    });
+  </script>
   <div id="loader"><div>正在加载城市…</div><div class="bar"><i id="loadBar"></i></div></div>
+  <div id="infoCard">
+    <button id="infoClose" title="关闭">×</button>
+    <h3 id="icName">—</h3>
+    <div id="icRows"></div>
+  </div>
+  <div id="attrib">© OpenStreetMap contributors (ODbL)</div>
+  <div id="modeHint">拖拽环视 · 滚轮缩放 · 点击建筑查看信息（后续版本：F 第一人称 / P 夜景巡航）</div>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
