@@ -7,7 +7,7 @@
 
 | 项目 | 数据集 | 目录 | 状态 |
 |---|---|---|---|
-| 🔧 零件交互展台 | ABC Dataset（真实分块 7.9GB，今日用程序化零件先行） | `parts-showcase/` | **进行中** |
+| 🔧 零件交互展台 | ABC Dataset（真实分块 7.9GB，程序化零件先行） | `parts-showcase/` | ✅ **完成**（Phase 1 + Phase 2，V1–V6 验收通过） |
 | 🌐 城市虚拟漫游 | OSM XML（osmbuildings.org / Overpass API） | `city-roam/`（待建） | 未开始 |
 | 🤖 3D 物体 AI 分类 | ModelNet40（普林斯顿官网直下） | `model-classifier/`（待建） | 未开始 |
 
