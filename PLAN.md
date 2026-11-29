@@ -8,7 +8,7 @@
 | 项目 | 数据集 | 目录 | 状态 |
 |---|---|---|---|
 | 🔧 零件交互展台 | ABC Dataset（真实分块 7.9GB，程序化零件先行） | `parts-showcase/` | ✅ **完成**（Phase 1 + Phase 2，V1–V6 验收通过） |
-| 🌐 城市虚拟漫游 | OSM XML（osmbuildings.org / Overpass API） | `city-roam/`（待建） | 未开始 |
+| 🌐 城市虚拟漫游 | OSM XML（Overpass mail.ru 镜像，实测可用；主站不可达） | `city-roam/` | ✅ **完成**（V1–V8 验收通过，五截图+离线断言） |
 | 🤖 3D 物体 AI 分类 | ModelNet40（普林斯顿官网直下） | `model-classifier/`（待建） | 未开始 |
 
 ## 项目二：零件展台 — 今日任务分解
@@ -34,3 +34,13 @@
 - 悬停高亮、点击显示名称/类别/面数等信息
 - 无控制台报错（截图为证）
 - 全部资源本地化，双击/本地服务均可打开
+
+## 项目一：城市漫游 — 完成记录（2026-11-29）
+
+**目标**：真实 OSM 数据的外滩+陆家嘴街区漫游：昼夜循环 + 点击建筑信息卡 + WASD 第一人称 + 夜景自动巡航，离线可开，0 控制台报错。
+
+- 设计/计划：`docs/superpowers/specs/2026-11-29-city-roam-design.md`（含实测校准与 builder check）、`docs/superpowers/plans/2026-11-29-city-roam.md`
+- 数据事实（已核实）：osmbuildings.org 已失效；overpass-api.de 主站及 kumi/osm.jp 镜像本网络不可达；**maps.mail.ru 镜像可用**。bbox 实测 1140 栋建筑（西扩原因：陆家嘴为大地块低密度 CBD，原候选 bbox 仅 216 栋）
+- 管线：`download_osm.py`（下载/解析/投影/自检）→ `build_city.py`（Blender 5.0 headless：挤出/材质/路灯/水面/取向探针）→ Three.js r186 离线页面
+- 验收：V1–V8 全过（331,825 tris、glb 2.85MB、断网可开、0 报错；五张截图为证）
+- 运行：`cd city-roam && python -m http.server 8791`
