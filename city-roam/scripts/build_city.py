@@ -21,7 +21,7 @@ ROAD_WIDTH = {"trunk": 12.0, "primary": 10.0, "secondary": 8.0, "tertiary": 6.0}
 RENDER_ROADS = ("trunk", "primary", "secondary", "tertiary")
 LAMP_CLASSES = ("trunk", "primary", "secondary")
 LAMP_SPACING = 30.0
-MATERIALS = ("glass", "concrete", "road", "water", "pole", "lamphead")
+MATERIALS = ("glass", "concrete", "road", "water", "pole", "lamphead", "ground")
 MAX_TRIS = 3_000_000
 MAX_GLB_MB = 20.0
 LAMP_POLE_R, LAMP_POLE_H, LAMP_HEAD_R = 0.12, 6.0, 0.35
@@ -294,9 +294,9 @@ def build_building_meshes(bpy, model, mats):
 
 
 def build_roads(bpy, model, mats):
-    """折线 → 条带 mesh（XY 平面，z=0.02；逐段法线偏移，无斜接），合并为单一节点。"""
+    """折线 → 条带 mesh（XY 平面，z=0.05；逐段法线偏移，无斜接），合并为单一节点。"""
     verts, tris, base = [], [], 0
-    z = 0.02
+    z = 0.05    # 与水面(0.15)保持 0.1m 间距：远距离深度缓冲精度下不与水面 z-fighting
     for r in model["roads"]:
         cls = r["class"]
         if cls not in RENDER_ROADS:
@@ -319,21 +319,31 @@ def build_roads(bpy, model, mats):
 
 
 def build_water(bpy, model, mats):
-    tris_total = 0
-    verts, tris, base = [], [], 0
-    z = 0.05
+    """水面：n-gon 交给 Blender 原生三角化（bmesh.ops.triangulate）。
+    自研耳裁剪在巨环+大量近共线河岸点上会停滞并触发扇形兜底，产生越界碎片（评审后修复轮发现）。"""
+    import bmesh
+    verts, faces, base = [], [], 0
+    z = 0.15    # 与路面(0.05)保持 0.1m 间距：桥面过江段在水面之下不透出
     for w in model["water"]:
         ring = [(p[0], p[1]) for p in w["outer"]]
-        caps = triangulate(ring)
+        n = len(ring)
+        if n < 3:
+            continue
         for (x, y) in ring:
             verts.append((x, y, z))
-        for (i, j, k) in caps:
-            tris.append((base + i, base + j, base + k))
-        base += len(ring)
-        tris_total += len(caps)
-    me = mesh_from_tris(bpy, "water", verts, tris)
+        faces.append(list(range(base, base + n)))
+        base += n
+    me = bpy.data.meshes.new("water")
+    me.from_pydata(verts, [], faces)
+    me.validate()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
     link_obj(bpy, "water", me, mats["water"])
-    return tris_total
+    return len(me.polygons)
 
 
 def build_ground(bpy, model, mats):
@@ -344,7 +354,7 @@ def build_ground(bpy, model, mats):
     D = (n - s) * 110540.0 * 1.15                                   # Y 跨度
     verts = [(-W / 2, -D / 2, 0), (-W / 2, D / 2, 0), (W / 2, D / 2, 0), (W / 2, -D / 2, 0)]
     me = mesh_from_tris(bpy, "ground", verts, [(0, 2, 1), (0, 3, 2)])   # +Z 朝上
-    link_obj(bpy, "ground", me, mats["road"])
+    link_obj(bpy, "ground", me, mats["ground"])
     return 2
 
 
@@ -417,6 +427,7 @@ def run_build(args):
                           emission=(1.0, 0.85, 0.55), emis_strength=0.15),
         "concrete": make_mat(bpy, "concrete", (0.72, 0.70, 0.66), 0.0, 0.9),
         "road": make_mat(bpy, "road", (0.20, 0.21, 0.23), 0.0, 1.0),
+        "ground": make_mat(bpy, "ground", (0.55, 0.54, 0.52), 0.0, 1.0),   # 评审 I-1：与道路分色
         "water": make_mat(bpy, "water", (0.10, 0.30, 0.45), 0.2, 0.15),
         "pole": make_mat(bpy, "pole", (0.15, 0.15, 0.17), 0.0, 0.7),
         "lamphead": make_mat(bpy, "lamphead", (1.0, 0.95, 0.8), 0.0, 0.5,

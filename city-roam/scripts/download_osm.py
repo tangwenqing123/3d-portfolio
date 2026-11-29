@@ -154,6 +154,8 @@ def check(path):
             errors.append(f"道路 {r.get('id')} class 非法: {r.get('class')}")
         if len(r.get("points") or []) < 2:
             errors.append(f"道路 {r.get('id')} 折线点数 <2")
+        if r.get("tunnel"):
+            errors.append(f"道路 {r.get('id')} 为隧道（tunnel），不得作为地面道路渲染（评审 I-2）")
 
     water_area = sum(shoelace_area(w.get("outer") or []) for w in water)
     if water_area <= 0:
@@ -274,6 +276,8 @@ def build_city_model(raw, bbox):
                     })
 
         elif el["type"] == "way" and tags.get("highway") in ROAD_CLASSES:
+            if tags.get("tunnel") not in (None, "no", "false"):
+                continue                      # 隧道不渲染：路面沉江底、路灯立江面（评审 I-2）
             pts = way_points(el.get("geometry") or [])
             if len(pts) >= 2:
                 roads.append({"id": el["id"], "class": tags["highway"], "points": pts})
@@ -356,7 +360,7 @@ def main_download(bbox, data_dir):
         "[out:json][timeout:120];("
         f'way["building"]({s},{w},{n},{e});'
         f'relation["building"]({s},{w},{n},{e});'
-        f'way["highway"~"^(trunk|primary|secondary|tertiary|residential)$"]({s},{w},{n},{e});'
+        f'way["highway"~"^(trunk|primary|secondary|tertiary|residential)$"]["tunnel"!~"yes"]({s},{w},{n},{e});'
         f'way["natural"="water"]({s},{w},{n},{e});'
         f'relation["natural"="water"]({s},{w},{n},{e});'
         ");out geom;"
@@ -409,6 +413,18 @@ def main():
         for raw, want in cases_l:
             got = parse_levels(raw)
             assert got == want, f"parse_levels({raw!r}) = {got!r}, 期望 {want!r}"
+
+        # 评审 I-2 回归锁：隧道不得进入城市模型（否则路面沉江底、路灯立江面）
+        raw = json.dumps({"elements": [
+            {"type": "way", "id": 1, "tags": {"highway": "primary", "tunnel": "yes"},
+             "geometry": [{"lat": 31.230, "lon": 121.490}, {"lat": 31.2305, "lon": 121.4905}]},
+            {"type": "way", "id": 2, "tags": {"highway": "primary"},
+             "geometry": [{"lat": 31.231, "lon": 121.490}, {"lat": 31.2315, "lon": 121.4905}]},
+        ]}).encode()
+        model = build_city_model(raw, BBOX)
+        ids = [r["id"] for r in model["roads"]]
+        assert ids == [2], f"隧道未过滤: roads={ids}"
+
         print("selftest: PASS")
         sys.exit(0)
 

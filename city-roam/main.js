@@ -138,7 +138,15 @@ new GLTFLoader().load(
         state.buildingMeshes.push(o);
         state.buildingBoxes.push({ name: o.name, box: new THREE.Box3().setFromObject(o) });
       }
-      if (o.material && o.material.name) state.matByName.set(o.material.name, o.material);
+      if (o.material && o.material.name) {
+        if (o.material.name === 'water') {
+          // 水面与地面在远距离深度精度下 z-fighting：深度偏移让水面稳定取胜（全距离生效）
+          o.material.polygonOffset = true;
+          o.material.polygonOffsetFactor = -2;
+          o.material.polygonOffsetUnits = -4;
+        }
+        state.matByName.set(o.material.name, o.material);
+      }
     });
     let lamps = 0, roadsN = 0, waterN = 0;
     city.traverse((o) => {
@@ -424,6 +432,11 @@ setInterval(() => {                                  // 后台兜底：rAF 冻�
 }, 1000);
 window.__renderOnce = () => frame(performance.now());
 window.__insideBuilding = (x, z) => blockedAt(x, z);   // 调试读回：与移动共用同一阻挡判定
+window.__setNodeVisible = (prefix, visible) => {        // 调试：按名称前缀显隐节点
+  let n = 0;
+  scene.traverse((o) => { if (o.name.startsWith(prefix)) { o.visible = visible; n++; } });
+  return n;
+};
 window.__camInfo = () => ({
   pos: camera.position.toArray(),
   look: camera.getWorldDirection(new THREE.Vector3()).toArray(),

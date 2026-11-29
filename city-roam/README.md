@@ -2,7 +2,7 @@
 
 基于 **OpenStreetMap 真实数据**的上海外滩+陆家嘴街区可漫游 3D 场景。三段幂等流水线：
 Overpass 下载解析 → Blender headless 建模导出 glTF → Three.js 离线网页。
-求职作品集项目一，展示空间数据处理（墨卡托投影/多边形三角化）、程序化生成与 Web 3D 交互开发。
+求职作品集项目一，展示空间数据处理（等距圆柱投影/多边形耳裁剪三角化）、程序化生成与 Web 3D 交互开发。
 
 ![昼景](screenshot-day.png)
 
@@ -36,19 +36,20 @@ python -I scripts/download_osm.py --check    # 仅校验
 # ② Blender headless 建模（路径常量在脚本顶部可改）
 "D:/04_工具/Blender/5.0.0/blender.exe" -b -P scripts/build_city.py -- \
     --in assets/data/city.json --out assets/city.glb --meta assets/city_meta.json
-# 自检：--check 断言 glb 节点键集/材质/取向/三角形/体积
+# 构建时取向探针：断言最高建筑沿 Z 轴（防止坐标双重转换导致城市侧躺），失败即退出
+# --check（无需 Blender）：断言 glb 节点键集/材质/逐楼三角形>0/总量/体积
 ```
 
 ## 数据与诚实性
 
-- **范围**：bbox (31.2280, 121.4800, 31.2440, 121.5080) ≈ 4.6km²，2026-11-29 实测：**建筑 1140 栋**（含陆家嘴天际线与外滩界面）、道路 468 条总长 94.7km、水系（黄浦江）2.43km²
+- **范围**：bbox (31.2280, 121.4800, 31.2440, 121.5080) ≈ 4.6km²，2026-11-29 实测：**建筑 1140 栋**（含陆家嘴天际线与外滩界面）、地面道路 420 条总长 68.9km（tunnel=yes 已过滤，不渲染沉入江底的隧道）、水系（黄浦江）2.43km²
 - **高度三级规则**：`height` 标签 → `building:levels`×3 → 全场景中位数兜底；信息卡以徽标区分来源
 - **确定性噪声**：仅对 levels/est 来源建筑施加 ±15% 屋顶变化（按建筑 id 种子），真实测量值不动
 - 数据 © OpenStreetMap contributors，ODbL 许可（页面右下角已标注）
 
 ## 性能
 
-- 三角形 331,825（预算 3M 的 11%）｜ `city.glb` 2.85MB（预算 20MB 的 14%）
+- 三角形 217,815（预算 3M 的 7%）｜ `city.glb` 2.63MB（预算 20MB 的 13%）
 - 断网可完整加载（外部请求 0）；控制台 0 error / 0 unhandled rejection
 
 ## 验收（V1–V8 全部通过，2026-11-29）
