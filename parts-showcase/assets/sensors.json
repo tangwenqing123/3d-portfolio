@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "hotThreshold": 70,
+  "parts": [
+    {
+      "id": "gear",
+      "baseTemp": 40.2,
+      "tempAmp": 5.82,
+      "tempPeriod": 30.9,
+      "vibBase": 3.11,
+      "vibSpike": 6.17
+    },
+    {
+      "id": "bearing",
+      "baseTemp": 53.9,
+      "tempAmp": 7.42,
+      "tempPeriod": 42.3,
+      "vibBase": 3.15,
+      "vibSpike": 9.14
+    },
+    {
+      "id": "flange",
+      "baseTemp": 39.3,
+      "tempAmp": 7.09,
+      "tempPeriod": 31.4,
+      "vibBase": 3.03,
+      "vibSpike": 9.82
+    },
+    {
+      "id": "hex_bolt",
+      "baseTemp": 44.5,
+      "tempAmp": 7.92,
+      "tempPeriod": 33.7,
+      "vibBase": 2.36,
+      "vibSpike": 9.46
+    },
+    {
+      "id": "l_bracket",
+      "baseTemp": 54.9,
+      "tempAmp": 5.01,
+      "tempPeriod": 28.5,
+      "vibBase": 2.94,
+      "vibSpike": 6.03
+    },
+    {
+      "id": "stepped_shaft",
+      "baseTemp": 42.1,
+      "tempAmp": 5.23,
+      "tempPeriod": 41.3,
+      "vibBase": 2.02,
+      "vibSpike": 6.59
+    },
+    {
+      "id": "v_pulley",
+      "baseTemp": 44.6,
+      "tempAmp": 4.37,
+      "tempPeriod": 35.5,
+      "vibBase": 2.07,
+      "vibSpike": 7.22
+    },
+    {
+      "id": "pipe_elbow",
+      "baseTemp": 53.9,
+      "tempAmp": 6.99,
+      "tempPeriod": 32.1,
+      "vibBase": 3.14,
+      "vibSpike": 6.1
+    },
+    {
+      "id": "hex_nut",
+      "baseTemp": 47.2,
+      "tempAmp": 5.34,
+      "tempPeriod": 29.2,
+      "vibBase": 1.69,
+      "vibSpike": 8.61
+    },
+    {
+      "id": "washer",
+      "baseTemp": 49.1,
+      "tempAmp": 6.97,
+      "tempPeriod": 36.6,
+      "vibBase": 1.51,
+      "vibSpike": 7.76
+    }
+  ]
+}
