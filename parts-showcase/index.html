@@ -89,6 +89,7 @@
   <div class="row"><span>几何壳体</span><span id="sbShells">—</span></div>
   <div class="row"><span>三角面数</span><span id="sbTris">—</span></div>
   <div class="row"><span>模型文件</span><span id="sbFile">—</span></div>
+  <div class="row"><span>线框模式</span><span id="sbWire">关</span></div>
   <div class="sec">SHELL 构成</div>
   <div id="sbShellList"></div>
   <div class="sec">传感器</div>
@@ -360,6 +361,34 @@ function applyExplode(e) {
   if (t >= 1) e.explodeAnim = null;
 }
 
+/* ---- 单壳零件交互（线框 + 转台） ---- */
+const SPIN_ONCE_DUR = 900;                                    // 转台一圈 0.9s
+const LAP_SPEED = Math.PI * 2 / (SPIN_ONCE_DUR / 1000);       // rad/s，一圈精确 2π
+
+function spinOnce(i) {
+  partEntries[i].spinUntil = performance.now() + SPIN_ONCE_DUR;
+}
+
+function updateSidebarWire(i, on) {
+  if (sidebarOpenIndex !== i) return;
+  const el = document.getElementById('sbWire');
+  if (el) el.textContent = on ? '开' : '关';
+}
+
+function setWireframe(i, on) {
+  const e = partEntries[i];
+  e.wireframeOn = on;
+  e.mat.wireframe = on;
+  updateSidebarWire(i, on);
+}
+
+function toggleWireframe(i) {
+  const on = !partEntries[i].wireframeOn;
+  setWireframe(i, on);
+  if (on) spinOnce(i);            // 关→开: 转台一圈；开→关: 仅关闭
+  return on;
+}
+
 /* ------------------------------------------------ 拾取交互（悬停高亮 + 点击详情） */
 const ray = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
@@ -412,6 +441,7 @@ function updateSidebarStatic(entry) {
   document.getElementById('sbShells').textContent = p.shells;
   document.getElementById('sbTris').textContent = p.triangles.toLocaleString();
   document.getElementById('sbFile').textContent = p.file.split('/').pop();
+  document.getElementById('sbWire').textContent = entry.wireframeOn ? '开' : '关';   // 同步当前线框态
   document.getElementById('sbSensors').textContent = '传感器: 加载中…';
   refreshSidebarShellList(entry);
 }
@@ -428,9 +458,8 @@ function closeSidebar() {
 }
 
 document.getElementById('sbClose').onclick = () => {
+  // 仅收面板；选中与高亮保留 —— 否则被面板遮挡的左侧零件永远无法"再次点击"触发 toggle
   closeSidebar();
-  if (selected >= 0) setHighlight(selected, false);
-  selected = -1;
 };
 
 addEventListener('click', ev => {
@@ -446,21 +475,29 @@ addEventListener('click', ev => {
     selected = idx;
     if (prevSel === idx && partEntries[idx].meta.shells > 1) {
       setExploded(idx, !partEntries[idx].exploded);   // 已选中多壳零件: 爆炸/收回 toggle
+    } else if (prevSel === idx && partEntries[idx].meta.shells === 1) {
+      toggleWireframe(idx);                            // 已选中单壳零件: 线框 toggle（开时转台一圈）
     } else {
       openSidebar(idx);
     }
   }
-  else { selected = -1; closeSidebar(); }
+  else {
+    if (selected >= 0 && partEntries[selected].wireframeOn) {   // 点击空白: 收线框
+      setWireframe(selected, false);
+    }
+    selected = -1; closeSidebar();
+  }
 });
 
 /* ------------------------------------------------ 主循环 */
 const clock = new THREE.Clock();
-function animate() {
-  requestAnimationFrame(animate);
+function frame() {          // 单帧更新（rAF 驱动；验收环境可手动步进）
   const dt = clock.getDelta();
   const t = clock.elapsedTime;
+  const now = performance.now();
   for (const e of partEntries) {
-    e.holder.rotation.y += e.speed * dt;
+    const spinning = e.spinUntil && now < e.spinUntil;
+    e.holder.rotation.y += (spinning ? LAP_SPEED : e.speed) * dt;   // 转台期间接管自转
     if (e.explodeAnim) applyExplode(e);
     e.holder.children[0].children.forEach(ch => {
       if (ch.userData.spin) ch.rotation.y += ch.userData.spin * dt * 1.4;
@@ -469,6 +506,10 @@ function animate() {
   }
   controls.update();
   renderer.render(scene, camera);
+}
+function animate() {
+  requestAnimationFrame(animate);
+  frame();
 }
 
 addEventListener('resize', () => {
@@ -497,7 +538,7 @@ function pickAt(x, y) {
 
 // 验收桥: 暴露最小状态/控制面给自动化断言（Task 3-6 使用）
 window.__showcase = { partEntries, setExploded, renderer, camera, screenPosOf, pickAt,
-  applyExplode,   // 单帧更新（rAF 暂停环境下手动步进断言用）
+  applyExplode, toggleWireframe, frame,   // frame: 单帧步进（rAF 暂停环境下替代驱动）
   renderOnce: () => { controls.update(); renderer.render(scene, camera); } };
 
 build().then(() => {
