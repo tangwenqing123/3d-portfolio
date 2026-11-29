@@ -99,11 +99,12 @@ function carGeometry() {
 }
 
 export function startCityLife(roads, buildingBoxes, scene) {
-  // ---------- 路径预构建 ----------
+  // ---------- 路径预构建（入口即转换坐标：城市 y=北 → three.js Z=-北） ----------
   const carPaths = [], pedPaths = [];
   for (const r of roads) {
     const cls = r.class, w = WIDTH[cls] ?? 5;
-    for (const sub of splitPaths(r.points, buildingBoxes)) {
+    const pts = r.points.map(p => [p[0], -p[1]]);
+    for (const sub of splitPaths(pts, buildingBoxes)) {
       if (sub.length < 2) continue;
       if (CAR_CLASSES.includes(cls)) {
         const lane = Math.max(w / 2 - 1.1, 1.0);

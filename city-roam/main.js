@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { applyFacade } from './city-facade.js';
 import { startCityLife, updateCityLife, setCityLifeNight } from './city-life.js';
+import { buildFurniture, updateFurniture } from './city-furniture.js';
 
 // ---- 错误收集（收集器本体在 index.html 内联脚本；这里只挂 console.error） ----
 window.__errors = window.__errors || [];
@@ -178,7 +179,10 @@ new GLTFLoader().load(
     // V2：交通与行人（city.json 道路网 + 建筑盒剔除）
     fetch('./assets/data/city.json')
       .then(r => r.json())
-      .then(cityData => startCityLife(cityData.roads || [], state.buildingBoxes, scene))
+      .then(cityData => {
+        startCityLife(cityData.roads || [], state.buildingBoxes, scene);
+        buildFurniture(cityData, cityData.roads || [], scene);
+      })
       .catch(err => window.__errors.push('life: ' + err));
   },
   (ev) => { if (ev.total) setProgress(ev.loaded / ev.total); },
@@ -430,6 +434,7 @@ function frame(now) {
   if (fp.active) updateFP(raw);
   if (cruise.active) updateCruise(raw);
   updateCityLife(raw);
+  updateFurniture(raw);
   if (fp.active || cruise.active) {
     renderer.render(scene, camera);   // 控制模式下直接渲染（OrbitControls 关闭）
     return;
@@ -447,6 +452,26 @@ window.__setNodeVisible = (prefix, visible) => {        // 调试：按名称前
   let n = 0;
   scene.traverse((o) => { if (o.name.startsWith(prefix)) { o.visible = visible; n++; } });
   return n;
+};
+window.__scanNaN = () => {                              // 诊断：找 position 含 NaN 的网格（含实例矩阵）
+  const bad = [];
+  scene.traverse((o) => {
+    const p = o.geometry?.attributes?.position;
+    if (p) {
+      let idx = -1, cnt = 0;
+      for (let i = 0; i < p.count; i++) {
+        if (Number.isNaN(p.getX(i)) || Number.isNaN(p.getY(i)) || Number.isNaN(p.getZ(i))) { if (idx < 0) idx = i; cnt++; }
+      }
+      if (idx >= 0) bad.push({ name: o.name || o.type, firstNaN: idx, nanCount: cnt, verts: p.count, instanced: o.isInstancedMesh === true });
+    }
+    if (o.isInstancedMesh) {
+      const m = o.instanceMatrix.array;
+      let badMat = 0;
+      for (let i = 0; i < m.length; i++) if (Number.isNaN(m[i])) badMat++;
+      if (badMat) bad.push({ name: o.name || o.type, instanceMatrixNaN: badMat });
+    }
+  });
+  return bad;
 };
 window.__camInfo = () => ({
   pos: camera.position.toArray(),
