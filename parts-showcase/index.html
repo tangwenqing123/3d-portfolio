@@ -314,6 +314,52 @@ async function build() {
   }
 }
 
+/* ---- 爆炸拆解（多 shell 零件） ---- */
+const EASE = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // easeInOutCubic
+const EXPLODE_DIST = 0.35, EXPLODE_DUR = 800;
+
+function computeExplodeDirs(entry) {
+  // 每 shell 方向 = (shell质心 - 整体质心).normalize()，零向量回退 (0,1,0)
+  // bearing 特例（内外圈质心与整体中心重合，旋转对称）: shell0 外圈=+Y, shell1 内圈=-Y, 滚珠=径向
+  const dirs = [];
+  const boxAll = new THREE.Box3();
+  entry.meshes.forEach(m => boxAll.expandByObject(m));
+  const center = boxAll.getCenter(new THREE.Vector3());
+  const isBearing = entry.meta.id === 'bearing';
+  for (const m of entry.meshes) {
+    const d = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).sub(center);
+    const sm = isBearing ? /shell(\d+)/.exec(m.name || '') : null;
+    const si = sm ? +sm[1] : -1;
+    if (isBearing && si === 0) d.set(0, 1, 0);
+    else if (isBearing && si === 1) d.set(0, -1, 0);
+    else if (isBearing && si >= 2) { d.y = 0; if (d.lengthSq() < 1e-8) d.set(1, 0, 0); else d.normalize(); }
+    else if (d.lengthSq() < 1e-8) d.set(0, 1, 0);
+    else d.normalize();
+    dirs.push(d);
+  }
+  return dirs;
+}
+
+function setExploded(i, target) {
+  const e = partEntries[i];
+  if (!e.explodeDirs) e.explodeDirs = computeExplodeDirs(e);   // 预计算缓存，避免每帧分配
+  const cur = e.explodeCur !== undefined ? e.explodeCur : (e.exploded ? 1 : 0);
+  e.exploded = target;
+  e.explodeAnim = { from: cur, to: target ? 1 : 0, start: performance.now() };
+}
+
+function applyExplode(e) {
+  if (!e.explodeAnim) return;
+  const a = e.explodeAnim;
+  const t = Math.min(1, (performance.now() - a.start) / EXPLODE_DUR);
+  const v = e.explodeCur = a.from + (a.to - a.from) * EASE(t);
+  const dist = EXPLODE_DIST * v;
+  e.meshes.forEach((m, ci) => {
+    if (e.explodeDirs[ci]) m.position.copy(e.explodeDirs[ci]).multiplyScalar(dist);
+  });
+  if (t >= 1) e.explodeAnim = null;
+}
+
 /* ------------------------------------------------ 拾取交互（悬停高亮 + 点击详情） */
 const ray = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
@@ -394,7 +440,16 @@ addEventListener('click', ev => {
   const hit = ray.intersectObjects(pickables, false)[0];
   const idx = hit ? hit.object.userData.partIndex : -1;
   if (selected >= 0 && selected !== idx) setHighlight(selected, false);
-  if (idx >= 0) { setHighlight(idx, true, true); selected = idx; openSidebar(idx); }
+  if (idx >= 0) {
+    setHighlight(idx, true, true);
+    const prevSel = selected;
+    selected = idx;
+    if (prevSel === idx && partEntries[idx].meta.shells > 1) {
+      setExploded(idx, !partEntries[idx].exploded);   // 已选中多壳零件: 爆炸/收回 toggle
+    } else {
+      openSidebar(idx);
+    }
+  }
   else { selected = -1; closeSidebar(); }
 });
 
@@ -406,6 +461,7 @@ function animate() {
   const t = clock.elapsedTime;
   for (const e of partEntries) {
     e.holder.rotation.y += e.speed * dt;
+    if (e.explodeAnim) applyExplode(e);
     e.holder.children[0].children.forEach(ch => {
       if (ch.userData.spin) ch.rotation.y += ch.userData.spin * dt * 1.4;
     });
@@ -420,6 +476,29 @@ addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
 });
+
+function screenPosOf(i, dx = 0, dy = 0) {
+  // 验收辅助: 零件底座上方机体 -> 屏幕像素坐标（可加偏移）
+  const v = new THREE.Vector3();
+  partEntries[i].holder.getWorldPosition(v);
+  v.y += 0.15;
+  v.project(camera);
+  return { x: Math.round((v.x * 0.5 + 0.5) * innerWidth) + dx,
+           y: Math.round((-v.y * 0.5 + 0.5) * innerHeight) + dy };
+}
+
+function pickAt(x, y) {
+  // 验收辅助: 复刻 click 射线拾取，返回命中信息（诊断用）
+  const m = new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ray.setFromCamera(m, camera);
+  const hit = ray.intersectObjects(pickables, false)[0];
+  return hit ? { idx: hit.object.userData.partIndex, dist: +hit.distance.toFixed(2) } : null;
+}
+
+// 验收桥: 暴露最小状态/控制面给自动化断言（Task 3-6 使用）
+window.__showcase = { partEntries, setExploded, renderer, camera, screenPosOf, pickAt,
+  applyExplode,   // 单帧更新（rAF 暂停环境下手动步进断言用）
+  renderOnce: () => { controls.update(); renderer.render(scene, camera); } };
 
 build().then(() => {
   document.getElementById('loader').classList.add('hide');
