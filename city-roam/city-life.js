@@ -176,6 +176,11 @@ export function startCityLife(roads, buildingBoxes, scene) {
     return { pos: [state._v1.x, 0, state._v1.y] };
   };
   window.__carNightMode = () => state.cars.material === state.nightMat;   // 调试读回（验收 A4）
+  window.__pedProbe = (i) => {
+    const st = state.pedStates[i % state.pedStates.length];
+    pointAt(st.path, st.dist * st.dir, state._v1);
+    return { pos: [state._v1.x, 0, state._v1.y] };
+  };
 }
 
 export function updateCityLife(dt) {

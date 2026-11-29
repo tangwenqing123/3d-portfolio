@@ -76,7 +76,7 @@ function closeCard() {
 }
 
 function highlight(nodeName, on) {
-  const mesh = state.buildingMeshes.find(m => m.name === nodeName);
+  const mesh = state.buildingMeshes.find(m => m.name === nodeName || m.name.startsWith(nodeName));
   if (!mesh) return;
   if (on) {
     const orig = mesh.material;
@@ -106,7 +106,14 @@ function pickAt(clientX, clientY) {
   ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(ndc, camera);
   const hits = raycaster.intersectObjects(state.buildingMeshes, false);
-  return hits.length ? hits[0].object.name : null;
+  if (!hits.length) return null;
+  let name = hits[0].object.name;
+  // GLTFLoader 对多材质组 mesh 派生 name_1/name_2 子网格（顶盖基本体）：剥后缀回到元数据键
+  if (!state.metaByNode.has(name) && /_\d+$/.test(name)) {
+    const base = name.replace(/_\d+$/, '');
+    if (state.metaByNode.has(base)) name = base;
+  }
+  return name;
 }
 
 renderer.domElement.addEventListener('click', (e) => {
@@ -221,9 +228,11 @@ function applyDayNight() {
 
   const lampI = 1 - dayF;                                          // 夜间点亮
   const lamphead = state.matByName.get('lamphead');
-  const glass = state.matByName.get('glass');
+  for (const name of ['glass', 'concrete']) {                      // 两种立面材质同步昼夜驱动
+    const m = state.matByName.get(name);
+    if (m && 'emissiveIntensity' in m) m.emissiveIntensity = 0.04 + 0.66 * lampI;
+  }
   if (lamphead && 'emissiveIntensity' in lamphead) lamphead.emissiveIntensity = 2.0 * lampI;
-  if (glass && 'emissiveIntensity' in glass) glass.emissiveIntensity = 0.15 + 0.55 * lampI;
   setCityLifeNight(lampI > 0.5);
 }
 
@@ -447,6 +456,11 @@ setInterval(() => {                                  // 后台兜底：rAF 冻�
   if (performance.now() - _rafAlive > 2000) frame(performance.now());
 }, 1000);
 window.__renderOnce = () => frame(performance.now());
+window.__metaCount = () => state.metaByNode.size;
+window.__glassState = () => {
+  const g = state.matByName.get('glass');
+  return { ei: g.emissiveIntensity, hasEmMap: !!g.emissiveMap, hasMap: !!g.map, emHex: g.emissive.getHexString(), colorHex: g.color.getHexString() };
+};
 window.__insideBuilding = (x, z) => blockedAt(x, z);   // 调试读回：与移动共用同一阻挡判定
 window.__setNodeVisible = (prefix, visible) => {        // 调试：按名称前缀显隐节点
   let n = 0;

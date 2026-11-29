@@ -108,6 +108,7 @@ function pushBusStop(geos, stop) {
 }
 
 export function buildFurniture(city, roads, scene) {
+  window.__furniture = window.__furniture || { crosswalks: 0, lights: 0, stops: 0 };
   const crossings = detectCrossings(roads);
 
   // ---------- 斑马线（单网格合并） ----------
@@ -164,7 +165,58 @@ export function buildFurniture(city, roads, scene) {
     scene.add(stopMesh);
   }
 
-  window.__furniture = { crosswalks: crosswalkCount, lights: headPos.length, stops: (city.busStops || []).length };
+  // ---------- 行道树（真实 natural=tree 优先；<200 则沿次干道程序化补植，README 注明） ----------
+  const treePos = (city.trees || []).map(t => [t.x, -t.y]);
+  if (treePos.length < 200) {
+    for (const r of roads) {
+      if (r.class !== 'secondary' && r.class !== 'tertiary') continue;
+      const w = (r.class === 'secondary' ? 8 : 6) / 2 + 2.5;
+      let acc = 0, side = 1;
+      for (let i = 0; i < r.points.length - 1; i++) {
+        const p1 = r.points[i], p2 = r.points[i + 1];
+        const segL = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+        if (segL < 1e-6) continue;
+        const dx = (p2[0] - p1[0]) / segL, dy = (p2[1] - p1[1]) / segL;
+        const nx = -dy, ny = dx;
+        let t = (45 - (acc % 45)) % 45;
+        while (t <= segL) {
+          const x = p1[0] + dx * t + nx * w * side, y = p1[1] + dy * t + ny * w * side;
+          treePos.push([x, -y]);
+          side = -side;
+          t += 45;
+        }
+        acc += segL;
+      }
+      if (treePos.length >= 650) break;
+    }
+  }
+  if (treePos.length) {
+    const trunkG = new THREE.CylinderGeometry(0.14, 0.18, 2.2, 6); trunkG.translate(0, 1.1, 0);
+    const crownG = new THREE.ConeGeometry(1.5, 3.4, 7); crownG.translate(0, 3.6, 0);
+    const tree = mergeSimple([trunkG, crownG]);
+    const trees = new THREE.InstancedMesh(tree,
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), treePos.length);
+    const d = new THREE.Object3D();
+    const greens = [0x3f7a3a, 0x4a8a42, 0x356d33];
+    treePos.forEach((p, i) => {
+      d.position.set(p[0], 0, p[1]);
+      d.rotation.y = (i * 2.399) % (Math.PI * 2);
+      const s = 0.8 + ((i * 0.618) % 1) * 0.5;
+      d.scale.set(s, s, s);
+      d.updateMatrix();
+      trees.setMatrixAt(i, d.matrix);
+      trees.setColorAt(i, new THREE.Color(greens[i % greens.length]));
+    });
+    trees.instanceMatrix.needsUpdate = true;
+    if (trees.instanceColor) trees.instanceColor.needsUpdate = true;
+    scene.add(trees);
+    window.__furniture.trees = treePos.length;
+    window.__furniture.treesReal = (city.trees || []).length;
+  }
+
+  window.__furniture.crosswalks = crosswalkCount;
+  window.__furniture.lights = headPos.length;
+  window.__furniture.stops = (city.busStops || []).length;
   window.__lightState = (i) => phaseColor((state.elapsed / 18 + state.phases[i % state.phases.length].phase) % 1);
   return { crossings };
 }
