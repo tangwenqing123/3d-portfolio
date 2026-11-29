@@ -1,0 +1,36 @@
+# 3D 求职作品集 — 执行计划
+
+> 设计已确认（对话中用户确认的三大项目方案），本文件按 superpowers 要求落盘。
+> 执行顺序：项目二（零件展台）→ 项目一（城市漫游）→ 项目三（AI 识别）。
+
+## 项目路线图
+
+| 项目 | 数据集 | 目录 | 状态 |
+|---|---|---|---|
+| 🔧 零件交互展台 | ABC Dataset（真实分块 7.9GB，今日用程序化零件先行） | `parts-showcase/` | **进行中** |
+| 🌐 城市虚拟漫游 | OSM XML（osmbuildings.org / Overpass API） | `city-roam/`（待建） | 未开始 |
+| 🤖 3D 物体 AI 分类 | ModelNet40（普林斯顿官网直下） | `model-classifier/`（待建） | 未开始 |
+
+## 项目二：零件展台 — 今日任务分解
+
+**目标**：Three.js 场景一行展示 10 个机械零件，带旋转动画 + 底部标签，悬停高亮 + 点击信息卡。
+
+### 数据来源决策（已核实的事实）
+- ABC 官方渠道：`https://deep-geometry.github.io/abc-dataset`，chunk 0000 的 OBJ 归档 `abc_0000_obj_v00.7z` 实际大小 **7.9 GB**（NYU Archive 直链），HuggingFace 镜像在本网络不可达。
+- **结论**：为取 10 个模型下载 7.9GB 不现实。采用用户指令预留的备选路径："提供下载脚本 **或** 直接给出处理方案"。
+- 双轨：① `download_abc_chunk.py` 保留真实数据下载+提取通道（后续作品升级用）；② `generate_parts.py` 用 numpy 参数化建模生成 10 个代表性零件（齿轮/轴承/法兰/六角螺栓/L支架/传动轴/皮带轮/管接头/六角螺母/垫圈），OBJ 格式与 ABC 数据一致，展示代码与数据来源解耦。
+
+### 任务清单
+1. [x] 落盘本计划
+2. [x] `scripts/download_abc_chunk.py` — 真实 ABC 分块下载脚本（断点续传 + 7z 提取说明）
+3. [x] `scripts/generate_parts.py` — 10 个零件参数化生成（含几何自检：封闭性/法线/归一化），输出 `assets/models/*.obj` + `assets/parts.json`
+4. [x] three.js 本地化（`libs/three/`，离线可用；注意 r186 需同时保留 `three.core.js`）
+5. [x] `index.html` — 一行展台 + 每件自转 + 底部标签 + 悬停高亮 + 点击信息卡（含轴承差速旋转）
+6. [x] 本地服务 + 浏览器截图验证（screenshot-overview.png / screenshot-interact.png，0 运行错误）
+7. [x] verification-before-completion 逐项核查
+
+### 验收标准
+- 打开页面即可看到 10 个零件排成一行，各自缓慢旋转，下方有中文标签
+- 悬停高亮、点击显示名称/类别/面数等信息
+- 无控制台报错（截图为证）
+- 全部资源本地化，双击/本地服务均可打开

@@ -1,0 +1,127 @@
+{
+  "dataset": "parametric-v1",
+  "note": "参数化机械零件（对标 ABC Dataset OBJ 格式）；真实 ABC 分块见 scripts/download_abc_chunk.py",
+  "count": 10,
+  "parts": [
+    {
+      "id": "gear",
+      "file": "models/gear.obj",
+      "name_zh": "直齿轮",
+      "name_en": "Spur Gear",
+      "category": "齿轮类",
+      "spec": "z=18 · m=2.5 · 45 钢调质",
+      "shells": 1,
+      "triangles": 2304,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "bearing",
+      "file": "models/bearing.obj",
+      "name_zh": "深沟球轴承",
+      "name_en": "Deep Groove Bearing",
+      "category": "轴承类",
+      "spec": "6204 · GCr15",
+      "shells": 11,
+      "triangles": 6096,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "flange",
+      "file": "models/flange.obj",
+      "name_zh": "法兰盘",
+      "name_en": "Flange Plate",
+      "category": "法兰类",
+      "spec": "DN25 · Q235B",
+      "shells": 8,
+      "triangles": 1824,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "hex_bolt",
+      "file": "models/hex_bolt.obj",
+      "name_zh": "六角螺栓",
+      "name_en": "Hex Bolt",
+      "category": "紧固件",
+      "spec": "M10×35 · 8.8 级",
+      "shells": 2,
+      "triangles": 252,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "l_bracket",
+      "file": "models/l_bracket.obj",
+      "name_zh": "L 型支架",
+      "name_en": "L-Bracket",
+      "category": "板类",
+      "spec": "40×40 · 钣金 Q235",
+      "shells": 2,
+      "triangles": 24,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "stepped_shaft",
+      "file": "models/stepped_shaft.obj",
+      "name_zh": "台阶轴",
+      "name_en": "Stepped Shaft",
+      "category": "轴类",
+      "spec": "5 段 · 40Cr 调质",
+      "shells": 1,
+      "triangles": 960,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "v_pulley",
+      "file": "models/v_pulley.obj",
+      "name_zh": "V 带轮",
+      "name_en": "V-Belt Pulley",
+      "category": "传动类",
+      "spec": "双槽 A 型 · HT200",
+      "shells": 1,
+      "triangles": 1120,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "pipe_elbow",
+      "file": "models/pipe_elbow.obj",
+      "name_zh": "90° 弯管接头",
+      "name_en": "Pipe Elbow 90°",
+      "category": "管路类",
+      "spec": "DN15 · 20 钢",
+      "shells": 3,
+      "triangles": 3040,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "hex_nut",
+      "file": "models/hex_nut.obj",
+      "name_zh": "六角螺母",
+      "name_en": "Hex Nut",
+      "category": "紧固件",
+      "spec": "M12 · 8 级 · 45 钢",
+      "shells": 1,
+      "triangles": 60,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    },
+    {
+      "id": "washer",
+      "file": "models/washer.obj",
+      "name_zh": "平垫圈",
+      "name_en": "Flat Washer",
+      "category": "紧固件",
+      "spec": "M10 · 65Mn 弹簧钢",
+      "shells": 1,
+      "triangles": 384,
+      "source": "parametric-v1 (numpy)",
+      "unit_note": "normalized max-dim = 1.0"
+    }
+  ]
+}

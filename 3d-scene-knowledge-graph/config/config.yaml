@@ -1,0 +1,46 @@
+# ============================================================
+# 项目全局配置
+# ------------------------------------------------------------
+# 规则：所有文件路径与关键参数都集中在这里，代码中一律通过
+# src/utils.py 的 load_config()/p() 读取，禁止硬编码路径。
+# 相对路径均相对于"项目根目录"（config/ 的上一级）。
+# ============================================================
+
+project:
+  name: "3d-scene-knowledge-graph"
+  version: "0.1.0"
+
+paths:
+  # ---------- 数据目录 ----------
+  raw_dir: "data/raw"              # 原始数据（外部下载，体积大，可随时删除重下）
+  processed_dir: "data/processed"  # 处理后的中间产物
+
+  # ---------- 前端资源 ----------
+  web_dir: "web"
+  web_assets_dir: "web/assets"     # scene.glb / person.glb 等渲染资产
+
+  # ---------- 场景数据 ----------
+  # scene_source 可选：
+  #   synthetic    : 程序合成的客厅场景（无需任何下载，立即可跑通全流程）
+  #   matterport3d : 真实扫描场景（需注册签署协议后手动下载，
+  #                  获取指引见 python src/download_data.py 的输出）
+  scene_source: "synthetic"
+  matterport3d_obj: "data/raw/matterport3d/17DRP5sb8fy/17DRP5sb8fy.obj"
+
+  # ---------- 人体模型 ----------
+  # SMPL-X 官方模型需注册下载（约100MB）。未提供该文件时，
+  # person_model.py 会自动降级为程序生成的"人体替身"，流程不受阻。
+  smplx_model: "data/raw/smplx/SMPLX_NEUTRAL.pkl"
+
+  # ---------- 阶段产物 ----------
+  scene_objects_json: "data/processed/scene_objects.json"  # 物体清单（图谱 Object 节点来源）
+  scene_glb: "web/assets/scene.glb"                        # 前端 Three.js 渲染资产
+
+# ---------- 人-场景交互判定参数（第3步使用） ----------
+interaction:
+  contact_threshold_m: 0.02        # 距离阈值：<2cm 判定为"接触"
+  contact_height_bands_m:          # 按接触点高度划分交互类型（米，相对地面）
+    standing:  [0.00, 0.15]        # 脚部高度接触 -> 站
+    sitting:   [0.30, 0.55]        # 臀部高度接触 -> 坐
+    touching:  [0.60, 1.60]        # 手部高度接触 -> 触摸
+    leaning:   [0.85, 1.20]        # 背/躯干高度接触 -> 靠

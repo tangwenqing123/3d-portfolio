@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机械零件交互展台 · Parts Showcase</title>
+<style>
+  :root {
+    --bg: #0b0e13; --panel: rgba(15, 20, 28, .82); --line: rgba(120, 150, 190, .18);
+    --txt: #dbe4ee; --dim: #8fa0b4; --accent: #4f8ef7; --accent2: #f7b84f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: var(--txt); }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+
+  /* 顶部标题 */
+  #title { position: fixed; top: 22px; left: 26px; z-index: 10; pointer-events: none; }
+  #title h1 { font-size: 21px; font-weight: 700; letter-spacing: 1px; }
+  #title p { font-size: 12px; color: var(--dim); margin-top: 5px; letter-spacing: 2px; }
+  #badge { position: fixed; top: 24px; right: 26px; z-index: 10; font-size: 11px; color: var(--dim);
+    border: 1px solid var(--line); border-radius: 20px; padding: 6px 14px; background: var(--panel);
+    backdrop-filter: blur(6px); }
+  #badge b { color: var(--accent2); font-weight: 600; }
+
+  /* 底部提示 */
+  #hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+    font-size: 12px; color: var(--dim); letter-spacing: 1px; pointer-events: none;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 7px 18px; }
+  #hint i { font-style: normal; color: var(--accent); margin: 0 3px; }
+
+  /* 信息面板 */
+  #info { position: fixed; right: 26px; bottom: 60px; z-index: 12; width: 288px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    backdrop-filter: blur(10px); padding: 18px 20px; display: none;
+    box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  #info.show { display: block; animation: slide .25s ease; }
+  @keyframes slide { from { opacity: 0; transform: translateY(12px);} to { opacity: 1; transform: none;} }
+  #info h2 { font-size: 19px; margin-bottom: 2px; }
+  #info .en { font-size: 12px; color: var(--dim); margin-bottom: 12px; }
+  #info .row { display: flex; justify-content: space-between; font-size: 12.5px;
+    padding: 7px 0; border-top: 1px dashed var(--line); }
+  #info .row span:first-child { color: var(--dim); }
+  #info .row span:last-child { color: var(--txt); font-weight: 500; }
+  #info .cat { display: inline-block; font-size: 11px; color: var(--accent);
+    border: 1px solid rgba(79,142,247,.4); border-radius: 4px; padding: 2px 8px; margin-bottom: 10px; }
+  #infoClose { position: absolute; top: 10px; right: 12px; cursor: pointer; color: var(--dim);
+    font-size: 15px; background: none; border: none; }
+  #infoClose:hover { color: var(--txt); }
+
+  /* 加载层 */
+  #loader { position: fixed; inset: 0; z-index: 50; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    transition: opacity .5s; }
+  #loader.hide { opacity: 0; pointer-events: none; }
+  #loader .ring { width: 44px; height: 44px; border-radius: 50%;
+    border: 3px solid rgba(79,142,247,.15); border-top-color: var(--accent); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg);} }
+  #loader p { font-size: 13px; color: var(--dim); letter-spacing: 1px; }
+  #bar { width: 220px; height: 3px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+  #bar div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width .3s; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="title">
+  <h1>机械零件交互展台</h1>
+  <p>INTERACTIVE PARTS SHOWCASE · THREE.JS</p>
+</div>
+<div id="badge">数据源 · <b>参数化 CAD 模型 v1</b>（格式对标 ABC Dataset）</div>
+<div id="hint"><i>拖拽</i>旋转视角 · <i>滚轮</i>缩放 · <i>悬停</i>高亮 · <i>点击</i>查看零件详情</div>
+
+<div id="info">
+  <button id="infoClose">✕</button>
+  <h2 id="iName">—</h2>
+  <div class="en" id="iEn">—</div>
+  <div class="cat" id="iCat">—</div>
+  <div class="row"><span>规格 / 材料</span><span id="iSpec">—</span></div>
+  <div class="row"><span>几何壳体</span><span id="iShells">—</span></div>
+  <div class="row"><span>三角面数</span><span id="iTris">—</span></div>
+  <div class="row"><span>模型文件</span><span id="iFile">—</span></div>
+</div>
+
+<div id="loader">
+  <div class="ring"></div>
+  <p id="loadText">正在加载零件模型…</p>
+  <div id="bar"><div id="barFill"></div></div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+    "three": "./libs/three/three.module.min.js",
+    "three/addons/": "./libs/three/addons/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+
+/* ------------------------------------------------ 渲染器 / 场景 / 相机 */
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.3;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0e13);
+scene.fog = new THREE.Fog(0x0b0e13, 14, 34);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0.5, 4.6, 14.2);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.target.set(0, 0.7, 0);
+controls.minDistance = 2.5;
+controls.maxDistance = 28;
+controls.maxPolarAngle = Math.PI * 0.52;
+
+/* ------------------------------------------------ 灯光 */
+scene.add(new THREE.HemisphereLight(0x9db6d6, 0x1a140c, 0.85));
+
+const key = new THREE.DirectionalLight(0xfff2df, 2.6);
+key.position.set(6, 9, 7);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -11; key.shadow.camera.right = 11;
+key.shadow.camera.top = 8; key.shadow.camera.bottom = -8;
+key.shadow.camera.far = 30;
+key.shadow.bias = -0.0004;
+key.shadow.radius = 4;
+scene.add(key);
+
+const rim = new THREE.DirectionalLight(0x5f8fff, 1.5);
+rim.position.set(-8, 5, -6);
+scene.add(rim);
+
+const fill = new THREE.DirectionalLight(0x8fb6ff, 0.7);
+fill.position.set(0, 3.5, 12);
+scene.add(fill);
+
+/* ------------------------------------------------ 地面（渐变 + 接影） */
+function makeFloorTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 1024;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(512, 512, 60, 512, 512, 500);
+  grad.addColorStop(0, '#1a212c'); grad.addColorStop(0.55, '#12171f'); grad.addColorStop(1, '#0b0e13');
+  g.fillStyle = grad; g.fillRect(0, 0, 1024, 1024);
+  g.strokeStyle = 'rgba(130,160,200,0.05)'; g.lineWidth = 1;
+  for (let i = -10; i <= 10; i++) {
+    g.beginPath(); g.moveTo(512 + i * 48, 0); g.lineTo(512 + i * 48, 1024); g.stroke();
+    g.beginPath(); g.moveTo(0, 512 + i * 48); g.lineTo(1024, 512 + i * 48); g.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(36, 36),
+  new THREE.MeshStandardMaterial({ map: makeFloorTexture(), roughness: 0.92, metalness: 0.05 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+/* ------------------------------------------------ 底部标签（canvas 精灵） */
+function makeLabelSprite(p) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 150;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(13,17,24,0.78)';
+  const r = 18;
+  g.beginPath();
+  g.roundRect(6, 6, 500, 138, r);
+  g.fill();
+  g.strokeStyle = 'rgba(110,150,210,0.35)'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#e8eef6';
+  g.font = "600 46px 'Microsoft YaHei', sans-serif";
+  g.textAlign = 'center';
+  g.fillText(p.name_zh, 256, 64);
+  g.fillStyle = '#7f93ab';
+  g.font = "26px 'Microsoft YaHei', sans-serif";
+  g.fillText(`${p.category} · ${p.spec}`, 256, 110);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.scale.set(1.5, 1.5 * 150 / 512, 1);
+  return sp;
+}
+
+/* ------------------------------------------------ 展台底座 */
+function makePedestal() {
+  const grp = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.62, 0.68, 0.5, 48),
+    new THREE.MeshStandardMaterial({ color: 0x1c232e, roughness: 0.6, metalness: 0.5 })
+  );
+  body.position.y = 0.25; body.castShadow = true; body.receiveShadow = true;
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.62, 0.022, 12, 64),
+    new THREE.MeshStandardMaterial({ color: 0x4f8ef7, roughness: 0.35, metalness: 0.7,
+      emissive: 0x1c4fb0, emissiveIntensity: 0.55 })
+  );
+  ring.rotation.x = Math.PI / 2; ring.position.y = 0.5;
+  const top = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.6, 0.6, 0.03, 48),
+    new THREE.MeshStandardMaterial({ color: 0x2a3442, roughness: 0.35, metalness: 0.75 })
+  );
+  top.position.y = 0.515; top.receiveShadow = true;
+  grp.add(body, ring, top);
+  return grp;
+}
+
+/* ------------------------------------------------ 加载与搭建 */
+const SPIN = { bearing: { shell1: -1.15, ball: 0.85 } };   // 轴承差速旋转（内圈/滚珠）
+const SPACING = 1.75;
+const partsRoot = new THREE.Group();
+scene.add(partsRoot);
+
+const pickables = [];
+const partEntries = [];   // { group, meshes, baseColor, speed, entry }
+
+function accentFor(i) {
+  // 同一钢色系，微小色相差异区分零件
+  const t = 0.62 + 0.10 * Math.sin(i * 1.7);
+  return new THREE.Color().setHSL(0.58, 0.06 + 0.04 * (i % 3), t);
+}
+
+async function build() {
+  const res = await fetch('./assets/parts.json');
+  if (!res.ok) throw new Error('parts.json 加载失败: ' + res.status);
+  const manifest = await res.json();
+
+  const loader = new OBJLoader();
+  const N = manifest.parts.length;
+  let done = 0;
+
+  for (let i = 0; i < N; i++) {
+    const p = manifest.parts[i];
+    const text = await loader.loadAsync('./assets/' + p.file);
+    const group = makePedestal();
+    const holder = new THREE.Group();
+    holder.position.y = 0.53;
+
+    const mat = new THREE.MeshStandardMaterial({
+      color: accentFor(i), metalness: 0.85, roughness: 0.38,
+      emissive: 0x000000, flatShading: false
+    });
+    const meshes = [];
+    text.traverse(o => {
+      if (o.isMesh) {
+        o.material = mat;
+        o.castShadow = true;
+        o.userData.partIndex = i;
+        meshes.push(o);
+        pickables.push(o);
+      }
+    });
+    // 整体包围盒 -> 落座于底座顶面并居中
+    const box = new THREE.Box3().setFromObject(text);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    text.position.set(-center.x, -box.min.y, -center.z);
+
+    // 轴承差速: 按 shell 名拆分旋转组
+    const spins = SPIN[p.id];
+    if (spins) {
+      text.children.forEach(ch => {
+        const m = /shell(\d+)/.exec(ch.name || '');
+        if (!m) return;
+        const si = +m[1];
+        ch.userData.spin = si === 0 ? 0 : (si === 1 ? spins.shell1 : spins.ball);
+      });
+    }
+
+    holder.add(text);
+    group.add(holder);
+    group.position.x = (i - (N - 1) / 2) * SPACING;
+    partsRoot.add(group);
+
+    const label = makeLabelSprite(p);
+    label.position.set(group.position.x, 0.32, 1.25);
+    scene.add(label);
+
+    partEntries.push({
+      meta: p, holder, meshes, mat,
+      speed: 0.42 + 0.13 * ((i * 7) % 5) / 4,
+      baseColor: accentFor(i),
+      label
+    });
+    done++;
+    document.getElementById('barFill').style.width = (done / N * 100) + '%';
+    document.getElementById('loadText').textContent = `加载零件 ${done}/${N} · ${p.name_zh}`;
+  }
+}
+
+/* ------------------------------------------------ 拾取交互（悬停高亮 + 点击详情） */
+const ray = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let hovered = -1, selected = -1;
+
+function setHighlight(idx, on, strong = false) {
+  if (idx < 0) return;
+  const e = partEntries[idx];
+  e.mat.emissive.setHex(on ? (strong ? 0x2f6fe0 : 0x1c4a9c) : 0x000000);
+  e.mat.emissiveIntensity = on ? (strong ? 0.85 : 0.5) : 0;
+  e.mat.color.copy(e.baseColor);
+  if (on) e.mat.color.lerp(new THREE.Color(0x9fc4ff), strong ? 0.35 : 0.18);
+}
+
+addEventListener('pointermove', ev => {
+  mouse.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(pickables, false)[0];
+  const idx = hit ? hit.object.userData.partIndex : -1;
+  if (idx !== hovered) {
+    if (hovered >= 0 && hovered !== selected) setHighlight(hovered, false);
+    if (idx >= 0 && idx !== selected) setHighlight(idx, true, false);
+    hovered = idx;
+    document.body.style.cursor = idx >= 0 ? 'pointer' : 'default';
+  }
+});
+
+const infoEl = document.getElementById('info');
+function showInfo(idx) {
+  const p = partEntries[idx].meta;
+  document.getElementById('iName').textContent = p.name_zh;
+  document.getElementById('iEn').textContent = p.name_en;
+  document.getElementById('iCat').textContent = p.category;
+  document.getElementById('iSpec').textContent = p.spec;
+  document.getElementById('iShells').textContent = p.shells;
+  document.getElementById('iTris').textContent = p.triangles.toLocaleString();
+  document.getElementById('iFile').textContent = p.file.split('/').pop();
+  infoEl.classList.add('show');
+}
+document.getElementById('infoClose').onclick = () => {
+  infoEl.classList.remove('show');
+  if (selected >= 0) setHighlight(selected, false);
+  selected = -1;
+};
+
+addEventListener('click', ev => {
+  if (ev.target.closest('#info')) return;
+  mouse.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(pickables, false)[0];
+  const idx = hit ? hit.object.userData.partIndex : -1;
+  if (selected >= 0 && selected !== idx) setHighlight(selected, false);
+  if (idx >= 0) { setHighlight(idx, true, true); selected = idx; showInfo(idx); }
+  else { selected = -1; infoEl.classList.remove('show'); }
+});
+
+/* ------------------------------------------------ 主循环 */
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = clock.getDelta();
+  const t = clock.elapsedTime;
+  for (const e of partEntries) {
+    e.holder.rotation.y += e.speed * dt;
+    e.holder.children[0].children.forEach(ch => {
+      if (ch.userData.spin) ch.rotation.y += ch.userData.spin * dt * 1.4;
+    });
+    e.label.position.y = 0.32 + Math.sin(t * 1.4 + e.holder.position.x * 2.1) * 0.02;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+build().then(() => {
+  document.getElementById('loader').classList.add('hide');
+  animate();
+}).catch(err => {
+  document.getElementById('loadText').textContent = '加载失败: ' + err.message;
+  document.getElementById('loadText').style.color = '#f77';
+  console.error(err);
+});
+</script>
+</body>
+</html>
