@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { applyFacade } from './city-facade.js';
 
 // ---- 错误收集（收集器本体在 index.html 内联脚本；这里只挂 console.error） ----
 window.__errors = window.__errors || [];
@@ -148,6 +149,7 @@ new GLTFLoader().load(
         state.matByName.set(o.material.name, o.material);
       }
     });
+    applyFacade(state.matByName, state.buildingMeshes);
     let lamps = 0, roadsN = 0, waterN = 0;
     city.traverse((o) => {
       if (o.name.startsWith('lamp')) lamps++;

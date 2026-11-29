@@ -21,7 +21,7 @@ ROAD_WIDTH = {"trunk": 12.0, "primary": 10.0, "secondary": 8.0, "tertiary": 6.0}
 RENDER_ROADS = ("trunk", "primary", "secondary", "tertiary")
 LAMP_CLASSES = ("trunk", "primary", "secondary")
 LAMP_SPACING = 30.0
-MATERIALS = ("glass", "concrete", "road", "water", "pole", "lamphead", "ground", "grass")
+MATERIALS = ("glass", "concrete", "road", "water", "pole", "lamphead", "ground", "grass", "roofcap")
 MAX_TRIS = 3_000_000
 MAX_GLB_MB = 20.0
 LAMP_POLE_R, LAMP_POLE_H, LAMP_HEAD_R = 0.12, 6.0, 0.35
@@ -260,7 +260,9 @@ def link_obj(bpy, name, me, mat, location=(0.0, 0.0, 0.0)):
 
 
 def build_building_meshes(bpy, model, mats):
-    """每建筑：Blender 原生 Z-up——底环 z=0、顶环 z=h + 耳裁剪顶盖 + 侧壁。返回 meta dict。"""
+    """每建筑：Blender 原生 Z-up——底环 z=0、顶环 z=h + 耳裁剪顶盖 + 侧壁。
+    材质分组：侧壁 group0（glass/concrete，窗格贴图载体）、顶/底盖 group1（roofcap 素色）。
+    UV：窗距 3m——侧面沿周长/高度立方投影，顶盖平面投影。"""
     meta = {"buildings": {}}
     tris_total = 0
     for b in model["buildings"]:
@@ -280,7 +282,31 @@ def build_building_meshes(bpy, model, mats):
             tris.append((i, n + j, n + i))
         name = f"bld_{b['id']}"
         me = mesh_from_tris(bpy, name, verts, tris)
-        link_obj(bpy, name, me, mats["glass" if b["areaM2"] > GLASS_AREA_M2 else "concrete"])
+
+        # 材质分组：faces 顺序 = 顶盖 + 底盖（2*len(caps) 个）在前，侧壁在后
+        n_cap_faces = 2 * len(caps)
+        me.materials.append(mats["glass" if b["areaM2"] > GLASS_AREA_M2 else "concrete"])  # 0 侧壁
+        me.materials.append(mats["roofcap"])                                                # 1 顶/底盖
+        for pi, poly in enumerate(me.polygons):
+            poly.material_index = 1 if pi < n_cap_faces else 0
+
+        # UV（窗距 3m）：顶/底盖平面投影；侧面 u=周长累计/3, v=高度/3
+        uv = me.uv_layers.new(name="UVMap")
+        cum = [0.0]
+        for i in range(1, n):
+            cum.append(cum[-1] + math.dist(ring[i], ring[i - 1]))
+        cum.append(cum[-1] + math.dist(ring[0], ring[n - 1]))   # ring[0] 闭合处
+        for pi, poly in enumerate(me.polygons):
+            is_cap = pi < n_cap_faces
+            for li in poly.loop_indices:
+                vi = me.loops[li].vertex_index
+                x, y, z = verts[vi]
+                if is_cap:
+                    uv.data[li].uv = (x / 3.0, y / 3.0)
+                else:
+                    uv.data[li].uv = (cum[vi % n] / 3.0, z / 3.0)
+
+        link_obj(bpy, name, me, None)
         meta["buildings"][name] = {
             "name": b.get("name"),
             "finalHeightM": round(h, 2),
@@ -457,6 +483,7 @@ def run_build(args):
         "ground": make_mat(bpy, "ground", (0.55, 0.54, 0.52), 0.0, 1.0),   # 评审 I-1：与道路分色
         "water": make_mat(bpy, "water", (0.10, 0.30, 0.45), 0.2, 0.15),
         "grass": make_mat(bpy, "grass", (0.32, 0.52, 0.28), 0.0, 0.95),
+        "roofcap": make_mat(bpy, "roofcap", (0.35, 0.35, 0.37), 0.0, 0.9),
         "pole": make_mat(bpy, "pole", (0.15, 0.15, 0.17), 0.0, 0.7),
         "lamphead": make_mat(bpy, "lamphead", (1.0, 0.95, 0.8), 0.0, 0.5,
                              emission=(1.0, 0.9, 0.6), emis_strength=2.0),
