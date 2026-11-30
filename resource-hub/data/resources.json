@@ -1,0 +1,574 @@
+{
+  "meta": {
+    "title": "Three.js & Blender 全流程资源目录",
+    "source": "Three.js & Blender.html（资源中心页面整理）",
+    "schema": "resource-hub/resources@1.0",
+    "note": "category 内 id 唯一；badge 为页面原始标注；tags 供前台搜索",
+    "categories_count": 6,
+    "items_count": 42
+  },
+  "categories": [
+    {
+      "id": "official-docs",
+      "name": "官方文档与参考",
+      "desc": "访问权威资源，确保使用最新、最准确的 API 和技术规范",
+      "icon": "book",
+      "items": [
+        {
+          "id": "threejs-api-docs",
+          "name": "Three.js 官方 API 文档",
+          "url": "https://threejs.org/docs/",
+          "badge": "核心",
+          "desc": "Three.js 是基于 WebGL/WebGPU 的开源 3D 图形 JavaScript 库，为 Web 3D 开发提供高层 API。",
+          "tags": [
+            "three.js",
+            "api",
+            "webgl",
+            "webgpu"
+          ]
+        },
+        {
+          "id": "threejs-llms-full",
+          "name": "Three.js LLM 完整参考",
+          "url": "https://threejs.org/docs/llms-full.txt",
+          "badge": "AI 适用",
+          "desc": "官方为 AI 代理维护的完整 API 文本参考，可直接作为技能包语料；已由 fetch_external.py 抓取到 external/threejs/。",
+          "tags": [
+            "three.js",
+            "llm",
+            "ai",
+            "语料"
+          ],
+          "local_path": "external/threejs/llms-full.txt"
+        },
+        {
+          "id": "threejs-manual",
+          "name": "Three.js 手册与教程",
+          "url": "https://threejs.org/manual/",
+          "badge": null,
+          "desc": "官方手册：安装、本地运行、导入方式等入门必读。",
+          "tags": [
+            "three.js",
+            "manual",
+            "教程"
+          ]
+        },
+        {
+          "id": "threejs-github",
+          "name": "Three.js GitHub 仓库",
+          "url": "https://github.com/mrdoob/three.js",
+          "badge": null,
+          "desc": "源码、examples、发布版本；issue/PR 与社区讨论主阵地。",
+          "tags": [
+            "three.js",
+            "github",
+            "源码"
+          ]
+        },
+        {
+          "id": "blender-manual",
+          "name": "Blender 用户手册",
+          "url": "https://docs.blender.org/",
+          "badge": "核心",
+          "desc": "Blender 是最强大的开源 3D 创作套件，集建模、雕刻、UV 展开、材质、动画、渲染于一体。",
+          "tags": [
+            "blender",
+            "manual",
+            "建模"
+          ]
+        },
+        {
+          "id": "blender-python-api",
+          "name": "Blender Python API 参考",
+          "url": "https://docs.blender.org/api/current/",
+          "badge": null,
+          "desc": "bpy 模块完整 API，headless 自动化建模/导出的基础（本作品集 city-roam 管线即依赖它）。",
+          "tags": [
+            "blender",
+            "python",
+            "bpy",
+            "脚本"
+          ]
+        },
+        {
+          "id": "blender-scripting",
+          "name": "Blender 脚本与插件开发",
+          "url": "https://docs.blender.org/manual/en/latest/advanced/scripting/",
+          "badge": null,
+          "desc": "文本编辑器、Add-on 结构、驱动与批处理等进阶脚本主题。",
+          "tags": [
+            "blender",
+            "addon",
+            "插件"
+          ]
+        },
+        {
+          "id": "blender-get-involved",
+          "name": "Blender 社区与贡献",
+          "url": "https://www.blender.org/get-involved/",
+          "badge": null,
+          "desc": "参与 Blender 开发、翻译、文档与测试的入口。",
+          "tags": [
+            "blender",
+            "社区",
+            "贡献"
+          ]
+        },
+        {
+          "id": "threejs-useful-links",
+          "name": "Three.js 有用链接",
+          "url": "https://threejs.org/docs/#manual/en/introduction/Useful-links",
+          "badge": "精选",
+          "desc": "官方维护的编辑器、物理引擎、加载器、调试工具等生态索引。",
+          "tags": [
+            "three.js",
+            "生态",
+            "工具"
+          ]
+        },
+        {
+          "id": "gltf-2.0-spec",
+          "name": "glTF 2.0 规范",
+          "url": "https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/README.md",
+          "badge": "标准",
+          "desc": "连接 Blender 与 Three.js 的通用语言；PBR 材质、骨骼动画、Draco 扩展均定义于此。",
+          "tags": [
+            "gltf",
+            "规范",
+            "khronos",
+            "标准"
+          ]
+        },
+        {
+          "id": "webgl-spec",
+          "name": "WebGL 规范",
+          "url": "https://www.khronos.org/registry/webgl/specs/latest/1.0/",
+          "badge": null,
+          "desc": "Three.js WebGLRenderer 底层渲染接口的标准定义。",
+          "tags": [
+            "webgl",
+            "规范",
+            "khronos"
+          ]
+        },
+        {
+          "id": "webgpu-spec",
+          "name": "WebGPU 规范",
+          "url": "https://www.w3.org/TR/webgpu/",
+          "badge": null,
+          "desc": "下一代图形 API；Three.js WebGPURenderer 与 TSL 着色语言的目标平台。",
+          "tags": [
+            "webgpu",
+            "规范",
+            "w3c",
+            "tsl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills-packs",
+      "name": "AI 技能包仓库",
+      "desc": "为 Claude Code、Cursor 等 AI 编程助手封装的专业知识库（正文已抓取至 external/repos/）",
+      "icon": "magic",
+      "items": [
+        {
+          "id": "pack-threejs-skills",
+          "name": "CloudAI-X/threejs-skills",
+          "url": "https://github.com/CloudAI-X/threejs-skills",
+          "badge": "10 技能",
+          "desc": "覆盖 Three.js 核心领域的技能合集：fundamentals/geometry/materials/lighting/loaders/animation/asset-pipeline 等。",
+          "tags": [
+            "技能包",
+            "three.js",
+            "ai"
+          ],
+          "local_path": "external/repos/threejs-skills"
+        },
+        {
+          "id": "pack-product-skills",
+          "name": "doofly/blender-threejs-product-skills",
+          "url": "https://github.com/doofly/blender-threejs-product-skills",
+          "badge": "资产管线",
+          "desc": "四个技能把工程模型变成 Web 3D 资产：lowpoly 降面、basecolor 烘焙、产品布光、光照预烘焙。",
+          "tags": [
+            "技能包",
+            "blender",
+            "烘焙",
+            "管线"
+          ],
+          "local_path": "external/repos/blender-threejs-product-skills"
+        },
+        {
+          "id": "pack-blender-export",
+          "name": "kevinbadi/blender-skills",
+          "url": "https://github.com/kevinbadi/blender-skills",
+          "badge": "一键导出",
+          "desc": "Blender 场景导出压缩 GLB 并生成独立 Three.js HTML 查看器（轨道控制/光照/自动旋转）。",
+          "tags": [
+            "技能包",
+            "blender",
+            "glb",
+            "查看器"
+          ],
+          "local_path": "external/repos/blender-skills"
+        },
+        {
+          "id": "pack-llm-reference",
+          "name": "Three.js 官方 LLM 参考（awesomeskills）",
+          "url": "https://www.awesomeskills.dev/zh-CN/skill/tiktoklive-threejs",
+          "badge": "AI 优化",
+          "desc": "基于官方 llms-full.txt 的技能封装：避免过时 CDN/r128 API、TSL 完整参考、按任务类型按需加载文档。",
+          "tags": [
+            "技能包",
+            "llm",
+            "tsl",
+            "three.js"
+          ],
+          "local_path": "external/threejs/llms-full.txt"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "实用工具",
+      "desc": "加速开发流程的必备工具",
+      "icon": "tool",
+      "items": [
+        {
+          "id": "tool-threejs",
+          "name": "Three.js",
+          "url": "https://threejs.org/",
+          "badge": null,
+          "desc": "最主流的 Web 3D JavaScript 库，全球生态最完善。",
+          "tags": [
+            "three.js",
+            "webgl"
+          ]
+        },
+        {
+          "id": "tool-blender",
+          "name": "Blender",
+          "url": "https://www.blender.org/",
+          "badge": null,
+          "desc": "开源 3D 创作套件，集建模、动画、渲染于一体；本作品集各项目均以 Blender headless 构建资产。",
+          "tags": [
+            "blender",
+            "建模"
+          ]
+        },
+        {
+          "id": "tool-gltf",
+          "name": "glTF",
+          "url": "https://www.khronos.org/gltf/",
+          "badge": null,
+          "desc": "连接 Blender 与 Three.js 的标准 3D 格式（\"3D 领域的 JPEG\"）。",
+          "tags": [
+            "gltf",
+            "格式",
+            "标准"
+          ]
+        },
+        {
+          "id": "tool-draco",
+          "name": "Draco",
+          "url": "https://github.com/google/draco",
+          "badge": null,
+          "desc": "3D 几何数据压缩库，GLB 导出时启用可大幅缩小体积（Three.js 侧配 DRACOLoader）。",
+          "tags": [
+            "draco",
+            "压缩",
+            "优化"
+          ]
+        },
+        {
+          "id": "tool-orbitcontrols",
+          "name": "OrbitControls",
+          "url": "https://threejs.org/docs/#examples/en/controls/OrbitControls",
+          "badge": null,
+          "desc": "Three.js 交互控制器，实现旋转、缩放、平移；examples/jsm/controls/ 下按需引入。",
+          "tags": [
+            "three.js",
+            "交互",
+            "控制器"
+          ]
+        },
+        {
+          "id": "tool-blender-mcp",
+          "name": "Blender MCP",
+          "url": "https://github.com/anthropics/model-context-protocol",
+          "badge": null,
+          "desc": "模型上下文协议：让 AI 代理直接操控 Blender 场景（建模/材质/导出）。",
+          "tags": [
+            "mcp",
+            "ai",
+            "blender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "学习教程",
+      "desc": "从基础到高级的系统化学习资源",
+      "icon": "graduation",
+      "items": [
+        {
+          "id": "learn-threejs-journey",
+          "name": "Three.js Journey",
+          "url": "https://threejs-journey.com/",
+          "badge": "推荐",
+          "desc": "Bruno Simon 的付费系统课，Web 3D 学习公认标杆，覆盖着色器、性能与 R3F。",
+          "tags": [
+            "教程",
+            "three.js",
+            "付费"
+          ]
+        },
+        {
+          "id": "learn-threejs-fundamentals",
+          "name": "Three.js Fundamentals",
+          "url": "https://threejsfundamentals.org/",
+          "badge": null,
+          "desc": "免费经典教程站；现已并入 threejs.org/manual 持续维护，旧链接自动跳转。",
+          "tags": [
+            "教程",
+            "three.js",
+            "免费"
+          ]
+        },
+        {
+          "id": "learn-blender-youtube",
+          "name": "Blender 官方频道",
+          "url": "https://www.youtube.com/c/BlenderOfficial",
+          "badge": null,
+          "desc": "官方发布说明、演示与教程视频。",
+          "tags": [
+            "教程",
+            "blender",
+            "视频"
+          ]
+        },
+        {
+          "id": "learn-cgcookie",
+          "name": "CG Cookie",
+          "url": "https://cgcookie.com/",
+          "badge": null,
+          "desc": "Blender 建模/雕刻/动画系统课程平台。",
+          "tags": [
+            "教程",
+            "blender",
+            "付费"
+          ]
+        },
+        {
+          "id": "learn-blender-studio",
+          "name": "Blender Studio（开放电影）",
+          "url": "https://studio.blender.org/",
+          "badge": "电影",
+          "desc": "Blender 官方影视工作室：Spring / Sprite Fright / Charge 等开放电影的全套工程文件与培训，学习工业级电影管线的第一手素材。",
+          "tags": [
+            "教程",
+            "blender",
+            "电影",
+            "工程文件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "name": "社区与示例",
+      "desc": "获取帮助、分享作品、参与讨论，并从实际项目中获取灵感",
+      "icon": "users",
+      "items": [
+        {
+          "id": "comm-threejs-forum",
+          "name": "Three.js 论坛",
+          "url": "https://discourse.threejs.org/",
+          "badge": "官方",
+          "desc": "官方 Discourse 论坛，核心维护者在线答疑。",
+          "tags": [
+            "社区",
+            "three.js",
+            "论坛"
+          ]
+        },
+        {
+          "id": "comm-blender-se",
+          "name": "Blender Stack Exchange",
+          "url": "https://blender.stackexchange.com/",
+          "badge": null,
+          "desc": "Blender 问答主站，脚本与几何节点问题覆盖率高。",
+          "tags": [
+            "社区",
+            "blender",
+            "问答"
+          ]
+        },
+        {
+          "id": "comm-r-threejs",
+          "name": "r/threejs",
+          "url": "https://www.reddit.com/r/threejs/",
+          "badge": null,
+          "desc": "Reddit Three.js 社区，作品展示与技术讨论。",
+          "tags": [
+            "社区",
+            "three.js",
+            "reddit"
+          ]
+        },
+        {
+          "id": "comm-r-blender",
+          "name": "r/blender",
+          "url": "https://www.reddit.com/r/blender/",
+          "badge": null,
+          "desc": "Reddit Blender 社区，灵感与作品反馈。",
+          "tags": [
+            "社区",
+            "blender",
+            "reddit"
+          ]
+        },
+        {
+          "id": "ex-threejs-examples",
+          "name": "Three.js 官方示例",
+          "url": "https://threejs.org/examples/",
+          "badge": "精选",
+          "desc": "数百个可运行示例（webgl_loader_gltf、instancing、postprocessing 等），学 API 最快的入口。",
+          "tags": [
+            "示例",
+            "three.js"
+          ]
+        },
+        {
+          "id": "ex-threejs-examples-gh",
+          "name": "GitHub 示例仓库",
+          "url": "https://github.com/mrdoob/three.js/tree/dev/examples",
+          "badge": null,
+          "desc": "官方示例源码目录，与 three.js 版本同步。",
+          "tags": [
+            "示例",
+            "three.js",
+            "github"
+          ]
+        },
+        {
+          "id": "ex-blender-gallery",
+          "name": "Blender 画廊",
+          "url": "https://www.blender.org/gallery/",
+          "badge": null,
+          "desc": "官方精选渲染/开放电影作品集。",
+          "tags": [
+            "灵感",
+            "blender"
+          ]
+        },
+        {
+          "id": "ex-sintel",
+          "name": "Sintel 开源电影",
+          "url": "https://www.sintel.org/",
+          "badge": null,
+          "desc": "Blender 基金会开源电影，全套工程文件可下载学习工业级流程。",
+          "tags": [
+            "灵感",
+            "blender",
+            "开源电影"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow-refs",
+      "name": "工作流参考文档",
+      "desc": "五步工作流各环节的官方参考，与 content/workflow/ 教程一一对应",
+      "icon": "route",
+      "items": [
+        {
+          "id": "wf-blender-modeling",
+          "name": "Blender 建模手册",
+          "url": "https://docs.blender.org/manual/en/latest/modeling/",
+          "badge": "第 1 步",
+          "desc": "网格建模、修改器、曲面与雕刻。",
+          "tags": [
+            "工作流",
+            "blender",
+            "建模"
+          ]
+        },
+        {
+          "id": "wf-principled-bsdf",
+          "name": "Principled BSDF",
+          "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html",
+          "badge": "第 2 步",
+          "desc": "Blender 的 PBR 着色器，导出 glTF 时自动映射到 MeshStandardMaterial。",
+          "tags": [
+            "工作流",
+            "pbr",
+            "材质"
+          ]
+        },
+        {
+          "id": "wf-meshstandard",
+          "name": "MeshStandardMaterial",
+          "url": "https://threejs.org/docs/#api/en/materials/MeshStandardMaterial",
+          "badge": "第 2 步",
+          "desc": "Three.js 侧的 PBR 材质（color/roughness/metalness/贴图通道）。",
+          "tags": [
+            "工作流",
+            "pbr",
+            "材质"
+          ]
+        },
+        {
+          "id": "wf-gltf-exporter",
+          "name": "Blender glTF 导出器",
+          "url": "https://docs.blender.org/manual/en/latest/addons/io_scene_gltf2.html",
+          "badge": "第 3 步",
+          "desc": "glTF 2.0 导出选项（Draco、动画、Y-up 约定）详解。",
+          "tags": [
+            "工作流",
+            "glb",
+            "导出"
+          ]
+        },
+        {
+          "id": "wf-gltfloader",
+          "name": "GLTFLoader",
+          "url": "https://threejs.org/docs/#api/en/loaders/GLTFLoader",
+          "badge": "第 4 步",
+          "desc": "异步加载 GLB/gltf，支持 Draco/KTX2 扩展与动画混合。",
+          "tags": [
+            "工作流",
+            "three.js",
+            "加载"
+          ]
+        },
+        {
+          "id": "wf-run-locally",
+          "name": "本地运行 Three.js",
+          "url": "https://threejs.org/docs/#manual/en/introduction/How-to-run-things-locally",
+          "badge": "第 5 步",
+          "desc": "为什么需要本地服务器（fetch/模块 CORS），python -m http.server 即可。",
+          "tags": [
+            "工作流",
+            "部署",
+            "本地"
+          ]
+        },
+        {
+          "id": "wf-perf-optimizing",
+          "name": "Web 性能优化（Google）",
+          "url": "https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency",
+          "badge": "第 5 步",
+          "desc": "内容效率与加载优化方法论（懒加载、预加载、压缩）。",
+          "tags": [
+            "工作流",
+            "性能",
+            "加载"
+          ]
+        }
+      ]
+    }
+  ]
+}

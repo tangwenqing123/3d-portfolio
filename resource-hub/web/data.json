@@ -1,0 +1,1701 @@
+{
+ "generated_at": "2026-11-30T08:00:11",
+ "resources": {
+  "meta": {
+   "title": "Three.js & Blender 全流程资源目录",
+   "source": "Three.js & Blender.html（资源中心页面整理）",
+   "schema": "resource-hub/resources@1.0",
+   "note": "category 内 id 唯一；badge 为页面原始标注；tags 供前台搜索",
+   "categories_count": 6,
+   "items_count": 42
+  },
+  "categories": [
+   {
+    "id": "official-docs",
+    "name": "官方文档与参考",
+    "desc": "访问权威资源，确保使用最新、最准确的 API 和技术规范",
+    "icon": "book",
+    "items": [
+     {
+      "id": "threejs-api-docs",
+      "name": "Three.js 官方 API 文档",
+      "url": "https://threejs.org/docs/",
+      "badge": "核心",
+      "desc": "Three.js 是基于 WebGL/WebGPU 的开源 3D 图形 JavaScript 库，为 Web 3D 开发提供高层 API。",
+      "tags": [
+       "three.js",
+       "api",
+       "webgl",
+       "webgpu"
+      ]
+     },
+     {
+      "id": "threejs-llms-full",
+      "name": "Three.js LLM 完整参考",
+      "url": "https://threejs.org/docs/llms-full.txt",
+      "badge": "AI 适用",
+      "desc": "官方为 AI 代理维护的完整 API 文本参考，可直接作为技能包语料；已由 fetch_external.py 抓取到 external/threejs/。",
+      "tags": [
+       "three.js",
+       "llm",
+       "ai",
+       "语料"
+      ],
+      "local_path": "external/threejs/llms-full.txt"
+     },
+     {
+      "id": "threejs-manual",
+      "name": "Three.js 手册与教程",
+      "url": "https://threejs.org/manual/",
+      "badge": null,
+      "desc": "官方手册：安装、本地运行、导入方式等入门必读。",
+      "tags": [
+       "three.js",
+       "manual",
+       "教程"
+      ]
+     },
+     {
+      "id": "threejs-github",
+      "name": "Three.js GitHub 仓库",
+      "url": "https://github.com/mrdoob/three.js",
+      "badge": null,
+      "desc": "源码、examples、发布版本；issue/PR 与社区讨论主阵地。",
+      "tags": [
+       "three.js",
+       "github",
+       "源码"
+      ]
+     },
+     {
+      "id": "blender-manual",
+      "name": "Blender 用户手册",
+      "url": "https://docs.blender.org/",
+      "badge": "核心",
+      "desc": "Blender 是最强大的开源 3D 创作套件，集建模、雕刻、UV 展开、材质、动画、渲染于一体。",
+      "tags": [
+       "blender",
+       "manual",
+       "建模"
+      ]
+     },
+     {
+      "id": "blender-python-api",
+      "name": "Blender Python API 参考",
+      "url": "https://docs.blender.org/api/current/",
+      "badge": null,
+      "desc": "bpy 模块完整 API，headless 自动化建模/导出的基础（本作品集 city-roam 管线即依赖它）。",
+      "tags": [
+       "blender",
+       "python",
+       "bpy",
+       "脚本"
+      ]
+     },
+     {
+      "id": "blender-scripting",
+      "name": "Blender 脚本与插件开发",
+      "url": "https://docs.blender.org/manual/en/latest/advanced/scripting/",
+      "badge": null,
+      "desc": "文本编辑器、Add-on 结构、驱动与批处理等进阶脚本主题。",
+      "tags": [
+       "blender",
+       "addon",
+       "插件"
+      ]
+     },
+     {
+      "id": "blender-get-involved",
+      "name": "Blender 社区与贡献",
+      "url": "https://www.blender.org/get-involved/",
+      "badge": null,
+      "desc": "参与 Blender 开发、翻译、文档与测试的入口。",
+      "tags": [
+       "blender",
+       "社区",
+       "贡献"
+      ]
+     },
+     {
+      "id": "threejs-useful-links",
+      "name": "Three.js 有用链接",
+      "url": "https://threejs.org/docs/#manual/en/introduction/Useful-links",
+      "badge": "精选",
+      "desc": "官方维护的编辑器、物理引擎、加载器、调试工具等生态索引。",
+      "tags": [
+       "three.js",
+       "生态",
+       "工具"
+      ]
+     },
+     {
+      "id": "gltf-2.0-spec",
+      "name": "glTF 2.0 规范",
+      "url": "https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/README.md",
+      "badge": "标准",
+      "desc": "连接 Blender 与 Three.js 的通用语言；PBR 材质、骨骼动画、Draco 扩展均定义于此。",
+      "tags": [
+       "gltf",
+       "规范",
+       "khronos",
+       "标准"
+      ]
+     },
+     {
+      "id": "webgl-spec",
+      "name": "WebGL 规范",
+      "url": "https://www.khronos.org/registry/webgl/specs/latest/1.0/",
+      "badge": null,
+      "desc": "Three.js WebGLRenderer 底层渲染接口的标准定义。",
+      "tags": [
+       "webgl",
+       "规范",
+       "khronos"
+      ]
+     },
+     {
+      "id": "webgpu-spec",
+      "name": "WebGPU 规范",
+      "url": "https://www.w3.org/TR/webgpu/",
+      "badge": null,
+      "desc": "下一代图形 API；Three.js WebGPURenderer 与 TSL 着色语言的目标平台。",
+      "tags": [
+       "webgpu",
+       "规范",
+       "w3c",
+       "tsl"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skills-packs",
+    "name": "AI 技能包仓库",
+    "desc": "为 Claude Code、Cursor 等 AI 编程助手封装的专业知识库（正文已抓取至 external/repos/）",
+    "icon": "magic",
+    "items": [
+     {
+      "id": "pack-threejs-skills",
+      "name": "CloudAI-X/threejs-skills",
+      "url": "https://github.com/CloudAI-X/threejs-skills",
+      "badge": "10 技能",
+      "desc": "覆盖 Three.js 核心领域的技能合集：fundamentals/geometry/materials/lighting/loaders/animation/asset-pipeline 等。",
+      "tags": [
+       "技能包",
+       "three.js",
+       "ai"
+      ],
+      "local_path": "external/repos/threejs-skills"
+     },
+     {
+      "id": "pack-product-skills",
+      "name": "doofly/blender-threejs-product-skills",
+      "url": "https://github.com/doofly/blender-threejs-product-skills",
+      "badge": "资产管线",
+      "desc": "四个技能把工程模型变成 Web 3D 资产：lowpoly 降面、basecolor 烘焙、产品布光、光照预烘焙。",
+      "tags": [
+       "技能包",
+       "blender",
+       "烘焙",
+       "管线"
+      ],
+      "local_path": "external/repos/blender-threejs-product-skills"
+     },
+     {
+      "id": "pack-blender-export",
+      "name": "kevinbadi/blender-skills",
+      "url": "https://github.com/kevinbadi/blender-skills",
+      "badge": "一键导出",
+      "desc": "Blender 场景导出压缩 GLB 并生成独立 Three.js HTML 查看器（轨道控制/光照/自动旋转）。",
+      "tags": [
+       "技能包",
+       "blender",
+       "glb",
+       "查看器"
+      ],
+      "local_path": "external/repos/blender-skills"
+     },
+     {
+      "id": "pack-llm-reference",
+      "name": "Three.js 官方 LLM 参考（awesomeskills）",
+      "url": "https://www.awesomeskills.dev/zh-CN/skill/tiktoklive-threejs",
+      "badge": "AI 优化",
+      "desc": "基于官方 llms-full.txt 的技能封装：避免过时 CDN/r128 API、TSL 完整参考、按任务类型按需加载文档。",
+      "tags": [
+       "技能包",
+       "llm",
+       "tsl",
+       "three.js"
+      ],
+      "local_path": "external/threejs/llms-full.txt"
+     }
+    ]
+   },
+   {
+    "id": "tools",
+    "name": "实用工具",
+    "desc": "加速开发流程的必备工具",
+    "icon": "tool",
+    "items": [
+     {
+      "id": "tool-threejs",
+      "name": "Three.js",
+      "url": "https://threejs.org/",
+      "badge": null,
+      "desc": "最主流的 Web 3D JavaScript 库，全球生态最完善。",
+      "tags": [
+       "three.js",
+       "webgl"
+      ]
+     },
+     {
+      "id": "tool-blender",
+      "name": "Blender",
+      "url": "https://www.blender.org/",
+      "badge": null,
+      "desc": "开源 3D 创作套件，集建模、动画、渲染于一体；本作品集各项目均以 Blender headless 构建资产。",
+      "tags": [
+       "blender",
+       "建模"
+      ]
+     },
+     {
+      "id": "tool-gltf",
+      "name": "glTF",
+      "url": "https://www.khronos.org/gltf/",
+      "badge": null,
+      "desc": "连接 Blender 与 Three.js 的标准 3D 格式（\"3D 领域的 JPEG\"）。",
+      "tags": [
+       "gltf",
+       "格式",
+       "标准"
+      ]
+     },
+     {
+      "id": "tool-draco",
+      "name": "Draco",
+      "url": "https://github.com/google/draco",
+      "badge": null,
+      "desc": "3D 几何数据压缩库，GLB 导出时启用可大幅缩小体积（Three.js 侧配 DRACOLoader）。",
+      "tags": [
+       "draco",
+       "压缩",
+       "优化"
+      ]
+     },
+     {
+      "id": "tool-orbitcontrols",
+      "name": "OrbitControls",
+      "url": "https://threejs.org/docs/#examples/en/controls/OrbitControls",
+      "badge": null,
+      "desc": "Three.js 交互控制器，实现旋转、缩放、平移；examples/jsm/controls/ 下按需引入。",
+      "tags": [
+       "three.js",
+       "交互",
+       "控制器"
+      ]
+     },
+     {
+      "id": "tool-blender-mcp",
+      "name": "Blender MCP",
+      "url": "https://github.com/anthropics/model-context-protocol",
+      "badge": null,
+      "desc": "模型上下文协议：让 AI 代理直接操控 Blender 场景（建模/材质/导出）。",
+      "tags": [
+       "mcp",
+       "ai",
+       "blender"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "learning",
+    "name": "学习教程",
+    "desc": "从基础到高级的系统化学习资源",
+    "icon": "graduation",
+    "items": [
+     {
+      "id": "learn-threejs-journey",
+      "name": "Three.js Journey",
+      "url": "https://threejs-journey.com/",
+      "badge": "推荐",
+      "desc": "Bruno Simon 的付费系统课，Web 3D 学习公认标杆，覆盖着色器、性能与 R3F。",
+      "tags": [
+       "教程",
+       "three.js",
+       "付费"
+      ]
+     },
+     {
+      "id": "learn-threejs-fundamentals",
+      "name": "Three.js Fundamentals",
+      "url": "https://threejsfundamentals.org/",
+      "badge": null,
+      "desc": "免费经典教程站；现已并入 threejs.org/manual 持续维护，旧链接自动跳转。",
+      "tags": [
+       "教程",
+       "three.js",
+       "免费"
+      ]
+     },
+     {
+      "id": "learn-blender-youtube",
+      "name": "Blender 官方频道",
+      "url": "https://www.youtube.com/c/BlenderOfficial",
+      "badge": null,
+      "desc": "官方发布说明、演示与教程视频。",
+      "tags": [
+       "教程",
+       "blender",
+       "视频"
+      ]
+     },
+     {
+      "id": "learn-cgcookie",
+      "name": "CG Cookie",
+      "url": "https://cgcookie.com/",
+      "badge": null,
+      "desc": "Blender 建模/雕刻/动画系统课程平台。",
+      "tags": [
+       "教程",
+       "blender",
+       "付费"
+      ]
+     },
+     {
+      "id": "learn-blender-studio",
+      "name": "Blender Studio（开放电影）",
+      "url": "https://studio.blender.org/",
+      "badge": "电影",
+      "desc": "Blender 官方影视工作室：Spring / Sprite Fright / Charge 等开放电影的全套工程文件与培训，学习工业级电影管线的第一手素材。",
+      "tags": [
+       "教程",
+       "blender",
+       "电影",
+       "工程文件"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "community",
+    "name": "社区与示例",
+    "desc": "获取帮助、分享作品、参与讨论，并从实际项目中获取灵感",
+    "icon": "users",
+    "items": [
+     {
+      "id": "comm-threejs-forum",
+      "name": "Three.js 论坛",
+      "url": "https://discourse.threejs.org/",
+      "badge": "官方",
+      "desc": "官方 Discourse 论坛，核心维护者在线答疑。",
+      "tags": [
+       "社区",
+       "three.js",
+       "论坛"
+      ]
+     },
+     {
+      "id": "comm-blender-se",
+      "name": "Blender Stack Exchange",
+      "url": "https://blender.stackexchange.com/",
+      "badge": null,
+      "desc": "Blender 问答主站，脚本与几何节点问题覆盖率高。",
+      "tags": [
+       "社区",
+       "blender",
+       "问答"
+      ]
+     },
+     {
+      "id": "comm-r-threejs",
+      "name": "r/threejs",
+      "url": "https://www.reddit.com/r/threejs/",
+      "badge": null,
+      "desc": "Reddit Three.js 社区，作品展示与技术讨论。",
+      "tags": [
+       "社区",
+       "three.js",
+       "reddit"
+      ]
+     },
+     {
+      "id": "comm-r-blender",
+      "name": "r/blender",
+      "url": "https://www.reddit.com/r/blender/",
+      "badge": null,
+      "desc": "Reddit Blender 社区，灵感与作品反馈。",
+      "tags": [
+       "社区",
+       "blender",
+       "reddit"
+      ]
+     },
+     {
+      "id": "ex-threejs-examples",
+      "name": "Three.js 官方示例",
+      "url": "https://threejs.org/examples/",
+      "badge": "精选",
+      "desc": "数百个可运行示例（webgl_loader_gltf、instancing、postprocessing 等），学 API 最快的入口。",
+      "tags": [
+       "示例",
+       "three.js"
+      ]
+     },
+     {
+      "id": "ex-threejs-examples-gh",
+      "name": "GitHub 示例仓库",
+      "url": "https://github.com/mrdoob/three.js/tree/dev/examples",
+      "badge": null,
+      "desc": "官方示例源码目录，与 three.js 版本同步。",
+      "tags": [
+       "示例",
+       "three.js",
+       "github"
+      ]
+     },
+     {
+      "id": "ex-blender-gallery",
+      "name": "Blender 画廊",
+      "url": "https://www.blender.org/gallery/",
+      "badge": null,
+      "desc": "官方精选渲染/开放电影作品集。",
+      "tags": [
+       "灵感",
+       "blender"
+      ]
+     },
+     {
+      "id": "ex-sintel",
+      "name": "Sintel 开源电影",
+      "url": "https://www.sintel.org/",
+      "badge": null,
+      "desc": "Blender 基金会开源电影，全套工程文件可下载学习工业级流程。",
+      "tags": [
+       "灵感",
+       "blender",
+       "开源电影"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "workflow-refs",
+    "name": "工作流参考文档",
+    "desc": "五步工作流各环节的官方参考，与 content/workflow/ 教程一一对应",
+    "icon": "route",
+    "items": [
+     {
+      "id": "wf-blender-modeling",
+      "name": "Blender 建模手册",
+      "url": "https://docs.blender.org/manual/en/latest/modeling/",
+      "badge": "第 1 步",
+      "desc": "网格建模、修改器、曲面与雕刻。",
+      "tags": [
+       "工作流",
+       "blender",
+       "建模"
+      ]
+     },
+     {
+      "id": "wf-principled-bsdf",
+      "name": "Principled BSDF",
+      "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html",
+      "badge": "第 2 步",
+      "desc": "Blender 的 PBR 着色器，导出 glTF 时自动映射到 MeshStandardMaterial。",
+      "tags": [
+       "工作流",
+       "pbr",
+       "材质"
+      ]
+     },
+     {
+      "id": "wf-meshstandard",
+      "name": "MeshStandardMaterial",
+      "url": "https://threejs.org/docs/#api/en/materials/MeshStandardMaterial",
+      "badge": "第 2 步",
+      "desc": "Three.js 侧的 PBR 材质（color/roughness/metalness/贴图通道）。",
+      "tags": [
+       "工作流",
+       "pbr",
+       "材质"
+      ]
+     },
+     {
+      "id": "wf-gltf-exporter",
+      "name": "Blender glTF 导出器",
+      "url": "https://docs.blender.org/manual/en/latest/addons/io_scene_gltf2.html",
+      "badge": "第 3 步",
+      "desc": "glTF 2.0 导出选项（Draco、动画、Y-up 约定）详解。",
+      "tags": [
+       "工作流",
+       "glb",
+       "导出"
+      ]
+     },
+     {
+      "id": "wf-gltfloader",
+      "name": "GLTFLoader",
+      "url": "https://threejs.org/docs/#api/en/loaders/GLTFLoader",
+      "badge": "第 4 步",
+      "desc": "异步加载 GLB/gltf，支持 Draco/KTX2 扩展与动画混合。",
+      "tags": [
+       "工作流",
+       "three.js",
+       "加载"
+      ]
+     },
+     {
+      "id": "wf-run-locally",
+      "name": "本地运行 Three.js",
+      "url": "https://threejs.org/docs/#manual/en/introduction/How-to-run-things-locally",
+      "badge": "第 5 步",
+      "desc": "为什么需要本地服务器（fetch/模块 CORS），python -m http.server 即可。",
+      "tags": [
+       "工作流",
+       "部署",
+       "本地"
+      ]
+     },
+     {
+      "id": "wf-perf-optimizing",
+      "name": "Web 性能优化（Google）",
+      "url": "https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency",
+      "badge": "第 5 步",
+      "desc": "内容效率与加载优化方法论（懒加载、预加载、压缩）。",
+      "tags": [
+       "工作流",
+       "性能",
+       "加载"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "skills": {
+  "packs": [
+   {
+    "id": "threejs-skills",
+    "name": "Three.js Skills",
+    "subtitle": "覆盖 Three.js 核心领域的技能文件合集",
+    "repo": "CloudAI-X/threejs-skills",
+    "url": "https://github.com/CloudAI-X/threejs-skills",
+    "tag": "Web 3D",
+    "tag_class": "three",
+    "external_zip": "external/repos/threejs-skills.zip",
+    "external_dir": "external/repos/threejs-skills/threejs-skills-main",
+    "skills_subdir": "skills",
+    "page_claim": "10 个技能",
+    "authored_skills": [
+     {
+      "id": "threejs-fundamentals",
+      "name": "threejs-fundamentals",
+      "desc": "场景、相机、渲染器、坐标系",
+      "real_path": "external/repos/threejs-skills/threejs-skills-main/skills/threejs-fundamentals/SKILL.md"
+     },
+     {
+      "id": "threejs-geometry",
+      "name": "threejs-geometry",
+      "desc": "内置几何体、自定义形状、批量渲染",
+      "real_path": "external/repos/threejs-skills/threejs-skills-main/skills/threejs-geometry/SKILL.md"
+     },
+     {
+      "id": "threejs-materials",
+      "name": "threejs-materials",
+      "desc": "基础材质、物理材质、着色器材质",
+      "real_path": "external/repos/threejs-skills/threejs-skills-main/skills/threejs-materials/SKILL.md"
+     },
+     {
+      "id": "threejs-lighting",
+      "name": "threejs-lighting",
+      "desc": "各类光源、阴影、环境光",
+      "real_path": "external/repos/threejs-skills/threejs-skills-main/skills/threejs-lighting/SKILL.md"
+     },
+     {
+      "id": "threejs-loaders",
+      "name": "threejs-loaders",
+      "desc": "GLTF/GLB 格式加载、异步处理",
+      "real_path": "external/repos/threejs-skills/threejs-skills-main/skills/threejs-loaders/SKILL.md"
+     }
+    ],
+    "code_example": {
+     "lang": "js",
+     "title": "基础 Three.js 场景设置",
+     "code": "import * as THREE from 'three';\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);\nconst renderer = new THREE.WebGLRenderer();\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);"
+    },
+    "fetch": {
+     "status": "ok",
+     "bytes": 109504,
+     "sha256": "f1a65dabdf00",
+     "fetched_at": "2026-11-30T07:15:12"
+    },
+    "catalog": [
+     {
+      "name": "threejs-animation",
+      "dir": "threejs-animation",
+      "path": "skills/threejs-animation/SKILL.md",
+      "desc": "Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating objects, playing glTF animations, posing bon",
+      "bytes": 21367
+     },
+     {
+      "name": "threejs-asset-pipeline",
+      "dir": "threejs-asset-pipeline",
+      "path": "skills/threejs-asset-pipeline/SKILL.md",
+      "desc": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup eac",
+      "bytes": 18013
+     },
+     {
+      "name": "threejs-fundamentals",
+      "dir": "threejs-fundamentals",
+      "path": "skills/threejs-fundamentals/SKILL.md",
+      "desc": "Three.js scene setup: scenes and fog, cameras, the renderer and tone mapping, the animation loop, object hierarchies, transforms, core math and cleanup, on WebGL or with WebGPU and",
+      "bytes": 23598
+     },
+     {
+      "name": "threejs-geometry",
+      "dir": "threejs-geometry",
+      "path": "skills/threejs-geometry/SKILL.md",
+      "desc": "Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU and ",
+      "bytes": 25372
+     },
+     {
+      "name": "threejs-interaction",
+      "dir": "threejs-interaction",
+      "path": "skills/threejs-interaction/SKILL.md",
+      "desc": "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Use when handling mouse, touch or keyboard",
+      "bytes": 22313
+     },
+     {
+      "name": "threejs-lighting",
+      "dir": "threejs-lighting",
+      "path": "skills/threejs-lighting/SKILL.md",
+      "desc": "Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL. Use when adding or tuning lights, fi",
+      "bytes": 23467
+     },
+     {
+      "name": "threejs-loaders",
+      "dir": "threejs-loaders",
+      "path": "skills/threejs-loaders/SKILL.md",
+      "desc": "Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal. Use when l",
+      "bytes": 22165
+     },
+     {
+      "name": "threejs-materials",
+      "dir": "threejs-materials",
+      "path": "skills/threejs-materials/SKILL.md",
+      "desc": "Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response, and",
+      "bytes": 26722
+     },
+     {
+      "name": "threejs-performance",
+      "dir": "threejs-performance",
+      "path": "skills/threejs-performance/SKILL.md",
+      "desc": "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame, sha",
+      "bytes": 25315
+     },
+     {
+      "name": "threejs-postprocessing",
+      "dir": "threejs-postprocessing",
+      "path": "skills/threejs-postprocessing/SKILL.md",
+      "desc": "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient occlusion, custom screen effects. Use w",
+      "bytes": 27097
+     },
+     {
+      "name": "threejs-react-three-fiber",
+      "dir": "threejs-react-three-fiber",
+      "path": "skills/threejs-react-three-fiber/SKILL.md",
+      "desc": "Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive perfo",
+      "bytes": 30002
+     },
+     {
+      "name": "threejs-shaders",
+      "dir": "threejs-shaders",
+      "path": "skills/threejs-shaders/SKILL.md",
+      "desc": "Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL on ",
+      "bytes": 26503
+     },
+     {
+      "name": "threejs-textures",
+      "dir": "threejs-textures",
+      "path": "skills/threejs-textures/SKILL.md",
+      "desc": "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory. Use when working with images ",
+      "bytes": 22589
+     }
+    ]
+   },
+   {
+    "id": "product-skills",
+    "name": "Blender Three.js Product Skills",
+    "subtitle": "四个技能把工程模型变成 Web 3D 资产",
+    "repo": "doofly/blender-threejs-product-skills",
+    "url": "https://github.com/doofly/blender-threejs-product-skills",
+    "tag": "资产管线",
+    "tag_class": "blender",
+    "external_zip": "external/repos/blender-threejs-product-skills.zip",
+    "external_dir": "external/repos/blender-threejs-product-skills/blender-threejs-product-skills-main",
+    "skills_subdir": "skills",
+    "authored_skills": [
+     {
+      "id": "threejs-product-lowpoly",
+      "name": "$threejs-product-lowpoly",
+      "desc": "几何降面优化：保轮廓减面、CAD 去细节、硬表面着色",
+      "real_path": "external/repos/blender-threejs-product-skills/blender-threejs-product-skills-main/skills/threejs-product-lowpoly/SKILL.md"
+     },
+     {
+      "id": "threejs-product-basecolor",
+      "name": "$threejs-product-basecolor",
+      "desc": "UV 展开 + Base Color 烘焙，单贴图出 Web 友好资产",
+      "real_path": "external/repos/blender-threejs-product-skills/blender-threejs-product-skills-main/skills/threejs-product-basecolor/SKILL.md"
+     },
+     {
+      "id": "threejs-product-lighting",
+      "name": "$threejs-product-lighting",
+      "desc": "产品中性布光：三点灯/影棚环境，Web 侧可复现",
+      "real_path": "external/repos/blender-threejs-product-skills/blender-threejs-product-skills-main/skills/threejs-product-lighting/SKILL.md"
+     },
+     {
+      "id": "threejs-product-light-bake",
+      "name": "$threejs-product-light-bake",
+      "desc": "光照预烘焙：把光烘进贴图，Web 端免实时阴影开销",
+      "real_path": "external/repos/blender-threejs-product-skills/blender-threejs-product-skills-main/skills/threejs-product-light-bake/SKILL.md"
+     }
+    ],
+    "code_example": {
+     "lang": "python",
+     "title": "Blender Python 脚本导出 GLB",
+     "code": "import bpy\n\n# 导出场景为 glTF 2.0（GLB 二进制）\nbpy.ops.export_scene.gltf(\n    filepath=\"output/model.glb\",\n    export_format='GLB',\n    use_selection=True\n)"
+    },
+    "fetch": {
+     "status": "ok",
+     "bytes": 22573,
+     "sha256": "7bbdf300337b",
+     "fetched_at": "2026-11-30T07:15:12"
+    },
+    "catalog": [
+     {
+      "name": "threejs-product-basecolor",
+      "dir": "threejs-product-basecolor",
+      "path": "skills/threejs-product-basecolor/SKILL.md",
+      "desc": "Rebuild UVs and bake a compact Base Color or Diffuse atlas from the actual source colors of a Blender product model for Three.js. Use when geometry is final and the output texture ",
+      "bytes": 4695
+     },
+     {
+      "name": "threejs-product-light-bake",
+      "dir": "threejs-product-light-bake",
+      "path": "skills/threejs-product-light-bake/SKILL.md",
+      "desc": "Rebuild UVs and bake a product model's actual Base Color together with diffuse direct and indirect scene lighting for a lightweight Three.js presentation. Use when lighting and sha",
+      "bytes": 5498
+     },
+     {
+      "name": "threejs-product-lighting",
+      "dir": "threejs-product-lighting",
+      "path": "skills/threejs-product-lighting/SKILL.md",
+      "desc": "Create balanced all-angle product lighting in Blender and a matching Three.js lighting recipe. Use when a real-time product viewer needs readable form from every orbit angle, contr",
+      "bytes": 4557
+     },
+     {
+      "name": "threejs-product-lowpoly",
+      "dir": "threejs-product-lowpoly",
+      "path": "skills/threejs-product-lowpoly/SKILL.md",
+      "desc": "Optimize product models in Blender into clean, silhouette-preserving low-poly assets for real-time Three.js or WebGL display. Use for geometry audits, CAD defeaturing, topology sim",
+      "bytes": 6707
+     }
+    ]
+   },
+   {
+    "id": "blender-export",
+    "name": "Blender Three.js Export",
+    "subtitle": "导出场景并生成 Web 查看器",
+    "repo": "kevinbadi/blender-skills",
+    "url": "https://github.com/kevinbadi/blender-skills",
+    "tag": "一键导出",
+    "tag_class": "blender",
+    "external_zip": "external/repos/blender-skills.zip",
+    "external_dir": "external/repos/blender-skills/blender-skills-main",
+    "skills_subdir": null,
+    "authored_skills": [
+     {
+      "id": "blender-threejs-export",
+      "name": "blender-threejs-export",
+      "desc": "场景导出为压缩 GLB + 生成独立 Three.js HTML 查看器（轨道控制/光照/自动旋转/响应式）",
+      "real_path": "external/repos/blender-skills/blender-skills-main/threejs-export/SKILL.md"
+     }
+    ],
+    "cli_example": "node skills/blender-threejs-export/scripts/blender-threejs-export.js --output ~/Desktop/my-product",
+    "note": "该仓库实际含 17 个技能（turntable/perfect-loop/polyhaven 系列/image-to-3d 等），页面仅引用其中 threejs-export",
+    "fetch": {
+     "status": "ok",
+     "bytes": 51947,
+     "sha256": "d8b6a7f5577c",
+     "fetched_at": "2026-11-30T07:15:12"
+    },
+    "catalog": [
+     {
+      "name": "blender-toolkit",
+      "dir": "blender-toolkit",
+      "path": "blender-toolkit/SKILL.md",
+      "desc": "Automate Blender tasks like creating 3D shapes, managing materials, and retargeting Mixamo animations with real-time control.",
+      "bytes": 18312
+     },
+     {
+      "name": "crane-shot",
+      "dir": "crane-shot",
+      "path": "crane-shot/SKILL.md",
+      "desc": "Camera starts low and rises up to reveal the full product. Great for dramatic product reveals on a pedestal.",
+      "bytes": 2309
+     },
+     {
+      "name": "dolly-rotate",
+      "dir": "dolly-rotate",
+      "path": "dolly-rotate/SKILL.md",
+      "desc": "Camera moves forward while rotating around the product. More dynamic than a straight zoom.",
+      "bytes": 2837
+     },
+     {
+      "name": "dynamic-full-loop",
+      "dir": "dynamic-full-loop",
+      "path": "dynamic-full-loop/SKILL.md",
+      "desc": "Dynamic camera loop with speed ramping - slow reveals on each face, fast whips between. Shows all sides including top and bottom.",
+      "bytes": 3986
+     },
+     {
+      "name": "image-to-3d",
+      "dir": "image-to-3d",
+      "path": "image-to-3d/SKILL.md",
+      "desc": "Convert a photo into a 3D model using Meshy API and import it into Blender via MCP.",
+      "bytes": 3561
+     },
+     {
+      "name": "multi-image-to-3d",
+      "dir": "multi-image-to-3d",
+      "path": "multi-image-to-3d/SKILL.md",
+      "desc": "Convert multiple photos (1-4 angles) of the same object into a high-accuracy 3D model using Meshy API and import into Blender.",
+      "bytes": 4892
+     },
+     {
+      "name": "perfect-loop",
+      "dir": "perfect-loop",
+      "path": "perfect-loop/SKILL.md",
+      "desc": "Seamless looping 360-degree turntable. First and last frames match perfectly for infinite loop playback.",
+      "bytes": 3193
+     },
+     {
+      "name": "polyhaven-hdri-showcase",
+      "dir": "polyhaven-hdri-showcase",
+      "path": "polyhaven-hdri-showcase/SKILL.md",
+      "desc": "Render the same product across multiple HDRI environments and output a comparison grid. Trigger when asked to compare lighting setups, test different environments, show product in ",
+      "bytes": 1407
+     },
+     {
+      "name": "polyhaven-material-swap",
+      "dir": "polyhaven-material-swap",
+      "path": "polyhaven-material-swap/SKILL.md",
+      "desc": "Cycle through multiple PolyHaven materials on a product and render each variant. Great for showing color/finish options. Trigger when asked to show material variants, swap textures",
+      "bytes": 1772
+     },
+     {
+      "name": "polyhaven-scene-builder",
+      "dir": "polyhaven-scene-builder",
+      "path": "polyhaven-scene-builder/SKILL.md",
+      "desc": "Build complete product scenes using PolyHaven assets — HDRI environment, textured ground/pedestal, and optional props from the 3D model library. Trigger when asked to build a produ",
+      "bytes": 1762
+     },
+     {
+      "name": "polyhaven-studio-setup",
+      "dir": "polyhaven-studio-setup",
+      "path": "polyhaven-studio-setup/SKILL.md",
+      "desc": "Set up a professional product photography studio in Blender using PolyHaven HDRIs and PBR ground materials. Trigger when asked to create a studio setup, add HDRI lighting, set up p",
+      "bytes": 1745
+     },
+     {
+      "name": "polyhaven-texture-apply",
+      "dir": "polyhaven-texture-apply",
+      "path": "polyhaven-texture-apply/SKILL.md",
+      "desc": "Apply realistic PBR textures from PolyHaven to any Blender object. Supports metals, wood, concrete, fabric, and more. Trigger when asked to texture an object, apply a material from",
+      "bytes": 1525
+     },
+     {
+      "name": "blender-product-polish",
+      "dir": "product-polish",
+      "path": "product-polish/SKILL.md",
+      "desc": "Import a 3D model (GLB/GLTF) into Blender and apply a sleek, glossy product-shot finish with studio lighting. Trigger when asked to polish a 3D model, make a Meshy AI model look sh",
+      "bytes": 2448
+     },
+     {
+      "name": "slow-zoom",
+      "dir": "slow-zoom",
+      "path": "slow-zoom/SKILL.md",
+      "desc": "Cinematic slow push-in zoom toward a hero detail on the product. Creates a reveal effect.",
+      "bytes": 3310
+     },
+     {
+      "name": "blender-threejs-export",
+      "dir": "threejs-export",
+      "path": "threejs-export/SKILL.md",
+      "desc": "Export the current Blender scene as a GLB and generate a ready-to-use Three.js HTML viewer with orbit controls, lighting, and auto-rotation. Trigger when asked to export for web, c",
+      "bytes": 1982
+     },
+     {
+      "name": "turntable",
+      "dir": "turntable",
+      "path": "turntable/SKILL.md",
+      "desc": "360-degree turntable camera orbit around a 3D product. Classic product showcase animation.",
+      "bytes": 6987
+     }
+    ]
+   },
+   {
+    "id": "llm-reference",
+    "name": "Three.js 官方 LLM 参考",
+    "subtitle": "为 AI 代理嵌入的官方文档包",
+    "repo": null,
+    "url": "https://www.awesomeskills.dev/zh-CN/skill/tiktoklive-threejs",
+    "tag": "AI 优化",
+    "tag_class": "three",
+    "external_zip": null,
+    "external_dir": "external/threejs",
+    "skills_subdir": null,
+    "authored_skills": [
+     {
+      "id": "llm-api-fresh",
+      "name": "API 参考更新",
+      "desc": "以官方 llms-full.txt 为准，避免过时的 CDN 引入或 r128 时代 API",
+      "real_path": null
+     },
+     {
+      "id": "llm-tsl",
+      "name": "TSL 完整参考",
+      "desc": "Three.js 着色语言、NodeMaterial、WebGPURenderer 路线",
+      "real_path": null
+     },
+     {
+      "id": "llm-workspace",
+      "name": "工作区适配",
+      "desc": "现代打包器（Vite/TanStack Start + React）集成最佳实践",
+      "real_path": null
+     },
+     {
+      "id": "llm-on-demand",
+      "name": "按需加载",
+      "desc": "按任务类型（材质/加载器/后处理）加载对应参考文档片段",
+      "real_path": null
+     }
+    ],
+    "code_example": {
+     "lang": "js",
+     "title": "现代 Three.js 导入方式（避免过时 CDN）",
+     "code": "import * as THREE from 'three';\nimport { OrbitControls } from 'three/addons/controls/OrbitControls.js';\nimport { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';",
+     "note": "r150+ 推荐 import map 或打包器引入；examples/jsm 路径已简写为 three/addons/"
+    },
+    "local_path": "external/threejs/llms-full.txt",
+    "fetch": {
+     "status": "ok",
+     "bytes": 378970,
+     "sha256": null,
+     "fetched_at": "2026-11-30T07:15:12"
+    },
+    "catalog": []
+   }
+  ]
+ },
+ "workflow": {
+  "meta": {
+   "title": "Blender → Three.js 完整工作流（含电影制作扩展）",
+   "source": "Three.js & Blender.html（工作流章节整理）",
+   "schema": "resource-hub/workflow@1.0",
+   "note": "code 为修正后的可运行版本（原页面第 4 步示例含语法错误：进度回调行残缺）；tutorial 指向本项目编写的中文实战教程；step-6 电影全流程为扩展环节（页面 Sintel/Blender Studio 线索的系统化）",
+   "steps_count": 6
+  },
+  "steps": [
+   {
+    "id": "step-1-modeling",
+    "number": 1,
+    "title": "Blender 建模与优化",
+    "goal": "在 Blender 中创建 3D 模型，同时考虑 Web 渲染的优化需求",
+    "points": [
+     {
+      "term": "多边形控制",
+      "desc": "单个主体模型 5,000~50,000 三角面；超大场景用实例化而非复制"
+     },
+     {
+      "term": "UV 展开",
+      "desc": "使用 Smart UV Project 起步，接缝藏在背面/凹缝处；贴图密度均匀"
+     },
+     {
+      "term": "坐标系转换",
+      "desc": "Blender (Z-up, 米) → glTF 导出器自动转 Three.js (Y-up)；手动建模时避免依赖 +Z 朝上假设"
+     },
+     {
+      "term": "命名规范",
+      "desc": "使用「材质名__零件名」格式，导出后在 Three.js 场景图中可直接按名定位"
+     }
+    ],
+    "resources": [
+     {
+      "name": "Blender 建模手册",
+      "url": "https://docs.blender.org/manual/en/latest/modeling/"
+     },
+     {
+      "name": "Web 优化技巧",
+      "url": "https://threejs.org/docs/#manual/en/introduction/Useful-links"
+     }
+    ],
+    "tutorial": "./content/workflow/01-blender-modeling.md"
+   },
+   {
+    "id": "step-2-pbr",
+    "number": 2,
+    "title": "PBR 材质与贴图",
+    "goal": "配置基于物理的渲染材质，确保从 Blender 到 Three.js 的精确映射",
+    "points": [
+     {
+      "term": "Principled BSDF",
+      "desc": "Blender 的 PBR 着色器经 glTF 导出后对应 Three.js 的 MeshStandardMaterial"
+     },
+     {
+      "term": "贴图烘焙",
+      "desc": "BaseColor / Roughness / Metallic / Normal 四通道；Web 端优先烘焙到单张贴图"
+     },
+     {
+      "term": "glTF 2.0 标准",
+      "desc": "金属度-粗糙度工作流是两者的通用语言；KHR 材质扩展需加载器支持"
+     }
+    ],
+    "code": {
+     "lang": "js",
+     "title": "Three.js 中使用 PBR 材质",
+     "code": "const material = new THREE.MeshStandardMaterial({\n  color: 0x00ff00,\n  roughness: 0.5,\n  metalness: 0.8\n});"
+    },
+    "resources": [
+     {
+      "name": "Principled BSDF",
+      "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html"
+     },
+     {
+      "name": "MeshStandardMaterial",
+      "url": "https://threejs.org/docs/#api/en/materials/MeshStandardMaterial"
+     }
+    ],
+    "tutorial": "./content/workflow/02-pbr-materials.md"
+   },
+   {
+    "id": "step-3-export",
+    "number": 3,
+    "title": "导出与优化",
+    "goal": "将模型从 Blender 导出为 Web 友好格式，并进行最终优化",
+    "points": [
+     {
+      "term": "GLB 导出",
+      "desc": "glTF 2.0 二进制格式（单文件含几何+材质+动画），勾选 Draco 压缩可缩 60–90%"
+     },
+     {
+      "term": "单位与朝向",
+      "desc": "确保 1 单位 = 1 米；导出面板默认 +Y Up 与 Three.js 一致"
+     },
+     {
+      "term": "LOD 设置",
+      "desc": "根据镜头距离切换细节级别；Three.js 用 THREE.LOD，Blender 侧导出多档网格"
+     },
+     {
+      "term": "贴图压缩",
+      "desc": "Web 端贴图 ≤ 2048px、2 的幂尺寸；进一步可用 KTX2/basis 压缩"
+     }
+    ],
+    "resources": [
+     {
+      "name": "glTF 导出器",
+      "url": "https://docs.blender.org/manual/en/latest/addons/io_scene_gltf2.html"
+     },
+     {
+      "name": "glTF 规范",
+      "url": "https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/README.md"
+     }
+    ],
+    "tutorial": "./content/workflow/03-export-optimize.md"
+   },
+   {
+    "id": "step-4-scene",
+    "number": 4,
+    "title": "Three.js 场景搭建",
+    "goal": "在 Web 端加载模型并创建交互式体验",
+    "points": [
+     {
+      "term": "场景初始化",
+      "desc": "场景、相机、渲染器、光照四件套；渲染器开 antialias 与合适的 toneMapping"
+     },
+     {
+      "term": "模型加载",
+      "desc": "GLTFLoader 异步加载 GLB；Draco 模型需配 DRACOLoader 与解码器路径"
+     },
+     {
+      "term": "交互控制",
+      "desc": "OrbitControls 相机交互；Raycaster 射线拾取做悬停/点击"
+     },
+     {
+      "term": "性能优化",
+      "desc": "InstancedMesh 实例化渲染、视锥体裁剪、纹理压缩，控制 draw call 数量"
+     }
+    ],
+    "code": {
+     "lang": "js",
+     "title": "Three.js 加载 GLB 模型",
+     "code": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\n\nconst loader = new GLTFLoader();\nloader.load(\n  'model.glb',\n  function (gltf) {\n    scene.add(gltf.scene);\n  },\n  function (xhr) {\n    // 进度回调\n    console.log((xhr.loaded / xhr.total) * 100 + '% loaded');\n  },\n  function (error) {\n    console.error('加载模型出错:', error);\n  }\n);",
+     "note": "原页面此示例进度回调行残缺（语法错误），此处为修正版"
+    },
+    "resources": [
+     {
+      "name": "GLTFLoader",
+      "url": "https://threejs.org/docs/#api/en/loaders/GLTFLoader"
+     },
+     {
+      "name": "OrbitControls",
+      "url": "https://threejs.org/docs/#examples/en/controls/OrbitControls"
+     }
+    ],
+    "tutorial": "./content/workflow/04-threejs-scene.md"
+   },
+   {
+    "id": "step-5-deploy",
+    "number": 5,
+    "title": "部署与性能监控",
+    "goal": "最终部署并持续优化 Web 3D 体验",
+    "points": [
+     {
+      "term": "响应式设计",
+      "desc": "监听 resize 更新相机纵横比与渲染尺寸；移动端考虑触控与像素比上限"
+     },
+     {
+      "term": "加载优化",
+      "desc": "CDN 分发、懒加载非首屏模型、关键资产预加载 + 加载进度 UI"
+     },
+     {
+      "term": "性能监控",
+      "desc": "监控 FPS、内存使用、GPU 状态；Stats 面板 + performance.now() 自测"
+     },
+     {
+      "term": "渐进增强",
+      "desc": "为低性能设备提供降级方案：关阴影/降分辨率/换低模/裁剪后处理"
+     }
+    ],
+    "resources": [
+     {
+      "name": "本地运行",
+      "url": "https://threejs.org/docs/#manual/en/introduction/How-to-run-things-locally"
+     },
+     {
+      "name": "性能优化",
+      "url": "https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency"
+     }
+    ],
+    "tutorial": "./content/workflow/05-deploy-monitor.md"
+   },
+   {
+    "id": "step-6-film",
+    "number": 6,
+    "title": "扩展：Blender 电影制作全流程",
+    "goal": "同一资产管线的第二个出口：从剧本分镜到渲染合成的短片/产品影片全链路",
+    "points": [
+     {
+      "term": "前期",
+      "desc": "Grease Pencil 分镜 + VSE 动态分镜定节奏；已装镜头技能（turntable/crane-shot/perfect-loop 等）即单镜头脚本"
+     },
+     {
+      "term": "资产与绑定",
+      "desc": "建模/UV/材质复用步骤 1–2；角色用 Rigify 一键绑定"
+     },
+     {
+      "term": "灯光与渲染",
+      "desc": "Polyhaven HDRI（技能已装）+ 三点灯；EEVEE 迭代、Cycles 出终稿，PNG 序列帧交付"
+     },
+     {
+      "term": "合成与剪辑",
+      "desc": "Compositor 节点 + Cryptomatte 逐物体调色；VSE 剪辑成片直接出 H.264"
+     },
+     {
+      "term": "双出口衔接",
+      "desc": "影片资产上网页：走步骤 1–3 出 GLB；镜头上网页：threejs-export 生成查看器"
+     }
+    ],
+    "resources": [
+     {
+      "name": "Blender Studio 开放电影工程",
+      "url": "https://studio.blender.org/"
+     },
+     {
+      "name": "Sintel 开源电影",
+      "url": "https://www.sintel.org/"
+     },
+     {
+      "name": "Blender 渲染手册",
+      "url": "https://docs.blender.org/manual/en/latest/render/"
+     }
+    ],
+    "tutorial": "./content/workflow/06-film-production.md"
+   }
+  ]
+ },
+ "web3d_matrix": {
+  "meta": {
+   "title": "Web3D 内容生产调度矩阵",
+   "purpose": "需求 → 数据库检索 → 设计选型 → 技能执行 → 工作流验收 的分发表；配合已安装技能使用；step-6 为电影制作全流程扩展出口",
+   "schema": "resource-hub/matrix@1.0",
+   "usage": "按 keywords 匹配需求 → 取 skill（已安装于 ~/.agents/skills/）→ 按 workflow_step 读对应教程检查清单 → sources 为语料落点"
+  },
+  "entries": [
+   {
+    "id": "api-lookup",
+    "task": "Three.js API / 用法查询",
+    "keywords": [
+     "three.js",
+     "api",
+     "类名",
+     "方法",
+     "tsl",
+     "webgpu",
+     "node material"
+    ],
+    "skill": "hub-resource-lookup",
+    "workflow_step": null,
+    "sources": [
+     "external/threejs/llms-full.txt"
+    ]
+   },
+   {
+    "id": "scene-from-scratch",
+    "task": "从零搭建 Three.js 场景（相机/渲染器/循环）",
+    "keywords": [
+     "scene",
+     "camera",
+     "renderer",
+     "场景",
+     "初始化"
+    ],
+    "skill": "threejs-fundamentals",
+    "workflow_step": 4,
+    "sources": [
+     "external/threejs/llms-full.txt",
+     "content/workflow/04-threejs-scene.md"
+    ]
+   },
+   {
+    "id": "geometry-batching",
+    "task": "几何体 / 自定义形状 / 批量与实例化渲染",
+    "keywords": [
+     "geometry",
+     "几何",
+     "instancedmesh",
+     "批量",
+     "instance"
+    ],
+    "skill": "threejs-geometry",
+    "workflow_step": 1,
+    "sources": [
+     "content/workflow/01-blender-modeling.md"
+    ]
+   },
+   {
+    "id": "materials-pbr",
+    "task": "材质 / PBR / 贴图通道",
+    "keywords": [
+     "material",
+     "材质",
+     "pbr",
+     "roughness",
+     "metalness",
+     "texture",
+     "贴图"
+    ],
+    "skill": "threejs-materials",
+    "workflow_step": 2,
+    "sources": [
+     "content/workflow/02-pbr-materials.md"
+    ]
+   },
+   {
+    "id": "lighting-shadows",
+    "task": "光源 / 阴影 / 环境光",
+    "keywords": [
+     "light",
+     "灯光",
+     "阴影",
+     "shadow",
+     "environment"
+    ],
+    "skill": "threejs-lighting",
+    "workflow_step": 2,
+    "sources": [
+     "content/workflow/02-pbr-materials.md"
+    ]
+   },
+   {
+    "id": "load-gltf",
+    "task": "加载 GLB/glTF（含 Draco）",
+    "keywords": [
+     "gltfloader",
+     "glb",
+     "加载",
+     "draco",
+     "ktx2"
+    ],
+    "skill": "threejs-loaders",
+    "workflow_step": 4,
+    "sources": [
+     "content/workflow/03-export-optimize.md",
+     "content/workflow/04-threejs-scene.md"
+    ]
+   },
+   {
+    "id": "animation",
+    "task": "关键帧 / 骨骼 / 形态动画",
+    "keywords": [
+     "animation",
+     "动画",
+     "mixer",
+     "skeletal",
+     "morph"
+    ],
+    "skill": "threejs-animation",
+    "workflow_step": 4,
+    "sources": [
+     "external/repos/threejs-skills"
+    ]
+   },
+   {
+    "id": "interaction-picking",
+    "task": "交互 / 射线拾取 / 控制器",
+    "keywords": [
+     "raycaster",
+     "拾取",
+     "orbitcontrols",
+     "交互",
+     "hover",
+     "点击"
+    ],
+    "skill": "threejs-interaction",
+    "workflow_step": 4,
+    "sources": [
+     "content/workflow/04-threejs-scene.md"
+    ]
+   },
+   {
+    "id": "postprocessing",
+    "task": "后处理（bloom/景深/色调）",
+    "keywords": [
+     "postprocessing",
+     "bloom",
+     "后处理",
+     "effectcomposer"
+    ],
+    "skill": "threejs-postprocessing",
+    "workflow_step": 5,
+    "sources": [
+     "content/workflow/05-deploy-monitor.md"
+    ]
+   },
+   {
+    "id": "shaders-tsl",
+    "task": "着色器 / TSL / WebGPU 路线",
+    "keywords": [
+     "shader",
+     "着色器",
+     "tsl",
+     "webgpu",
+     "nodematerial",
+     "glsl"
+    ],
+    "skill": "threejs-shaders",
+    "workflow_step": null,
+    "sources": [
+     "external/threejs/llms-full.txt"
+    ]
+   },
+   {
+    "id": "performance",
+    "task": "性能优化（fps/draw call/内存）",
+    "keywords": [
+     "性能",
+     "fps",
+     "draw call",
+     "优化",
+     "卡顿",
+     "内存"
+    ],
+    "skill": "threejs-performance",
+    "workflow_step": 5,
+    "sources": [
+     "content/workflow/05-deploy-monitor.md"
+    ]
+   },
+   {
+    "id": "r3f",
+    "task": "React 三维（R3F）集成",
+    "keywords": [
+     "react",
+     "r3f",
+     "react-three-fiber",
+     "drei"
+    ],
+    "skill": "threejs-react-three-fiber",
+    "workflow_step": null,
+    "sources": [
+     "external/repos/threejs-skills"
+    ]
+   },
+   {
+    "id": "asset-pipeline",
+    "task": "资产管线总览（Blender→Web 全链）",
+    "keywords": [
+     "管线",
+     "pipeline",
+     "资产",
+     "工作流"
+    ],
+    "skill": "threejs-asset-pipeline",
+    "workflow_step": 1,
+    "sources": [
+     "content/workflow/01-blender-modeling.md"
+    ]
+   },
+   {
+    "id": "lowpoly-decimate",
+    "task": "CAD/高模降面为 Web 资产",
+    "keywords": [
+     "降面",
+     "lowpoly",
+     "减面",
+     "cad",
+     "topology",
+     "简化"
+    ],
+    "skill": "threejs-product-lowpoly",
+    "workflow_step": 1,
+    "sources": [
+     "content/workflow/01-blender-modeling.md",
+     "content/workflow/03-export-optimize.md"
+    ]
+   },
+   {
+    "id": "basecolor-bake",
+    "task": "UV 展开 + BaseColor 烘焙",
+    "keywords": [
+     "烘焙",
+     "bake",
+     "basecolor",
+     "uv",
+     "展开"
+    ],
+    "skill": "threejs-product-basecolor",
+    "workflow_step": 2,
+    "sources": [
+     "content/workflow/02-pbr-materials.md"
+    ]
+   },
+   {
+    "id": "product-lighting",
+    "task": "产品中性布光（影棚三点灯）",
+    "keywords": [
+     "布光",
+     "影棚",
+     "studio",
+     "三点灯",
+     "产品光"
+    ],
+    "skill": "threejs-product-lighting",
+    "workflow_step": 2,
+    "sources": [
+     "content/workflow/02-pbr-materials.md"
+    ]
+   },
+   {
+    "id": "light-bake",
+    "task": "光照预烘焙（光影进贴图，免实时阴影）",
+    "keywords": [
+     "light bake",
+     "光照烘焙",
+     "预烘焙",
+     "免阴影"
+    ],
+    "skill": "threejs-product-light-bake",
+    "workflow_step": 2,
+    "sources": [
+     "content/workflow/02-pbr-materials.md",
+     "content/workflow/05-deploy-monitor.md"
+    ]
+   },
+   {
+    "id": "one-click-viewer",
+    "task": "一键导出 GLB + 独立 Three.js 查看器",
+    "keywords": [
+     "导出",
+     "viewer",
+     "查看器",
+     "一键",
+     "展示页"
+    ],
+    "skill": "threejs-export",
+    "workflow_step": 3,
+    "sources": [
+     "content/workflow/03-export-optimize.md",
+     "content/workflow/04-threejs-scene.md"
+    ]
+   },
+   {
+    "id": "hdri-env",
+    "task": "HDRI 环境 / Polyhaven 材质与场景",
+    "keywords": [
+     "hdri",
+     "polyhaven",
+     "环境贴图",
+     "场景搭建"
+    ],
+    "skill": "polyhaven-studio-setup",
+    "workflow_step": 2,
+    "sources": [
+     "external/repos/blender-skills"
+    ]
+   },
+   {
+    "id": "showcase-polish",
+    "task": "产品渲染润色 / 转台与循环展示动画",
+    "keywords": [
+     "转台",
+     "turntable",
+     "循环",
+     "perfect loop",
+     "润色",
+     "展示动画"
+    ],
+    "skill": "product-polish",
+    "workflow_step": null,
+    "sources": [
+     "external/repos/blender-skills"
+    ]
+   },
+   {
+    "id": "image-to-3d",
+    "task": "图片转 3D 资产",
+    "keywords": [
+     "image to 3d",
+     "图生3d",
+     "照片建模"
+    ],
+    "skill": "image-to-3d",
+    "workflow_step": 1,
+    "sources": [
+     "external/repos/blender-skills"
+    ]
+   },
+   {
+    "id": "blender-toolkit",
+    "task": "Blender 通用工具链（清理/批处理）",
+    "keywords": [
+     "blender",
+     "清理",
+     "批处理",
+     "工具"
+    ],
+    "skill": "blender-toolkit",
+    "workflow_step": 1,
+    "sources": [
+     "content/workflow/01-blender-modeling.md"
+    ]
+   },
+   {
+    "id": "hub-search",
+    "task": "资源中心检索（找工具/教程/社区/文档）",
+    "keywords": [
+     "资源",
+     "教程",
+     "工具",
+     "社区",
+     "文档",
+     "哪里找"
+    ],
+    "skill": "hub-resource-lookup",
+    "workflow_step": null,
+    "sources": [
+     "data/resources.json"
+    ]
+   },
+   {
+    "id": "film-pipeline",
+    "task": "电影/短片制作全流程（剧本分镜→绑定→动画→渲染→合成→剪辑）",
+    "keywords": [
+     "电影",
+     "短片",
+     "影片",
+     "分镜",
+     "动画镜头",
+     "渲染视频",
+     "合成",
+     "剪辑",
+     "film"
+    ],
+    "skill": "blender-toolkit",
+    "workflow_step": 6,
+    "sources": [
+     "content/workflow/06-film-production.md",
+     "https://studio.blender.org/"
+    ]
+   },
+   {
+    "id": "film-camera-shot",
+    "task": "单镜头相机动画（转台/升降/推轨/循环）",
+    "keywords": [
+     "镜头",
+     "转台",
+     "turntable",
+     "crane",
+     "dolly",
+     "推镜",
+     "循环动画",
+     "产品视频"
+    ],
+    "skill": "crane-shot",
+    "workflow_step": 6,
+    "sources": [
+     "external/repos/blender-skills（另见 turntable/perfect-loop/slow-zoom/dolly-rotate/dynamic-full-loop）"
+    ]
+   },
+   {
+    "id": "film-open-movies",
+    "task": "学习工业级影视管线（开放电影工程拆解）",
+    "keywords": [
+     "开源电影",
+     "sintel",
+     "spring",
+     "sprite fright",
+     "工业流程",
+     "studio"
+    ],
+    "skill": "hub-resource-lookup",
+    "workflow_step": 6,
+    "sources": [
+     "data/resources.json（Sintel / Blender Studio / Blender 画廊）"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "generated_at": "2026-11-30T08:00:11",
+  "build_seconds": 0.01,
+  "resources": {
+   "categories": 6,
+   "items": 42
+  },
+  "skill_packs": 4,
+  "skills_authored": 14,
+  "skills_real": 33,
+  "skills_bytes_total": 398008,
+  "workflow_steps": 6,
+  "matrix_entries": 26,
+  "external": {
+   "sources_ok": 4,
+   "sources_total": 4,
+   "bytes_total": 562994
+  },
+  "llms_full_bytes": 378970
+ }
+}

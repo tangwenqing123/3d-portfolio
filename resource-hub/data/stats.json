@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-11-30T08:00:11",
+  "build_seconds": 0.01,
+  "resources": {
+    "categories": 6,
+    "items": 42
+  },
+  "skill_packs": 4,
+  "skills_authored": 14,
+  "skills_real": 33,
+  "skills_bytes_total": 398008,
+  "workflow_steps": 6,
+  "matrix_entries": 26,
+  "external": {
+    "sources_ok": 4,
+    "sources_total": 4,
+    "bytes_total": 562994
+  },
+  "llms_full_bytes": 378970
+}

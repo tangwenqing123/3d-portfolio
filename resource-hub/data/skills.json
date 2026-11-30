@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "AI 代理技能包目录",
+    "source": "Three.js & Blender.html（技能包章节整理）",
+    "schema": "resource-hub/skills@1.0",
+    "note": "authored_skills 来自页面原文；catalog 由 build_dataset.py 从 external/ 抓取的真实 SKILL.md frontmatter 提炼回填",
+    "packs_count": 4
+  },
+  "packs": [
+    {
+      "id": "threejs-skills",
+      "name": "Three.js Skills",
+      "subtitle": "覆盖 Three.js 核心领域的技能文件合集",
+      "repo": "CloudAI-X/threejs-skills",
+      "url": "https://github.com/CloudAI-X/threejs-skills",
+      "tag": "Web 3D",
+      "tag_class": "three",
+      "external_zip": "external/repos/threejs-skills.zip",
+      "external_dir": "external/repos/threejs-skills/threejs-skills-main",
+      "skills_subdir": "skills",
+      "page_claim": "10 个技能",
+      "authored_skills": [
+        { "id": "threejs-fundamentals", "name": "threejs-fundamentals", "desc": "场景、相机、渲染器、坐标系" },
+        { "id": "threejs-geometry", "name": "threejs-geometry", "desc": "内置几何体、自定义形状、批量渲染" },
+        { "id": "threejs-materials", "name": "threejs-materials", "desc": "基础材质、物理材质、着色器材质" },
+        { "id": "threejs-lighting", "name": "threejs-lighting", "desc": "各类光源、阴影、环境光" },
+        { "id": "threejs-loaders", "name": "threejs-loaders", "desc": "GLTF/GLB 格式加载、异步处理" }
+      ],
+      "code_example": {
+        "lang": "js",
+        "title": "基础 Three.js 场景设置",
+        "code": "import * as THREE from 'three';\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);\nconst renderer = new THREE.WebGLRenderer();\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);"
+      }
+    },
+    {
+      "id": "product-skills",
+      "name": "Blender Three.js Product Skills",
+      "subtitle": "四个技能把工程模型变成 Web 3D 资产",
+      "repo": "doofly/blender-threejs-product-skills",
+      "url": "https://github.com/doofly/blender-threejs-product-skills",
+      "tag": "资产管线",
+      "tag_class": "blender",
+      "external_zip": "external/repos/blender-threejs-product-skills.zip",
+      "external_dir": "external/repos/blender-threejs-product-skills/blender-threejs-product-skills-main",
+      "skills_subdir": "skills",
+      "authored_skills": [
+        { "id": "threejs-product-lowpoly", "name": "$threejs-product-lowpoly", "desc": "几何降面优化：保轮廓减面、CAD 去细节、硬表面着色" },
+        { "id": "threejs-product-basecolor", "name": "$threejs-product-basecolor", "desc": "UV 展开 + Base Color 烘焙，单贴图出 Web 友好资产" },
+        { "id": "threejs-product-lighting", "name": "$threejs-product-lighting", "desc": "产品中性布光：三点灯/影棚环境，Web 侧可复现" },
+        { "id": "threejs-product-light-bake", "name": "$threejs-product-light-bake", "desc": "光照预烘焙：把光烘进贴图，Web 端免实时阴影开销" }
+      ],
+      "code_example": {
+        "lang": "python",
+        "title": "Blender Python 脚本导出 GLB",
+        "code": "import bpy\n\n# 导出场景为 glTF 2.0（GLB 二进制）\nbpy.ops.export_scene.gltf(\n    filepath=\"output/model.glb\",\n    export_format='GLB',\n    use_selection=True\n)"
+      }
+    },
+    {
+      "id": "blender-export",
+      "name": "Blender Three.js Export",
+      "subtitle": "导出场景并生成 Web 查看器",
+      "repo": "kevinbadi/blender-skills",
+      "url": "https://github.com/kevinbadi/blender-skills",
+      "tag": "一键导出",
+      "tag_class": "blender",
+      "external_zip": "external/repos/blender-skills.zip",
+      "external_dir": "external/repos/blender-skills/blender-skills-main",
+      "skills_subdir": null,
+      "authored_skills": [
+        { "id": "blender-threejs-export", "name": "blender-threejs-export", "desc": "场景导出为压缩 GLB + 生成独立 Three.js HTML 查看器（轨道控制/光照/自动旋转/响应式）" }
+      ],
+      "cli_example": "node skills/blender-threejs-export/scripts/blender-threejs-export.js --output ~/Desktop/my-product",
+      "note": "该仓库实际含 17 个技能（turntable/perfect-loop/polyhaven 系列/image-to-3d 等），页面仅引用其中 threejs-export"
+    },
+    {
+      "id": "llm-reference",
+      "name": "Three.js 官方 LLM 参考",
+      "subtitle": "为 AI 代理嵌入的官方文档包",
+      "repo": null,
+      "url": "https://www.awesomeskills.dev/zh-CN/skill/tiktoklive-threejs",
+      "tag": "AI 优化",
+      "tag_class": "three",
+      "external_zip": null,
+      "external_dir": "external/threejs",
+      "skills_subdir": null,
+      "authored_skills": [
+        { "id": "llm-api-fresh", "name": "API 参考更新", "desc": "以官方 llms-full.txt 为准，避免过时的 CDN 引入或 r128 时代 API" },
+        { "id": "llm-tsl", "name": "TSL 完整参考", "desc": "Three.js 着色语言、NodeMaterial、WebGPURenderer 路线" },
+        { "id": "llm-workspace", "name": "工作区适配", "desc": "现代打包器（Vite/TanStack Start + React）集成最佳实践" },
+        { "id": "llm-on-demand", "name": "按需加载", "desc": "按任务类型（材质/加载器/后处理）加载对应参考文档片段" }
+      ],
+      "code_example": {
+        "lang": "js",
+        "title": "现代 Three.js 导入方式（避免过时 CDN）",
+        "code": "import * as THREE from 'three';\nimport { OrbitControls } from 'three/addons/controls/OrbitControls.js';\nimport { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';",
+        "note": "r150+ 推荐 import map 或打包器引入；examples/jsm 路径已简写为 three/addons/"
+      },
+      "local_path": "external/threejs/llms-full.txt"
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "meta": {
+    "title": "Web3D 内容生产调度矩阵",
+    "purpose": "需求 → 数据库检索 → 设计选型 → 技能执行 → 工作流验收 的分发表；配合已安装技能使用；step-6 为电影制作全流程扩展出口",
+    "schema": "resource-hub/matrix@1.0",
+    "usage": "按 keywords 匹配需求 → 取 skill（已安装于 ~/.agents/skills/）→ 按 workflow_step 读对应教程检查清单 → sources 为语料落点"
+  },
+  "entries": [
+    {
+      "id": "api-lookup",
+      "task": "Three.js API / 用法查询",
+      "keywords": [
+        "three.js",
+        "api",
+        "类名",
+        "方法",
+        "tsl",
+        "webgpu",
+        "node material"
+      ],
+      "skill": "hub-resource-lookup",
+      "workflow_step": null,
+      "sources": [
+        "external/threejs/llms-full.txt"
+      ]
+    },
+    {
+      "id": "scene-from-scratch",
+      "task": "从零搭建 Three.js 场景（相机/渲染器/循环）",
+      "keywords": [
+        "scene",
+        "camera",
+        "renderer",
+        "场景",
+        "初始化"
+      ],
+      "skill": "threejs-fundamentals",
+      "workflow_step": 4,
+      "sources": [
+        "external/threejs/llms-full.txt",
+        "content/workflow/04-threejs-scene.md"
+      ]
+    },
+    {
+      "id": "geometry-batching",
+      "task": "几何体 / 自定义形状 / 批量与实例化渲染",
+      "keywords": [
+        "geometry",
+        "几何",
+        "instancedmesh",
+        "批量",
+        "instance"
+      ],
+      "skill": "threejs-geometry",
+      "workflow_step": 1,
+      "sources": [
+        "content/workflow/01-blender-modeling.md"
+      ]
+    },
+    {
+      "id": "materials-pbr",
+      "task": "材质 / PBR / 贴图通道",
+      "keywords": [
+        "material",
+        "材质",
+        "pbr",
+        "roughness",
+        "metalness",
+        "texture",
+        "贴图"
+      ],
+      "skill": "threejs-materials",
+      "workflow_step": 2,
+      "sources": [
+        "content/workflow/02-pbr-materials.md"
+      ]
+    },
+    {
+      "id": "lighting-shadows",
+      "task": "光源 / 阴影 / 环境光",
+      "keywords": [
+        "light",
+        "灯光",
+        "阴影",
+        "shadow",
+        "environment"
+      ],
+      "skill": "threejs-lighting",
+      "workflow_step": 2,
+      "sources": [
+        "content/workflow/02-pbr-materials.md"
+      ]
+    },
+    {
+      "id": "load-gltf",
+      "task": "加载 GLB/glTF（含 Draco）",
+      "keywords": [
+        "gltfloader",
+        "glb",
+        "加载",
+        "draco",
+        "ktx2"
+      ],
+      "skill": "threejs-loaders",
+      "workflow_step": 4,
+      "sources": [
+        "content/workflow/03-export-optimize.md",
+        "content/workflow/04-threejs-scene.md"
+      ]
+    },
+    {
+      "id": "animation",
+      "task": "关键帧 / 骨骼 / 形态动画",
+      "keywords": [
+        "animation",
+        "动画",
+        "mixer",
+        "skeletal",
+        "morph"
+      ],
+      "skill": "threejs-animation",
+      "workflow_step": 4,
+      "sources": [
+        "external/repos/threejs-skills"
+      ]
+    },
+    {
+      "id": "interaction-picking",
+      "task": "交互 / 射线拾取 / 控制器",
+      "keywords": [
+        "raycaster",
+        "拾取",
+        "orbitcontrols",
+        "交互",
+        "hover",
+        "点击"
+      ],
+      "skill": "threejs-interaction",
+      "workflow_step": 4,
+      "sources": [
+        "content/workflow/04-threejs-scene.md"
+      ]
+    },
+    {
+      "id": "postprocessing",
+      "task": "后处理（bloom/景深/色调）",
+      "keywords": [
+        "postprocessing",
+        "bloom",
+        "后处理",
+        "effectcomposer"
+      ],
+      "skill": "threejs-postprocessing",
+      "workflow_step": 5,
+      "sources": [
+        "content/workflow/05-deploy-monitor.md"
+      ]
+    },
+    {
+      "id": "shaders-tsl",
+      "task": "着色器 / TSL / WebGPU 路线",
+      "keywords": [
+        "shader",
+        "着色器",
+        "tsl",
+        "webgpu",
+        "nodematerial",
+        "glsl"
+      ],
+      "skill": "threejs-shaders",
+      "workflow_step": null,
+      "sources": [
+        "external/threejs/llms-full.txt"
+      ]
+    },
+    {
+      "id": "performance",
+      "task": "性能优化（fps/draw call/内存）",
+      "keywords": [
+        "性能",
+        "fps",
+        "draw call",
+        "优化",
+        "卡顿",
+        "内存"
+      ],
+      "skill": "threejs-performance",
+      "workflow_step": 5,
+      "sources": [
+        "content/workflow/05-deploy-monitor.md"
+      ]
+    },
+    {
+      "id": "r3f",
+      "task": "React 三维（R3F）集成",
+      "keywords": [
+        "react",
+        "r3f",
+        "react-three-fiber",
+        "drei"
+      ],
+      "skill": "threejs-react-three-fiber",
+      "workflow_step": null,
+      "sources": [
+        "external/repos/threejs-skills"
+      ]
+    },
+    {
+      "id": "asset-pipeline",
+      "task": "资产管线总览（Blender→Web 全链）",
+      "keywords": [
+        "管线",
+        "pipeline",
+        "资产",
+        "工作流"
+      ],
+      "skill": "threejs-asset-pipeline",
+      "workflow_step": 1,
+      "sources": [
+        "content/workflow/01-blender-modeling.md"
+      ]
+    },
+    {
+      "id": "lowpoly-decimate",
+      "task": "CAD/高模降面为 Web 资产",
+      "keywords": [
+        "降面",
+        "lowpoly",
+        "减面",
+        "cad",
+        "topology",
+        "简化"
+      ],
+      "skill": "threejs-product-lowpoly",
+      "workflow_step": 1,
+      "sources": [
+        "content/workflow/01-blender-modeling.md",
+        "content/workflow/03-export-optimize.md"
+      ]
+    },
+    {
+      "id": "basecolor-bake",
+      "task": "UV 展开 + BaseColor 烘焙",
+      "keywords": [
+        "烘焙",
+        "bake",
+        "basecolor",
+        "uv",
+        "展开"
+      ],
+      "skill": "threejs-product-basecolor",
+      "workflow_step": 2,
+      "sources": [
+        "content/workflow/02-pbr-materials.md"
+      ]
+    },
+    {
+      "id": "product-lighting",
+      "task": "产品中性布光（影棚三点灯）",
+      "keywords": [
+        "布光",
+        "影棚",
+        "studio",
+        "三点灯",
+        "产品光"
+      ],
+      "skill": "threejs-product-lighting",
+      "workflow_step": 2,
+      "sources": [
+        "content/workflow/02-pbr-materials.md"
+      ]
+    },
+    {
+      "id": "light-bake",
+      "task": "光照预烘焙（光影进贴图，免实时阴影）",
+      "keywords": [
+        "light bake",
+        "光照烘焙",
+        "预烘焙",
+        "免阴影"
+      ],
+      "skill": "threejs-product-light-bake",
+      "workflow_step": 2,
+      "sources": [
+        "content/workflow/02-pbr-materials.md",
+        "content/workflow/05-deploy-monitor.md"
+      ]
+    },
+    {
+      "id": "one-click-viewer",
+      "task": "一键导出 GLB + 独立 Three.js 查看器",
+      "keywords": [
+        "导出",
+        "viewer",
+        "查看器",
+        "一键",
+        "展示页"
+      ],
+      "skill": "threejs-export",
+      "workflow_step": 3,
+      "sources": [
+        "content/workflow/03-export-optimize.md",
+        "content/workflow/04-threejs-scene.md"
+      ]
+    },
+    {
+      "id": "hdri-env",
+      "task": "HDRI 环境 / Polyhaven 材质与场景",
+      "keywords": [
+        "hdri",
+        "polyhaven",
+        "环境贴图",
+        "场景搭建"
+      ],
+      "skill": "polyhaven-studio-setup",
+      "workflow_step": 2,
+      "sources": [
+        "external/repos/blender-skills"
+      ]
+    },
+    {
+      "id": "showcase-polish",
+      "task": "产品渲染润色 / 转台与循环展示动画",
+      "keywords": [
+        "转台",
+        "turntable",
+        "循环",
+        "perfect loop",
+        "润色",
+        "展示动画"
+      ],
+      "skill": "product-polish",
+      "workflow_step": null,
+      "sources": [
+        "external/repos/blender-skills"
+      ]
+    },
+    {
+      "id": "image-to-3d",
+      "task": "图片转 3D 资产",
+      "keywords": [
+        "image to 3d",
+        "图生3d",
+        "照片建模"
+      ],
+      "skill": "image-to-3d",
+      "workflow_step": 1,
+      "sources": [
+        "external/repos/blender-skills"
+      ]
+    },
+    {
+      "id": "blender-toolkit",
+      "task": "Blender 通用工具链（清理/批处理）",
+      "keywords": [
+        "blender",
+        "清理",
+        "批处理",
+        "工具"
+      ],
+      "skill": "blender-toolkit",
+      "workflow_step": 1,
+      "sources": [
+        "content/workflow/01-blender-modeling.md"
+      ]
+    },
+    {
+      "id": "hub-search",
+      "task": "资源中心检索（找工具/教程/社区/文档）",
+      "keywords": [
+        "资源",
+        "教程",
+        "工具",
+        "社区",
+        "文档",
+        "哪里找"
+      ],
+      "skill": "hub-resource-lookup",
+      "workflow_step": null,
+      "sources": [
+        "data/resources.json"
+      ]
+    },
+    {
+      "id": "film-pipeline",
+      "task": "电影/短片制作全流程（剧本分镜→绑定→动画→渲染→合成→剪辑）",
+      "keywords": [
+        "电影",
+        "短片",
+        "影片",
+        "分镜",
+        "动画镜头",
+        "渲染视频",
+        "合成",
+        "剪辑",
+        "film"
+      ],
+      "skill": "blender-toolkit",
+      "workflow_step": 6,
+      "sources": [
+        "content/workflow/06-film-production.md",
+        "https://studio.blender.org/"
+      ]
+    },
+    {
+      "id": "film-camera-shot",
+      "task": "单镜头相机动画（转台/升降/推轨/循环）",
+      "keywords": [
+        "镜头",
+        "转台",
+        "turntable",
+        "crane",
+        "dolly",
+        "推镜",
+        "循环动画",
+        "产品视频"
+      ],
+      "skill": "crane-shot",
+      "workflow_step": 6,
+      "sources": [
+        "external/repos/blender-skills（另见 turntable/perfect-loop/slow-zoom/dolly-rotate/dynamic-full-loop）"
+      ]
+    },
+    {
+      "id": "film-open-movies",
+      "task": "学习工业级影视管线（开放电影工程拆解）",
+      "keywords": [
+        "开源电影",
+        "sintel",
+        "spring",
+        "sprite fright",
+        "工业流程",
+        "studio"
+      ],
+      "skill": "hub-resource-lookup",
+      "workflow_step": 6,
+      "sources": [
+        "data/resources.json（Sintel / Blender Studio / Blender 画廊）"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three.js &amp; Blender 全流程资源中心</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "./libs/three/three.module.min.js",
+      "three/addons/": "./libs/three/addons/"
+  } }
+  </script>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo" id="logo-icon">3D 资源中心</div>
+      <div class="nav-links">
+        <a href="#official-docs" class="nav-link">官方文档</a>
+        <a href="#skills" class="nav-link">技能包</a>
+        <a href="#workflow" class="nav-link">工作流</a>
+        <a href="#tools" class="nav-link">工具</a>
+        <a href="#learning" class="nav-link">学习</a>
+        <a href="#community" class="nav-link">社区</a>
+        <a href="#workflow-refs" class="nav-link">参考速查</a>
+      </div>
+      <div class="search-box" id="search-icon">
+        <input id="search-input" type="search" placeholder="搜索资源 / 技能 / 工作流…" autocomplete="off">
+      </div>
+    </div>
+  </nav>
+
+  <div class="error-banner" id="error-banner"></div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <h1>Three.js &amp; Blender<br>全流程资源中心</h1>
+      <p>从 3D 建模到 Web 交互式体验的完整解决方案<br>结构化数据集 · 真实抓取的技能语料 · 中文实战教程</p>
+      <div class="hero-stats" id="hero-stats">
+        <span class="stat-chip">数据加载中…</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#official-docs" class="btn btn-primary">浏览文档</a>
+        <a href="#skills" class="btn btn-secondary">探索技能</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 官方文档 -->
+  <section id="official-docs" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">官方文档与参考</h2>
+        <p class="section-description">访问权威资源，确保使用最新、最准确的 API 和技术规范</p>
+        <div class="match-info"></div>
+      </div>
+      <div class="grid"></div>
+    </div>
+  </section>
+
+  <!-- 技能包 -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">AI 代理技能包</h2>
+        <p class="section-description">为 Claude Code、Cursor 等 AI 编程助手封装的专业知识库——目录数据来自页面整理，语料正文由 <code>fetch_external.py</code> 从真实仓库抓取</p>
+        <div class="match-info"></div>
+      </div>
+      <div class="grid" id="skills-grid"></div>
+    </div>
+  </section>
+
+  <!-- 工作流 -->
+  <section id="workflow" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">完整工作流</h2>
+        <p class="section-description">从 Blender 建模到 Three.js Web 渲染的五步流程，每步附中文实战教程（结合本作品集 city-roam / parts-showcase 管线）</p>
+        <div class="match-info"></div>
+      </div>
+      <div class="workflow-steps" id="workflow-steps"></div>
+    </div>
+  </section>
+
+  <!-- 实用工具 -->
+  <section id="tools" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">实用工具与资源</h2>
+        <p class="section-description">加速开发流程的必备工具</p>
+        <div class="match-info"></div>
+      </div>
+      <div class="grid tools-grid"></div>
+    </div>
+  </section>
+
+  <!-- 学习教程 -->
+  <section id="learning" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">学习教程</h2>
+        <p class="section-description">从基础到高级的系统化学习资源</p>
+        <div class="match-info"></div>
+      </div>
+      <div class="grid"></div>
+    </div>
+  </section>
+
+  <!-- 社区 -->
+  <section id="community" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">社区与示例</h2>
+        <p class="section-description">获取帮助、分享作品，并从实际项目中获取灵感</p>
+        <div class="match-info"></div>
+      </div>
+      <div class="grid"></div>
+    </div>
+  </section>
+
+  <!-- 工作流参考速查 -->
+  <section id="workflow-refs" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">工作流参考速查</h2>
+        <p class="section-description">五步工作流各环节的官方文档，与 <code>content/workflow/</code> 中文教程一一对应</p>
+        <div class="match-info"></div>
+      </div>
+      <table class="refs-table">
+        <thead><tr><th>环节</th><th>参考文档</th><th>链接</th></tr></thead>
+        <tbody class="refs-wrap"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="no-result" id="no-result">没有匹配的结果——换个关键词试试（支持资源名、技能名、标签、描述全文）。</p>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h3 class="footer-title">关于本站</h3>
+          <p>本资源中心整合 Three.js 与 Blender 全流程开发的核心资源：结构化数据集（<code style="color:#93c5fd">data/*.json</code>）、真实抓取的技能语料（<code style="color:#93c5fd">external/</code>）、中文实战教程（<code style="color:#93c5fd">content/workflow/</code>），页面由数据驱动渲染。</p>
+        </div>
+        <div>
+          <h3 class="footer-title">快速链接</h3>
+          <ul class="footer-links">
+            <li><a href="#official-docs">官方文档</a></li>
+            <li><a href="#skills">技能包</a></li>
+            <li><a href="#workflow">工作流</a></li>
+            <li><a href="#workflow-refs">参考速查</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">构建管线</h3>
+          <ul class="footer-links">
+            <li><a href="https://threejs.org/" target="_blank" rel="noopener">Three.js 官网</a></li>
+            <li><a href="https://www.blender.org/" target="_blank" rel="noopener">Blender 官网</a></li>
+            <li><a href="https://www.khronos.org/gltf/" target="_blank" rel="noopener">glTF 规范</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">技术栈</h3>
+          <ul class="footer-links">
+            <li><a href="#skills">Three.js r186（本地化副本）</a></li>
+            <li><a href="#skills">Blender 4.x+ / glTF 2.0</a></li>
+            <li>纯前端 · 离线可用 · 无构建步骤</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p id="footer-stats"></p>
+        <p>基于 Three.js 和 Blender 构建 · 整合自官方文档、开源项目与社区最佳实践</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 教程弹窗 -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">教程</h3>
+        <button class="modal-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

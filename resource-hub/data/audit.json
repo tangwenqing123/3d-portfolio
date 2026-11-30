@@ -1,0 +1,462 @@
+{
+ "audited_at": "2026-11-30T08:00:11",
+ "passed": 65,
+ "total": 65,
+ "rows": [
+  {
+   "block": "A-语料",
+   "item": "threejs-llms-full",
+   "ok": true,
+   "detail": "378,970 B · sha256 一致",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\external\\threejs\\llms-full.txt"
+  },
+  {
+   "block": "A-语料",
+   "item": "repo-threejs-skills",
+   "ok": true,
+   "detail": "109,504 B · sha256 一致",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\external\\repos\\threejs-skills.zip"
+  },
+  {
+   "block": "A-语料",
+   "item": "repo-product-skills",
+   "ok": true,
+   "detail": "22,573 B · sha256 一致",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\external\\repos\\blender-threejs-product-skills.zip"
+  },
+  {
+   "block": "A-语料",
+   "item": "repo-blender-export",
+   "ok": true,
+   "detail": "51,947 B · sha256 一致",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\external\\repos\\blender-skills.zip"
+  },
+  {
+   "block": "A-解包",
+   "item": "threejs-skills",
+   "ok": true,
+   "detail": "SKILL.md 13/13 篇",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\external\\repos\\threejs-skills\\threejs-skills-main"
+  },
+  {
+   "block": "A-解包",
+   "item": "blender-threejs-product-skills",
+   "ok": true,
+   "detail": "SKILL.md 4/4 篇",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\external\\repos\\blender-threejs-product-skills\\blender-threejs-product-skills-main"
+  },
+  {
+   "block": "A-解包",
+   "item": "blender-skills",
+   "ok": true,
+   "detail": "SKILL.md 16/16 篇",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\external\\repos\\blender-skills\\blender-skills-main"
+  },
+  {
+   "block": "A-体量",
+   "item": "语料总大小",
+   "ok": true,
+   "detail": "1,003 KB",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\external"
+  },
+  {
+   "block": "B-数据",
+   "item": "resources.json",
+   "ok": true,
+   "detail": "19,201 B 可解析",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\data\\resources.json"
+  },
+  {
+   "block": "B-数据",
+   "item": "skills.json",
+   "ok": true,
+   "detail": "6,030 B 可解析",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\data\\skills.json"
+  },
+  {
+   "block": "B-数据",
+   "item": "workflow.json",
+   "ok": true,
+   "detail": "9,148 B 可解析",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\data\\workflow.json"
+  },
+  {
+   "block": "B-数据",
+   "item": "matrix.json",
+   "ok": true,
+   "detail": "10,900 B 可解析",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\data\\matrix.json"
+  },
+  {
+   "block": "B-数据",
+   "item": "stats.json",
+   "ok": true,
+   "detail": "412 B 可解析",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\data\\stats.json"
+  },
+  {
+   "block": "B-分类",
+   "item": "6 分类条目",
+   "ok": true,
+   "detail": "official-docs:12 / skills-packs:4 / tools:6 / learning:5 / community:8 / workflow-refs:7",
+   "path": null
+  },
+  {
+   "block": "B-工作流",
+   "item": "6 步 + 教程链接",
+   "ok": true,
+   "detail": "6 步",
+   "path": null
+  },
+  {
+   "block": "B-矩阵",
+   "item": "26 条映射",
+   "ok": true,
+   "detail": "26 条，skill 引用构建期已校验",
+   "path": null
+  },
+  {
+   "block": "C-教程",
+   "item": "01-blender-modeling.md",
+   "ok": true,
+   "detail": "2,936 B（web 副本一致）",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\content\\workflow\\01-blender-modeling.md"
+  },
+  {
+   "block": "C-教程",
+   "item": "02-pbr-materials.md",
+   "ok": true,
+   "detail": "2,664 B（web 副本一致）",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\content\\workflow\\02-pbr-materials.md"
+  },
+  {
+   "block": "C-教程",
+   "item": "03-export-optimize.md",
+   "ok": true,
+   "detail": "2,548 B（web 副本一致）",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\content\\workflow\\03-export-optimize.md"
+  },
+  {
+   "block": "C-教程",
+   "item": "04-threejs-scene.md",
+   "ok": true,
+   "detail": "3,022 B（web 副本一致）",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\content\\workflow\\04-threejs-scene.md"
+  },
+  {
+   "block": "C-教程",
+   "item": "05-deploy-monitor.md",
+   "ok": true,
+   "detail": "2,593 B（web 副本一致）",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\content\\workflow\\05-deploy-monitor.md"
+  },
+  {
+   "block": "C-教程",
+   "item": "06-film-production.md",
+   "ok": true,
+   "detail": "4,126 B（web 副本一致）",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\content\\workflow\\06-film-production.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "blender-toolkit",
+   "ok": true,
+   "detail": "18,312 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\blender-toolkit\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "crane-shot",
+   "ok": true,
+   "detail": "2,309 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\crane-shot\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "dolly-rotate",
+   "ok": true,
+   "detail": "2,837 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\dolly-rotate\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "dynamic-full-loop",
+   "ok": true,
+   "detail": "3,986 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\dynamic-full-loop\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "hub-resource-lookup",
+   "ok": true,
+   "detail": "2,295 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\hub-resource-lookup\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "image-to-3d",
+   "ok": true,
+   "detail": "3,561 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\image-to-3d\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "multi-image-to-3d",
+   "ok": true,
+   "detail": "4,892 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\multi-image-to-3d\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "perfect-loop",
+   "ok": true,
+   "detail": "3,193 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\perfect-loop\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "polyhaven-hdri-showcase",
+   "ok": true,
+   "detail": "1,407 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\polyhaven-hdri-showcase\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "polyhaven-material-swap",
+   "ok": true,
+   "detail": "1,772 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\polyhaven-material-swap\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "polyhaven-scene-builder",
+   "ok": true,
+   "detail": "1,762 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\polyhaven-scene-builder\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "polyhaven-studio-setup",
+   "ok": true,
+   "detail": "1,745 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\polyhaven-studio-setup\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "polyhaven-texture-apply",
+   "ok": true,
+   "detail": "1,525 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\polyhaven-texture-apply\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "product-polish",
+   "ok": true,
+   "detail": "2,448 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\product-polish\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "slow-zoom",
+   "ok": true,
+   "detail": "3,310 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\slow-zoom\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-animation",
+   "ok": true,
+   "detail": "21,367 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-animation\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-asset-pipeline",
+   "ok": true,
+   "detail": "18,013 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-asset-pipeline\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-export",
+   "ok": true,
+   "detail": "1,982 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-export\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-fundamentals",
+   "ok": true,
+   "detail": "23,598 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-fundamentals\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-geometry",
+   "ok": true,
+   "detail": "25,372 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-geometry\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-interaction",
+   "ok": true,
+   "detail": "22,313 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-interaction\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-lighting",
+   "ok": true,
+   "detail": "23,467 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-lighting\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-loaders",
+   "ok": true,
+   "detail": "22,165 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-loaders\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-materials",
+   "ok": true,
+   "detail": "26,722 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-materials\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-performance",
+   "ok": true,
+   "detail": "25,315 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-performance\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-postprocessing",
+   "ok": true,
+   "detail": "27,097 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-postprocessing\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-product-basecolor",
+   "ok": true,
+   "detail": "4,695 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-product-basecolor\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-product-light-bake",
+   "ok": true,
+   "detail": "5,498 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-product-light-bake\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-product-lighting",
+   "ok": true,
+   "detail": "4,557 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-product-lighting\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-product-lowpoly",
+   "ok": true,
+   "detail": "6,707 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-product-lowpoly\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-react-three-fiber",
+   "ok": true,
+   "detail": "30,002 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-react-three-fiber\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-shaders",
+   "ok": true,
+   "detail": "26,503 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-shaders\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "threejs-textures",
+   "ok": true,
+   "detail": "22,589 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\threejs-textures\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "turntable",
+   "ok": true,
+   "detail": "6,987 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\turntable\\SKILL.md"
+  },
+  {
+   "block": "D-安装",
+   "item": "web3d-content-pipeline",
+   "ok": true,
+   "detail": "3,163 B（已装，大小一致）",
+   "path": "C:\\Users\\25714\\.agents\\skills\\web3d-content-pipeline\\SKILL.md"
+  },
+  {
+   "block": "E-前台",
+   "item": "index.html",
+   "ok": true,
+   "detail": "7,979 B",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\web\\index.html"
+  },
+  {
+   "block": "E-前台",
+   "item": "app.js",
+   "ok": true,
+   "detail": "18,374 B",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\web\\app.js"
+  },
+  {
+   "block": "E-前台",
+   "item": "styles.css",
+   "ok": true,
+   "detail": "16,628 B",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\web\\styles.css"
+  },
+  {
+   "block": "E-前台",
+   "item": "data.json",
+   "ok": true,
+   "detail": "54,994 B",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\web\\data.json"
+  },
+  {
+   "block": "E-本地库",
+   "item": "three.module.min.js",
+   "ok": true,
+   "detail": "392,831 B",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\web\\libs\\three\\three.module.min.js"
+  },
+  {
+   "block": "E-本地库",
+   "item": "three.core.js",
+   "ok": true,
+   "detail": "1,458,113 B",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\web\\libs\\three\\three.core.js"
+  },
+  {
+   "block": "E-本地库",
+   "item": "OrbitControls.js",
+   "ok": true,
+   "detail": "40,755 B",
+   "path": "C:\\Users\\25714\\Desktop\\3D项目\\resource-hub\\web\\libs\\three\\addons\\controls\\OrbitControls.js"
+  },
+  {
+   "block": "E-新鲜度",
+   "item": "web/data.json",
+   "ok": true,
+   "detail": "构建时间 2026-11-30T08:00:11（与 stats 一致）",
+   "path": null
+  }
+ ]
+}

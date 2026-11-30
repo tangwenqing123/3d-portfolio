@@ -1,0 +1,45 @@
+{
+  "fetched_at": "2026-11-30T07:15:12",
+  "sources": [
+    {
+      "id": "threejs-llms-full",
+      "url": "https://threejs.org/docs/llms-full.txt",
+      "path": "threejs/llms-full.txt",
+      "description": "Three.js 官方为 AI 代理维护的完整 API 参考（LLM 适用）",
+      "status": "ok",
+      "bytes": 378970,
+      "sha256": "7e06d23c852bc331c858ea2efdcee95894c85d48c61273cd2acfa50b7ee2e9c9",
+      "seconds": 0.31
+    },
+    {
+      "id": "repo-threejs-skills",
+      "url": "https://codeload.github.com/CloudAI-X/threejs-skills/zip/refs/heads/main",
+      "path": "repos/threejs-skills.zip",
+      "description": "CloudAI-X/threejs-skills：10 个 Three.js 核心领域技能包",
+      "status": "ok",
+      "bytes": 109504,
+      "sha256": "f1a65dabdf00bc84f1f1fd6aeda2b009b30b53196b39fc40cd7d6ced76cc48c4",
+      "seconds": 0.8
+    },
+    {
+      "id": "repo-product-skills",
+      "url": "https://codeload.github.com/doofly/blender-threejs-product-skills/zip/refs/heads/main",
+      "path": "repos/blender-threejs-product-skills.zip",
+      "description": "doofly/blender-threejs-product-skills：Blender→Web3D 资产管线四技能",
+      "status": "ok",
+      "bytes": 22573,
+      "sha256": "7bbdf300337bf7ce9df5be9d92ddbd255439cf6508bd3ecde138390a88f6a904",
+      "seconds": 1.16
+    },
+    {
+      "id": "repo-blender-export",
+      "url": "https://codeload.github.com/kevinbadi/blender-skills/zip/refs/heads/main",
+      "path": "repos/blender-skills.zip",
+      "description": "kevinbadi/blender-skills：Blender 场景导出 + 独立 Three.js 查看器生成",
+      "status": "ok",
+      "bytes": 51947,
+      "sha256": "d8b6a7f5577c75bfea8002be05fae8df588303d6b6865f57e13640089d397428",
+      "seconds": 0.7
+    }
+  ]
+}
