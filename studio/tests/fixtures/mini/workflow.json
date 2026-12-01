@@ -1,0 +1,30 @@
+{
+ "meta": {"title": "mini 工作流", "schema": "resource-hub/workflow@1.0", "steps_count": 2},
+ "steps": [
+  {
+   "id": "step-1-modeling",
+   "number": 1,
+   "title": "建模与优化",
+   "goal": "控制面数并规范命名",
+   "points": [
+    {"term": "多边形控制", "desc": "单体 5k 到 50k 三角面"},
+    {"term": "UV 展开", "desc": "Smart UV Project 起步"},
+    {"term": "命名规范", "desc": "材质名__零件名"}
+   ],
+   "resources": [],
+   "tutorial": "./content/workflow/mini-01.md"
+  },
+  {
+   "id": "step-2-export",
+   "number": 2,
+   "title": "导出 GLB",
+   "goal": "压缩并校验坐标系",
+   "points": [
+    {"term": "Draco 压缩", "desc": "GLB + Draco 或 Meshopt"},
+    {"term": "Y-up 转换", "desc": "Blender Z-up 自动转换"}
+   ],
+   "resources": [],
+   "tutorial": "./content/workflow/mini-02.md"
+  }
+ ]
+}

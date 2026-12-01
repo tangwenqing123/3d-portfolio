@@ -1,0 +1,24 @@
+{
+ "meta": {"title": "mini 资源目录", "schema": "resource-hub/resources@1.0", "note": "测试用最小合法样本"},
+ "categories": [
+  {
+   "id": "docs",
+   "name": "文档",
+   "desc": "权威参考",
+   "icon": "book",
+   "items": [
+    {"id": "mini-threejs", "name": "Three.js 文档", "url": "https://threejs.org/docs/", "badge": "核心", "desc": "WebGL 高层 API", "tags": ["three.js"]},
+    {"id": "mini-blender", "name": "Blender 手册", "url": "https://docs.blender.org/manual/en/latest/", "badge": "建模", "desc": "建模与导出", "tags": ["blender"]}
+   ]
+  },
+  {
+   "id": "assets",
+   "name": "资源站",
+   "desc": "模型与贴图",
+   "icon": "image",
+   "items": [
+    {"id": "mini-polyhaven", "name": "Poly Haven", "url": "https://polyhaven.com/", "badge": "CC0", "desc": "HDRI 与材质", "tags": ["hdri"]}
+   ]
+  }
+ ]
+}

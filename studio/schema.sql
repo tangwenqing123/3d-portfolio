@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS matrix_entries (
 -- 语料库（external/ 33 篇 SKILL.md + llms-full.txt + 教程，分块入库）
 CREATE TABLE IF NOT EXISTS corpus_docs (
     id          TEXT PRIMARY KEY NOT NULL,
-    kind        TEXT NOT NULL CHECK (kind IN ('skill_md','llms_txt','tutorial')),
+    kind        TEXT NOT NULL CHECK (kind IN ('skill_md','llms_txt','tutorial','json')),
     source_path TEXT,
     sha256      TEXT,
     bytes       INTEGER,

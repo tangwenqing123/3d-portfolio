@@ -1,0 +1,8 @@
+{
+ "meta": {"title": "mini 调度矩阵", "schema": "resource-hub/matrix@1.0"},
+ "entries": [
+  {"id": "mini-scene", "task": "搭建 Three.js 场景", "keywords": ["scene", "场景"], "skill": "skill-one", "workflow_step": 1, "sources": ["external/threejs/llms-full.txt"]},
+  {"id": "mini-material", "task": "PBR 材质", "keywords": ["材质", "pbr"], "skill": "skill-two", "workflow_step": null, "sources": []},
+  {"id": "mini-export", "task": "GLB 导出压缩", "keywords": ["glb", "压缩", "降面"], "skill": "skill-three", "workflow_step": 2, "sources": []}
+ ]
+}

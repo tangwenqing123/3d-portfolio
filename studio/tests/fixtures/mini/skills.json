@@ -1,0 +1,33 @@
+{
+ "meta": {"title": "mini 技能包", "schema": "resource-hub/skills@1.0"},
+ "packs": [
+  {
+   "id": "pack-web",
+   "name": "Web 技能",
+   "subtitle": "Three.js 基础",
+   "repo": "mini/web-skills",
+   "url": "https://github.com/mini/web-skills",
+   "tag": "Web 3D",
+   "tag_class": "three",
+   "external_dir": "external/repos/pack-web/pack-web-main",
+   "external_zip": "external/repos/pack-web.zip",
+   "authored_skills": [
+    {"id": "skill-one", "name": "skill-one", "desc": "场景与渲染器"},
+    {"id": "skill-two", "name": "$skill-two", "desc": "材质与贴图"}
+   ]
+  },
+  {
+   "id": "pack-blender",
+   "name": "Blender 技能",
+   "subtitle": "导出与优化",
+   "repo": "mini/blender-skills",
+   "url": "https://github.com/mini/blender-skills",
+   "tag": "Blender",
+   "tag_class": "blender",
+   "external_dir": "external/repos/pack-blender/pack-blender-main",
+   "authored_skills": [
+    {"id": "skill-three", "name": "skill-three", "desc": "降面与导出"}
+   ]
+  }
+ ]
+}
