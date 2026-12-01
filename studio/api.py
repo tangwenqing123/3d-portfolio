@@ -43,9 +43,141 @@ def _log_event(conn, project_id: str | None, kind: str, detail: dict) -> None:
     )
 
 
+def write_manifest(conn, project_id: str) -> Path:
+    """把项目运行层全景写入 studio/projects/<name>/manifest.json（人可读冷备份）。"""
+    project = conn.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone()
+    if project is None:
+        raise ValueError(f"项目不存在: {project_id}")
+
+    stages = []
+    for stage in conn.execute(
+        "SELECT * FROM stages WHERE project_id = ? ORDER BY number", (project_id,)
+    ).fetchall():
+        acceptance = [
+            {
+                "id": row["id"],
+                "item": row["item"],
+                "result": row["result"],
+                "evidence_rel_path": row["evidence_rel_path"],
+                "detail": row["detail"],
+                "checked_at": row["checked_at"],
+            }
+            for row in conn.execute(
+                "SELECT * FROM acceptance_records WHERE stage_id = ? ORDER BY id",
+                (stage["id"],),
+            ).fetchall()
+        ]
+        tasks = [
+            {
+                "id": row["id"],
+                "title": row["title"],
+                "detail": row["detail"],
+                "status": row["status"],
+                "ord": row["ord"],
+            }
+            for row in conn.execute(
+                "SELECT * FROM tasks WHERE stage_id = ? ORDER BY ord", (stage["id"],)
+            ).fetchall()
+        ]
+        stages.append(
+            {
+                "id": stage["id"],
+                "number": stage["number"],
+                "step_id": stage["step_id"],
+                "status": stage["status"],
+                "gate": json.loads(stage["gate_json"]) if stage["gate_json"] else None,
+                "started_at": stage["started_at"],
+                "passed_at": stage["passed_at"],
+                "acceptance": acceptance,
+                "tasks": tasks,
+            }
+        )
+
+    decisions = [
+        {
+            "id": row["id"],
+            "topic": row["topic"],
+            "choice": row["choice"],
+            "reason": row["reason"],
+            "sources": json.loads(row["sources_json"] or "[]"),
+            "skill_used": row["skill_used"],
+            "created_at": row["created_at"],
+        }
+        for row in conn.execute(
+            "SELECT * FROM decisions WHERE project_id = ? ORDER BY id", (project_id,)
+        ).fetchall()
+    ]
+
+    assets = []
+    for asset in conn.execute(
+        "SELECT * FROM assets WHERE project_id = ? ORDER BY id", (project_id,)
+    ).fetchall():
+        versions = [
+            {
+                "id": row["id"],
+                "version": row["version"],
+                "rel_path": row["rel_path"],
+                "bytes": row["bytes"],
+                "tris": row["tris"],
+                "budget_slot": row["budget_slot"],
+                "meta": json.loads(row["meta_json"] or "{}"),
+                "decision_id": row["decision_id"],
+                "created_at": row["created_at"],
+            }
+            for row in conn.execute(
+                "SELECT * FROM asset_versions WHERE asset_id = ? ORDER BY version", (asset["id"],)
+            ).fetchall()
+        ]
+        assets.append(
+            {
+                "id": asset["id"],
+                "stage_id": asset["stage_id"],
+                "kind": asset["kind"],
+                "name": asset["name"],
+                "rel_path": asset["rel_path"],
+                "note": asset["note"],
+                "versions": versions,
+            }
+        )
+
+    manifest = {
+        "project": {
+            "id": project["id"],
+            "name": project["name"],
+            "title": project["title"],
+            "status": project["status"],
+            "brief_path": project["brief_path"],
+            "budgets": json.loads(project["budgets_json"] or "{}"),
+            "created_at": project["created_at"],
+            "updated_at": project["updated_at"],
+        },
+        "stages": stages,
+        "decisions": decisions,
+        "assets": assets,
+        "generated_at": _now(),
+    }
+
+    path = (
+        gates._repo_root_from_conn(conn)
+        / "studio"
+        / "projects"
+        / project["name"]
+        / "manifest.json"
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    return path
+
+
 def _refresh_manifest(conn, project_id: str) -> None:
-    """状态迁移后的冷备份刷新；Task 8 实现写盘。"""
-    return None
+    """状态迁移后的冷备份刷新；写盘失败不阻塞主操作，仅记事件。"""
+    try:
+        write_manifest(conn, project_id)
+    except Exception as exc:  # noqa: BLE001 - 冷备份失败不能回滚主操作
+        try:
+            _log_event(conn, project_id, "manifest_error", {"error": str(exc)})
+        except Exception:
+            pass
 
 
 def _normalize_budgets(budgets: dict | None) -> dict:
