@@ -149,6 +149,7 @@ CREATE TABLE IF NOT EXISTS asset_versions (
     rel_path    TEXT,
     bytes       INTEGER,
     tris        INTEGER,
+    budget_slot TEXT,
     meta_json   TEXT,
     decision_id INTEGER REFERENCES decisions(id),
     created_at  TEXT

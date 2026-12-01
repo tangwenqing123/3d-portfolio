@@ -93,6 +93,56 @@ def _evidence_exists(repo_root: Path, evidence_rel_path: str | None) -> bool:
     return path.exists()
 
 
+def latest_asset_versions(conn, stage_id: str) -> list:
+    """本阶段资产的最新版本（每资产取 version 最大者），预算校验只看最新产物。"""
+    rows = conn.execute(
+        "SELECT a.id AS asset_id, a.name AS asset_name,"
+        " v.id AS version_id, v.version, v.tris, v.budget_slot"
+        " FROM assets a JOIN asset_versions v ON v.asset_id = a.id"
+        " WHERE a.stage_id = ? AND v.tris IS NOT NULL"
+        " ORDER BY a.id, v.version",
+        (stage_id,),
+    ).fetchall()
+    latest = {}
+    for row in rows:
+        latest[row["asset_id"]] = row
+    return list(latest.values())
+
+
+def budget_violations(conn, stage_id: str) -> list[dict]:
+    """返回本阶段最新资产版本中超出项目预算区间的清单。"""
+    stage = conn.execute("SELECT project_id FROM stages WHERE id = ?", (stage_id,)).fetchone()
+    if stage is None:
+        return []
+    project = conn.execute(
+        "SELECT budgets_json FROM projects WHERE id = ?", (stage["project_id"],)
+    ).fetchone()
+    if project is None or not project["budgets_json"]:
+        return []
+
+    budgets = json.loads(project["budgets_json"])
+    violations = []
+    for row in latest_asset_versions(conn, stage_id):
+        slot = row["budget_slot"] or "tris_main"
+        interval = budgets.get(slot)
+        if not (isinstance(interval, list) and len(interval) == 2):
+            continue
+        low, high = interval
+        if not low <= row["tris"] <= high:
+            violations.append(
+                {
+                    "asset_id": row["asset_id"],
+                    "asset_name": row["asset_name"],
+                    "version_id": row["version_id"],
+                    "version": row["version"],
+                    "tris": row["tris"],
+                    "budget_slot": slot,
+                    "interval": [low, high],
+                }
+            )
+    return violations
+
+
 def validate_stage_pass(conn, stage_id: str, repo_root: Path) -> tuple[bool, list[str]]:
     """硬校验阶段能否放行，返回 (是否通过, 违规原因列表)。"""
     stage = conn.execute("SELECT * FROM stages WHERE id = ?", (stage_id,)).fetchone()
@@ -123,5 +173,11 @@ def validate_stage_pass(conn, stage_id: str, repo_root: Path) -> tuple[bool, lis
             reasons.append(f"pass 缺证据或证据文件不存在: {item}")
         elif record["result"] == "skip" and not (record["detail"] or "").strip():
             reasons.append(f"skip 缺理由: {item}")
+
+    for violation in budget_violations(conn, stage_id):
+        reasons.append(
+            f"预算超标: {violation['asset_name']} tris={violation['tris']}"
+            f" 不在 {violation['budget_slot']} {violation['interval']}"
+        )
 
     return (not reasons, reasons)

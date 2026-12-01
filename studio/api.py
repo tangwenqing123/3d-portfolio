@@ -29,6 +29,7 @@ BUDGET_DEFAULTS = {
 }
 COMPRESSION_CHOICES = ("draco", "meshopt", "none")
 TRI_SLOTS = ("tris_main", "tris_building", "tris_background")
+ASSET_KINDS = ("model", "texture", "glb", "scene", "page", "screenshot", "doc", "data")
 
 
 def _now() -> str:
@@ -284,4 +285,306 @@ def project_status(conn, project_id: str) -> dict:
             "SELECT COUNT(*) FROM decisions WHERE project_id = ?", (project_id,)
         ).fetchone()[0],
         "acceptance": acceptance_total,
+    }
+
+
+# ------------------------------------------------------------------ 验收与产物
+
+
+def _root(conn, repo_root=None) -> Path:
+    return Path(repo_root) if repo_root is not None else gates._repo_root_from_conn(conn)
+
+
+def _gate_items(conn, stage_id: str) -> list[str]:
+    row = conn.execute("SELECT gate_json FROM stages WHERE id = ?", (stage_id,)).fetchone()
+    if row is None or row["gate_json"] is None:
+        return []
+    return [entry["item"] for entry in json.loads(row["gate_json"]).get("items", [])]
+
+
+def _set_gate_item_status(conn, stage_id: str, item: str, status: str) -> None:
+    row = conn.execute("SELECT gate_json FROM stages WHERE id = ?", (stage_id,)).fetchone()
+    if row is None or row["gate_json"] is None:
+        return
+    gate = json.loads(row["gate_json"])
+    for entry in gate.get("items", []):
+        if entry["item"] == item:
+            entry["status"] = status
+    conn.execute(
+        "UPDATE stages SET gate_json = ? WHERE id = ?",
+        (json.dumps(gate, ensure_ascii=False), stage_id),
+    )
+
+
+def accept(
+    conn,
+    stage_id: str,
+    item_sub: str,
+    result: str,
+    evidence: str | None = None,
+    detail: str | None = None,
+    repo_root: Path | None = None,
+) -> dict:
+    """按 item_sub 子串唯一匹配 gate 项，写入验收记录并回写 gate 状态。"""
+    if result not in ("pass", "fail", "skip"):
+        raise ValueError(f"验收结果必须是 pass/fail/skip: {result}")
+
+    stage = conn.execute("SELECT * FROM stages WHERE id = ?", (stage_id,)).fetchone()
+    if stage is None:
+        raise ValueError(f"阶段不存在: {stage_id}")
+    if stage["status"] != "active":
+        raise ValueError(f"阶段 {stage_id} 状态为 {stage['status']}，只有 active 阶段可验收")
+    if stage["gate_json"] is None:
+        raise ValueError(f"阶段 {stage_id} 尚未启动（gate 快照为空）")
+
+    gate = json.loads(stage["gate_json"])
+    matches = [entry["item"] for entry in gate.get("items", []) if item_sub in entry["item"]]
+    if not matches:
+        raise ValueError(f"检查项未找到: {item_sub}")
+    if len(matches) > 1:
+        raise ValueError(f"检查项多义: {item_sub} → 候选 {matches}")
+    item = matches[0]
+
+    if result == "pass":
+        if not evidence:
+            raise ValueError("pass 必须带 evidence 文件路径")
+        if not gates._evidence_exists(_root(conn, repo_root), evidence):
+            raise ValueError(f"evidence 文件不存在: {evidence}")
+    elif result in ("fail", "skip") and not (detail or "").strip():
+        raise ValueError(f"{result} 必须带 detail 说明")
+
+    now = _now()
+    cursor = conn.execute(
+        "INSERT INTO acceptance_records"
+        " (stage_id, item, result, evidence_rel_path, detail, checked_at)"
+        " VALUES (?, ?, ?, ?, ?, ?)",
+        (stage_id, item, result, evidence, detail, now),
+    )
+    _set_gate_item_status(conn, stage_id, item, result)
+    project_id = conn.execute(
+        "SELECT project_id FROM stages WHERE id = ?", (stage_id,)
+    ).fetchone()[0]
+    _log_event(
+        conn,
+        project_id,
+        "accept",
+        {"stage_id": stage_id, "item": item, "result": result, "evidence": evidence},
+    )
+    _refresh_manifest(conn, project_id)
+    return {
+        "id": cursor.lastrowid,
+        "stage_id": stage_id,
+        "item": item,
+        "result": result,
+        "evidence": evidence,
+        "detail": detail,
+    }
+
+
+def asset_add(
+    conn,
+    project_id: str,
+    kind: str,
+    name: str,
+    rel_path: str,
+    stage_id: str | None = None,
+    note: str = "",
+) -> dict:
+    if kind not in ASSET_KINDS:
+        raise ValueError(f"资产类型必须是 {ASSET_KINDS} 之一: {kind}")
+    if conn.execute("SELECT 1 FROM projects WHERE id = ?", (project_id,)).fetchone() is None:
+        raise ValueError(f"项目不存在: {project_id}")
+    if stage_id is not None:
+        stage = conn.execute(
+            "SELECT project_id FROM stages WHERE id = ?", (stage_id,)
+        ).fetchone()
+        if stage is None or stage["project_id"] != project_id:
+            raise ValueError(f"阶段不属于该项目: {stage_id}")
+
+    cursor = conn.execute(
+        "INSERT INTO assets (project_id, stage_id, kind, name, rel_path, note)"
+        " VALUES (?, ?, ?, ?, ?, ?)",
+        (project_id, stage_id, kind, name, rel_path, note),
+    )
+    _log_event(
+        conn, project_id, "asset_add", {"asset_id": cursor.lastrowid, "kind": kind, "rel_path": rel_path}
+    )
+    _refresh_manifest(conn, project_id)
+    return {
+        "id": cursor.lastrowid,
+        "project_id": project_id,
+        "stage_id": stage_id,
+        "kind": kind,
+        "name": name,
+        "rel_path": rel_path,
+        "note": note,
+    }
+
+
+def asset_version_add(
+    conn,
+    asset_id: int,
+    rel_path: str,
+    tris: int | None = None,
+    budget_slot: str = "tris_main",
+    meta: dict | None = None,
+    decision_id: int | None = None,
+    repo_root: Path | None = None,
+) -> dict:
+    asset = conn.execute("SELECT id, project_id FROM assets WHERE id = ?", (asset_id,)).fetchone()
+    if asset is None:
+        raise ValueError(f"资产不存在: {asset_id}")
+    if budget_slot not in TRI_SLOTS:
+        raise ValueError(f"budget_slot 必须是 {TRI_SLOTS} 之一: {budget_slot}")
+    if tris is not None and (isinstance(tris, bool) or not isinstance(tris, int) or tris < 0):
+        raise ValueError(f"tris 必须是非负整数: {tris}")
+
+    path = Path(rel_path)
+    full_path = path if path.is_absolute() else _root(conn, repo_root) / path
+    if not full_path.exists():
+        raise ValueError(f"产物文件不存在: {rel_path}")
+    bytes_ = full_path.stat().st_size
+
+    version = conn.execute(
+        "SELECT COALESCE(MAX(version), 0) + 1 FROM asset_versions WHERE asset_id = ?", (asset_id,)
+    ).fetchone()[0]
+    if decision_id is not None and conn.execute(
+        "SELECT 1 FROM decisions WHERE id = ?", (decision_id,)
+    ).fetchone() is None:
+        raise ValueError(f"决策不存在: {decision_id}")
+
+    cursor = conn.execute(
+        "INSERT INTO asset_versions"
+        " (asset_id, version, rel_path, bytes, tris, budget_slot, meta_json, decision_id, created_at)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            asset_id,
+            version,
+            rel_path,
+            bytes_,
+            tris,
+            budget_slot,
+            json.dumps(meta or {}, ensure_ascii=False),
+            decision_id,
+            _now(),
+        ),
+    )
+    _log_event(
+        conn,
+        asset["project_id"],
+        "asset_version_add",
+        {"asset_id": asset_id, "version": version, "tris": tris, "bytes": bytes_},
+    )
+    _refresh_manifest(conn, asset["project_id"])
+    return {
+        "id": cursor.lastrowid,
+        "asset_id": asset_id,
+        "version": version,
+        "rel_path": rel_path,
+        "bytes": bytes_,
+        "tris": tris,
+        "budget_slot": budget_slot,
+    }
+
+
+def _budget_target(gate: dict) -> str:
+    items = [entry["item"] for entry in gate.get("items", [])]
+    for item in items:
+        if "面数" in item or "预算" in item:
+            return item
+    return items[0] if items else "预算校验"
+
+
+def stage_pass(conn, stage_id: str, repo_root: Path) -> dict:
+    """预算超标时自动补 fail 记录并拒绝；全过则置 passed 并返回复核摘要。"""
+    stage = conn.execute("SELECT * FROM stages WHERE id = ?", (stage_id,)).fetchone()
+    if stage is None:
+        raise ValueError(f"阶段不存在: {stage_id}")
+
+    violations = gates.budget_violations(conn, stage_id)
+    if violations:
+        gate = json.loads(stage["gate_json"] or "{}")
+        target = _budget_target(gate)
+        now = _now()
+        for violation in violations:
+            detail = (
+                f"实测 tris={violation['tris']}，预算 {violation['budget_slot']}"
+                f"=[{violation['interval'][0]}, {violation['interval'][1]}]"
+            )
+            conn.execute(
+                "INSERT INTO acceptance_records"
+                " (stage_id, item, result, detail, checked_at)"
+                " VALUES (?, ?, 'fail', ?, ?)",
+                (stage_id, target, detail, now),
+            )
+        _set_gate_item_status(conn, stage_id, target, "fail")
+        _log_event(
+            conn,
+            stage["project_id"],
+            "budget_fail",
+            {"stage_id": stage_id, "violations": violations},
+        )
+
+    ok, reasons = gates.validate_stage_pass(conn, stage_id, repo_root)
+    if not ok:
+        raise ValueError("阶段不能通过：" + "；".join(reasons))
+
+    now = _now()
+    conn.execute(
+        "UPDATE stages SET status = 'passed', passed_at = ? WHERE id = ?", (now, stage_id)
+    )
+    _log_event(conn, stage["project_id"], "stage_pass", {"stage_id": stage_id})
+    _refresh_manifest(conn, stage["project_id"])
+
+    gate = json.loads(
+        conn.execute("SELECT gate_json FROM stages WHERE id = ?", (stage_id,)).fetchone()[0]
+    )
+    records = conn.execute(
+        "SELECT item, result, evidence_rel_path FROM acceptance_records"
+        " WHERE stage_id = ? ORDER BY id",
+        (stage_id,),
+    ).fetchall()
+    latest = {record["item"]: record for record in records}
+    items = []
+    for entry in gate.get("items", []):
+        record = latest.get(entry["item"])
+        items.append(
+            {
+                "item": entry["item"],
+                "result": record["result"] if record else "missing",
+                "evidence": record["evidence_rel_path"] if record else None,
+            }
+        )
+    return {
+        "stage_id": stage_id,
+        "status": "passed",
+        "passed_at": now,
+        "items": items,
+    }
+
+
+def project_done(conn, project_id: str, approved_by: str) -> dict:
+    if not (approved_by or "").strip():
+        raise ValueError("project done 必须带 approved_by（人工批准记录）")
+    if conn.execute("SELECT 1 FROM projects WHERE id = ?", (project_id,)).fetchone() is None:
+        raise ValueError(f"项目不存在: {project_id}")
+
+    stages = conn.execute(
+        "SELECT id, status FROM stages WHERE project_id = ? ORDER BY number", (project_id,)
+    ).fetchall()
+    not_passed = [stage["id"] for stage in stages if stage["status"] != "passed"]
+    if not_passed:
+        raise ValueError(f"以下阶段未通过，项目不能 done: {not_passed}")
+
+    conn.execute(
+        "UPDATE projects SET status = 'done', updated_at = ? WHERE id = ?",
+        (_now(), project_id),
+    )
+    _log_event(conn, project_id, "project_done", {"approved_by": approved_by.strip()})
+    _refresh_manifest(conn, project_id)
+    return {
+        "id": project_id,
+        "status": "done",
+        "approved_by": approved_by.strip(),
+        "stages": len(stages),
     }
