@@ -12,6 +12,6 @@ pillow>=10.0         # trimesh glTF 导出器的图像后端
 pyyaml>=6.0          # 读取 config/config.yaml
 requests>=2.31       # 数据下载脚本（断点续传）
 
-# --- 第2步：SMPL-X 人体（模型文件注册下载后才用得上，届时取消注释） ---
-# smplx>=0.1.28
-# torch>=2.0        # CPU 版即可: pip install torch --index-url https://download.pytorch.org/whl/cpu
+# --- 第2步：SMPL-X 人体（已启用；torch 在 Windows 下默认装 CPU 版） ---
+smplx>=0.1.28
+torch>=2.0

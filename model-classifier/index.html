@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D 物体 AI 识别展示系统 · ModelNet40</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0e14'/%3E%3Ccircle cx='6' cy='7' r='3.2' fill='none' stroke='%234cc2ff'/%3E%3Ccircle cx='6' cy='7' r='1.2' fill='%234cc2ff'/%3E%3Cpath d='M11 12h4M12 10v4' stroke='%239aa7b5'/%3E%3C/svg%3E">
+<style>
+  :root { --panel: rgba(15,18,26,.9); --line: rgba(255,255,255,.14); --accent: #4cc2ff;
+          --good: #58d68d; --warn: #f5b041; --txt: #e8eef6; --dim: #9fb0c3; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0e14;
+               font: 14px/1.6 "Microsoft YaHei", sans-serif; color: var(--txt); }
+  canvas { display: block; }
+
+  #loader { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 14px;
+    align-items: center; justify-content: center; background: #0b0e14; color: #cfd8e3;
+    z-index: 100; transition: opacity .5s; }
+  #loader.hide { opacity: 0; pointer-events: none; }
+  #loader h1 { font-size: 18px; font-weight: 600; letter-spacing: 1px; }
+  #loader .bar { width: 280px; height: 4px; background: rgba(255,255,255,.12); border-radius: 2px; overflow: hidden; }
+  #loader .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #loader .tip { font-size: 12px; color: #7f8fa0; }
+
+  #topbar { position: fixed; top: 0; left: 0; right: 0; padding: 12px 18px; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+  #topbar > * { pointer-events: auto; }
+  #brand h1 { font-size: 17px; font-weight: 600; letter-spacing: .5px; }
+  #brand h1 b { color: var(--accent); }
+  #brand p { font-size: 11.5px; color: var(--dim); }
+  #brand .src { font-size: 10.5px; color: #6d7f92; }
+  #actions { display: flex; gap: 8px; align-items: center; }
+  .btn { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--txt); font: 13px "Microsoft YaHei"; cursor: pointer;
+    transition: all .15s; backdrop-filter: blur(6px); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: rgba(76,194,255,.14); border-color: rgba(76,194,255,.5); color: var(--accent); }
+  #oaBadge { font-size: 11.5px; color: var(--good); border: 1px solid rgba(88,214,141,.4);
+    padding: 4px 10px; border-radius: 999px; background: rgba(88,214,141,.08); }
+  #oaBadge.pending { color: var(--warn); border-color: rgba(245,176,65,.4); background: rgba(245,176,65,.08); }
+
+  #hintbar { position: fixed; left: 18px; bottom: 14px; z-index: 30; font-size: 11.5px;
+    color: var(--dim); background: var(--panel); border: 1px solid var(--line);
+    padding: 8px 12px; border-radius: 8px; backdrop-filter: blur(6px); }
+  #hintbar b { color: var(--txt); font-weight: 600; }
+
+  #tooltip { position: fixed; z-index: 45; pointer-events: none; display: none;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; backdrop-filter: blur(6px); }
+  #tooltip b { color: var(--accent); }
+  #tooltip span { color: var(--dim); font-size: 11px; }
+
+  /* 识别结果面板 */
+  #panel { position: fixed; top: 64px; right: 16px; width: 320px; max-height: calc(100% - 130px);
+    overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; z-index: 40; backdrop-filter: blur(8px); display: none; }
+  #panel.show { display: block; }
+  #panel h2 { font-size: 14px; color: var(--dim); font-weight: 600; letter-spacing: 2px; }
+  #panelClose { position: absolute; top: 10px; right: 12px; border: 0; background: none;
+    color: var(--dim); font-size: 16px; cursor: pointer; }
+  #predMain { margin: 10px 0 4px; }
+  #predMain .name { font-size: 22px; font-weight: 700; }
+  #predMain .name small { font-size: 12px; color: var(--dim); font-weight: 400; margin-left: 8px; }
+  #predMain .conf { font-size: 13px; color: var(--accent); margin-top: 2px; }
+  #truthRow { margin: 6px 0 2px; font-size: 12.5px; padding: 6px 10px; border-radius: 8px; }
+  #truthRow.ok { background: rgba(88,214,141,.12); color: var(--good); }
+  #truthRow.bad { background: rgba(245,176,65,.12); color: var(--warn); }
+  .secT { font-size: 11px; color: #6d7f92; letter-spacing: 1px; margin: 12px 0 6px; }
+  .barRow { display: grid; grid-template-columns: 108px 1fr 46px; gap: 8px; align-items: center;
+    margin: 4px 0; font-size: 12px; }
+  .barRow .nm { color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .barRow .nm small { color: var(--dim); font-size: 10px; display: block; line-height: 1.1; }
+  .barRow .bg { height: 10px; background: rgba(255,255,255,.07); border-radius: 5px; overflow: hidden; }
+  .barRow .bg > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#2a7ba6,var(--accent));
+    border-radius: 5px; transition: width .55s cubic-bezier(.2,.8,.2,1); }
+  .barRow .pv { text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
+  #stripAll { display: flex; gap: 2px; align-items: flex-end; height: 52px; margin-top: 4px;
+    padding: 4px; background: rgba(255,255,255,.04); border-radius: 8px; }
+  #stripAll i { flex: 1; min-width: 2px; background: #33475c; border-radius: 1px; transition: height .5s; }
+  #stripAll i.win { background: var(--accent); }
+  #stripAll i.truth { outline: 1px solid var(--good); }
+  #metaRow { font-size: 11.5px; color: var(--dim); margin-top: 10px; line-height: 1.7; }
+  #metaRow b { color: var(--txt); font-weight: 600; }
+  #scoreRow { margin-top: 8px; font-size: 12px; color: var(--dim); }
+  #scoreRow b { color: var(--good); }
+  #panel .again { margin-top: 12px; width: 100%; }
+
+  /* 详情 / 关于弹窗 */
+  .modalMask { position: fixed; inset: 0; background: rgba(5,8,12,.55); z-index: 60;
+    display: none; align-items: center; justify-content: center; }
+  .modalMask.show { display: flex; }
+  .modal { width: 460px; max-width: calc(100vw - 40px); max-height: 82vh; overflow-y: auto;
+    background: #10141d; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .modal h3 { font-size: 17px; margin-bottom: 4px; }
+  .modal h3 small { color: var(--dim); font-weight: 400; font-size: 12px; margin-left: 8px; }
+  .modal p { font-size: 12.5px; color: var(--dim); line-height: 1.8; }
+  .itemCard { margin: 10px 0; padding: 10px 12px; background: rgba(255,255,255,.04);
+    border: 1px solid var(--line); border-radius: 10px; font-size: 12px; color: var(--dim); }
+  .itemCard b { color: var(--txt); }
+  .itemCard .tag { display: inline-block; font-size: 10px; padding: 1px 8px; border-radius: 999px;
+    background: rgba(76,194,255,.14); color: var(--accent); margin-left: 6px; }
+  .itemCard .row2 { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .itemCard button { padding: 5px 12px; }
+  .modal .close { float: right; border: 0; background: none; color: var(--dim); font-size: 18px; cursor: pointer; }
+
+  #dropOverlay { position: fixed; inset: 0; z-index: 90; display: none; align-items: center;
+    justify-content: center; background: rgba(11,14,20,.8); }
+  #dropOverlay.show { display: flex; }
+  #dropOverlay div { border: 2px dashed var(--accent); border-radius: 16px; padding: 40px 64px;
+    font-size: 18px; color: var(--accent); background: rgba(76,194,255,.06); }
+
+  #stageTag { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30;
+    font-size: 12px; color: var(--accent); background: var(--panel); border: 1px solid rgba(76,194,255,.4);
+    padding: 6px 14px; border-radius: 999px; display: none; backdrop-filter: blur(6px); }
+  #errBadge { position: fixed; bottom: 14px; right: 16px; z-index: 95; display: none;
+    background: rgba(220,60,60,.9); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 6px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./libs/three/three.module.min.js",
+    "three/addons/": "./libs/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="loader">
+  <h1>3D 物体 AI 识别展示系统</h1>
+  <div class="bar"><i id="loadBar"></i></div>
+  <div class="tip" id="loadTip">正在加载清单 …</div>
+</div>
+
+<header id="topbar">
+  <div id="brand">
+    <h1>🤖 3D 物体 <b>AI 识别</b>展示系统</h1>
+    <p>PointNet-lite（纯 numpy 训练 · 纯 JS 推理） · 普林斯顿 ModelNet40 · 40 类</p>
+    <p class="src">数据 © Princeton ModelNet40（modelnet.cs.princeton.edu，官方直下）</p>
+  </div>
+  <div id="actions">
+    <span id="oaBadge" class="pending">权重加载中…</span>
+    <button class="btn" id="btnAbout">说明</button>
+    <button class="btn primary" id="btnUpload">📤 上传模型识别</button>
+    <button class="btn primary" id="btnRandom">🎲 随机测试</button>
+  </div>
+</header>
+
+<div id="hintbar"><b>拖拽</b> 环视 · <b>滚轮</b> 缩放 · <b>悬停</b> 查看 · <b>点击</b> 展格详情 · 拖入 OBJ/STL/PLY/OFF 文件即可识别</div>
+<div id="stageTag"></div>
+<div id="tooltip"></div>
+
+<aside id="panel">
+  <button id="panelClose">✕</button>
+  <h2>识 别 结 果</h2>
+  <div id="predMain">
+    <div class="name"><span id="predZh">—</span><small id="predEn"></small></div>
+    <div class="conf" id="predConf"></div>
+  </div>
+  <div id="truthRow" style="display:none"></div>
+  <div class="secT">TOP-5 概率</div>
+  <div id="top5"></div>
+  <div class="secT">全部 40 类概率分布</div>
+  <div id="stripAll"></div>
+  <div id="metaRow"></div>
+  <div id="scoreRow"></div>
+  <button class="btn again" id="btnAgain">🎲 再测一个</button>
+</aside>
+
+<div class="modalMask" id="modalMask">
+  <div class="modal">
+    <button class="close" id="modalClose">✕</button>
+    <h3 id="mTitle"></h3>
+    <p id="mSub"></p>
+    <div id="mItems"></div>
+  </div>
+</div>
+
+<div class="modalMask" id="aboutMask">
+  <div class="modal">
+    <button class="close" id="aboutClose">✕</button>
+    <h3>关于本系统 <small>数据 · 模型 · 管线</small></h3>
+    <p>· <b>数据</b>：普林斯顿 ModelNet40 官方归档（modelnet.cs.princeton.edu 官方直下，12,311 个 CAD 网格，40 类）。展墙每类 2 个代表模型（train + test 各 1，按类内面数中位数就近挑选）。</p>
+    <p>· <b>模型</b>：PointNet-lite —— 逐点共享 MLP(3→64→128→256，BatchNorm+ReLU) → 逐点 max-pool → FC(128) → 40 类 softmax。无 T-Net，用随机偏航旋转增强替代。纯 numpy 手写训练（Adam），导出 weights.bin 后由本页面 <b>纯 JS 前向推理</b>，不依赖任何深度学习运行时。</p>
+    <p>· <b>输入</b>：任意模型先表面积加权采样 1024 点、质心归零 + 最大半径归一（与训练管线同一规则），上传支持 OBJ / STL / PLY / OFF。</p>
+    <p>· <b>诚实性</b>：页面顶部徽标为模型在 ModelNet40 测试集上的真实 OA；随机测试同时给出 AI 预测与真实类别并累计命中率。轻量模型精度有限，识别错误时请以真实类别标注为准。</p>
+    <p>· 全部资源本地化（three.js r186 离线），`python -m http.server` 即可运行。</p>
+  </div>
+</div>
+
+<div id="dropOverlay"><div>松开即可识别这个 3D 模型</div></div>
+<div id="errBadge"></div>
+<input type="file" id="fileInput" accept=".obj,.stl,.ply,.off" hidden>
+
+<script type="module" src="./main.js?v=2"></script>
+</body>
+</html>

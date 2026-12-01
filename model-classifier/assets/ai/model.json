@@ -1,0 +1,350 @@
+{
+ "format": "pointnet-lite-numpy-v1",
+ "inputPoints": 1024,
+ "normalize": "centroid+maxradius",
+ "bnEps": 1e-05,
+ "weightsFile": "weights.bin",
+ "layers": [
+  {
+   "t": "conv",
+   "in": 3,
+   "out": 64,
+   "act": "relu",
+   "W": {
+    "name": "conv1.W",
+    "off": 0,
+    "len": 192
+   },
+   "b": {
+    "name": "conv1.b",
+    "off": 192,
+    "len": 64
+   },
+   "bn": {
+    "gamma": {
+     "name": "bn1.gamma",
+     "off": 256,
+     "len": 64
+    },
+    "beta": {
+     "name": "bn1.beta",
+     "off": 320,
+     "len": 64
+    },
+    "mean": {
+     "name": "bn1.mean",
+     "off": 384,
+     "len": 64
+    },
+    "var": {
+     "name": "bn1.var",
+     "off": 448,
+     "len": 64
+    }
+   }
+  },
+  {
+   "t": "conv",
+   "in": 64,
+   "out": 128,
+   "act": "relu",
+   "W": {
+    "name": "conv2.W",
+    "off": 512,
+    "len": 8192
+   },
+   "b": {
+    "name": "conv2.b",
+    "off": 8704,
+    "len": 128
+   },
+   "bn": {
+    "gamma": {
+     "name": "bn2.gamma",
+     "off": 8832,
+     "len": 128
+    },
+    "beta": {
+     "name": "bn2.beta",
+     "off": 8960,
+     "len": 128
+    },
+    "mean": {
+     "name": "bn2.mean",
+     "off": 9088,
+     "len": 128
+    },
+    "var": {
+     "name": "bn2.var",
+     "off": 9216,
+     "len": 128
+    }
+   }
+  },
+  {
+   "t": "conv",
+   "in": 128,
+   "out": 256,
+   "act": "relu",
+   "W": {
+    "name": "conv3.W",
+    "off": 9344,
+    "len": 32768
+   },
+   "b": {
+    "name": "conv3.b",
+    "off": 42112,
+    "len": 256
+   },
+   "bn": {
+    "gamma": {
+     "name": "bn3.gamma",
+     "off": 42368,
+     "len": 256
+    },
+    "beta": {
+     "name": "bn3.beta",
+     "off": 42624,
+     "len": 256
+    },
+    "mean": {
+     "name": "bn3.mean",
+     "off": 42880,
+     "len": 256
+    },
+    "var": {
+     "name": "bn3.var",
+     "off": 43136,
+     "len": 256
+    }
+   }
+  },
+  {
+   "t": "maxpool"
+  },
+  {
+   "t": "fc",
+   "in": 256,
+   "out": 128,
+   "act": "relu",
+   "dropout": 0.5,
+   "W": {
+    "name": "fc1.W",
+    "off": 43392,
+    "len": 32768
+   },
+   "b": {
+    "name": "fc1.b",
+    "off": 76160,
+    "len": 128
+   },
+   "bn": {
+    "gamma": {
+     "name": "bnfc1.gamma",
+     "off": 76288,
+     "len": 128
+    },
+    "beta": {
+     "name": "bnfc1.beta",
+     "off": 76416,
+     "len": 128
+    },
+    "mean": {
+     "name": "bnfc1.mean",
+     "off": 76544,
+     "len": 128
+    },
+    "var": {
+     "name": "bnfc1.var",
+     "off": 76672,
+     "len": 128
+    }
+   }
+  },
+  {
+   "t": "fc",
+   "in": 128,
+   "out": 40,
+   "act": "softmax",
+   "W": {
+    "name": "fc2.W",
+    "off": 76800,
+    "len": 5120
+   },
+   "b": {
+    "name": "fc2.b",
+    "off": 81920,
+    "len": 40
+   }
+  }
+ ],
+ "classes": [
+  {
+   "en": "airplane",
+   "zh": "飞机"
+  },
+  {
+   "en": "bathtub",
+   "zh": "浴缸"
+  },
+  {
+   "en": "bed",
+   "zh": "床"
+  },
+  {
+   "en": "bench",
+   "zh": "长凳"
+  },
+  {
+   "en": "bookshelf",
+   "zh": "书架"
+  },
+  {
+   "en": "bottle",
+   "zh": "瓶子"
+  },
+  {
+   "en": "bowl",
+   "zh": "碗"
+  },
+  {
+   "en": "car",
+   "zh": "汽车"
+  },
+  {
+   "en": "chair",
+   "zh": "椅子"
+  },
+  {
+   "en": "cone",
+   "zh": "圆锥"
+  },
+  {
+   "en": "cup",
+   "zh": "杯子"
+  },
+  {
+   "en": "curtain",
+   "zh": "窗帘"
+  },
+  {
+   "en": "desk",
+   "zh": "书桌"
+  },
+  {
+   "en": "door",
+   "zh": "门"
+  },
+  {
+   "en": "dresser",
+   "zh": "五斗柜"
+  },
+  {
+   "en": "flower_pot",
+   "zh": "花盆"
+  },
+  {
+   "en": "glass_box",
+   "zh": "玻璃柜"
+  },
+  {
+   "en": "guitar",
+   "zh": "吉他"
+  },
+  {
+   "en": "keyboard",
+   "zh": "键盘"
+  },
+  {
+   "en": "lamp",
+   "zh": "台灯"
+  },
+  {
+   "en": "laptop",
+   "zh": "笔记本"
+  },
+  {
+   "en": "mantel",
+   "zh": "壁炉架"
+  },
+  {
+   "en": "monitor",
+   "zh": "显示器"
+  },
+  {
+   "en": "night_stand",
+   "zh": "床头柜"
+  },
+  {
+   "en": "person",
+   "zh": "人形"
+  },
+  {
+   "en": "piano",
+   "zh": "钢琴"
+  },
+  {
+   "en": "plant",
+   "zh": "盆栽"
+  },
+  {
+   "en": "radio",
+   "zh": "收音机"
+  },
+  {
+   "en": "range_hood",
+   "zh": "抽油烟机"
+  },
+  {
+   "en": "sink",
+   "zh": "水槽"
+  },
+  {
+   "en": "sofa",
+   "zh": "沙发"
+  },
+  {
+   "en": "stairs",
+   "zh": "楼梯"
+  },
+  {
+   "en": "stool",
+   "zh": "凳子"
+  },
+  {
+   "en": "table",
+   "zh": "桌子"
+  },
+  {
+   "en": "tent",
+   "zh": "帐篷"
+  },
+  {
+   "en": "toilet",
+   "zh": "马桶"
+  },
+  {
+   "en": "tv_stand",
+   "zh": "电视柜"
+  },
+  {
+   "en": "vase",
+   "zh": "花瓶"
+  },
+  {
+   "en": "wardrobe",
+   "zh": "衣柜"
+  },
+  {
+   "en": "xbox",
+   "zh": "游戏主机"
+  }
+ ],
+ "metrics": {
+  "testOA": 0.5964343598055105,
+  "testTop5": 0.8845218800648298,
+  "status": "training",
+  "bestEpoch": 4,
+  "params": 79656
+ }
+}

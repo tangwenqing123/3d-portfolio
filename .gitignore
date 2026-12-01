@@ -3,3 +3,7 @@ __pycache__/
 abc_data/
 *.log
 Thumbs.db
+model-classifier/data_raw/
+# 大体积原始/烘焙资产（可经管线重新生成，不入库）
+3d-scene-knowledge-graph/data/raw/
+3d-scene-knowledge-graph/web/assets/anims/

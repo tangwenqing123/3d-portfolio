@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2步预览：SMPL-X 人体</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden;
+               font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  #ui { position: fixed; top: 12px; left: 12px; z-index: 10;
+        background: rgba(255,255,255,.94); padding: 10px 14px;
+        border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: 14px; }
+  button { margin-right: 6px; padding: 6px 12px; border: 1px solid #4a90d9;
+           background: #fff; border-radius: 5px; cursor: pointer; }
+  button.active { background: #4a90d9; color: #fff; }
+  #tip { margin-top: 6px; color: #666; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="ui">
+  姿态：
+  <button data-glb="assets/person.glb" class="active">站姿</button>
+  <button data-glb="assets/person_sit.glb">坐沙发</button>
+  <button data-glb="assets/person_lean.glb">靠墙</button>
+  <label style="margin-left:10px"><input type="checkbox" id="showScene" checked> 显示客厅场景</label>
+  <div id="tip">鼠标左键旋转 / 右键平移 / 滚轮缩放 —— 本页仅用于第2步验收，正式Demo见第5步</div>
+</div>
+
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfeaf2);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 60);
+camera.position.set(2.8, 1.7, 3.6);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(devicePixelRatio);
+document.body.appendChild(renderer.domElement);
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x888899, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+sun.position.set(4, 6, 3);
+scene.add(sun);
+const grid = new THREE.GridHelper(10, 20, 0x999999, 0xcccccc);
+grid.position.y = 0.002;
+scene.add(grid);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0.6, 1.0, -0.5);
+
+const loader = new GLTFLoader();
+const cache = {};                        // glb 缓存，切换姿态不重复下载
+function loadGLB(url, onReady) {
+  if (cache[url]) return onReady(cache[url]);
+  loader.load(url, g => { cache[url] = g; onReady(g); },
+              undefined, err => alert('加载失败: ' + url + '\n' + err));
+}
+
+// ---- 客厅场景背景（第1步产物） ----
+let sceneGroup = null;
+loadGLB('assets/scene.glb', g => {
+  sceneGroup = g.scene;
+  if (document.getElementById('showScene').checked) scene.add(sceneGroup);
+});
+document.getElementById('showScene').onchange = e => {
+  if (!sceneGroup) return;
+  e.target.checked ? scene.add(sceneGroup) : scene.remove(sceneGroup);
+};
+
+// ---- 人体切换（第2步产物） ----
+let personGroup = null;
+function showPerson(url) {
+  loadGLB(url, g => {
+    if (personGroup) scene.remove(personGroup);
+    personGroup = g.scene;
+    scene.add(personGroup);
+  });
+}
+document.querySelectorAll('#ui button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#ui button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    showPerson(btn.dataset.glb);
+  };
+});
+showPerson('assets/person.glb');         // 初始显示站姿
+
+(function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

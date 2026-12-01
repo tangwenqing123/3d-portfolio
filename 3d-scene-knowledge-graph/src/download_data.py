@@ -74,7 +74,7 @@ def main():
     set_stdout_utf8()
     parser = argparse.ArgumentParser(description="数据集获取助手（状态检查 + 注册指引 + 自动下载）")
     parser.add_argument("--dataset", default="all",
-                        choices=["all", "matterport3d", "smplx", "prox"],
+                        choices=["all", "matterport3d", "smplx", "prox", "amass"],
                         help="要检查/获取的数据集，默认 all")
     args = parser.parse_args()
 
@@ -112,6 +112,15 @@ def main():
                 "      2) 下载 Contact data 与 SMPL-X fits；\n"
                 "      3) 放入 data/raw/prox/ 目录。未获取时走降级方案：默认姿态 +\n"
                 "      几何接触计算自动生成交互标注（interaction_engine 已支持）。")
+        elif name == "amass":
+            results[name] = check(
+                "AMASS（大规模人体动捕数据集，11,000+ 段动作 / 约40小时，"
+                "统一自 15 个动捕数据集）",
+                ROOT / "data" / "raw" / "amass",
+                "运行 python src/main.py --stage anim 即可把动作 .npz 批量转成网页动画。",
+                "1) 访问 https://amass.is.tue.mpg.de 注册并签署协议；\n"
+                "      2) 下载任一子集（推荐 CMU 或 KIT 子集的 SMPLH+G .npz 版本）；\n"
+                "      3) 放入 data/raw/amass/ 任意子目录，重跑 anim 阶段即自动转换。")
 
     n_ready = sum(results.values())
     print(f"\n就位 {n_ready}/{len(results)}。缺失项按上方指引获取后，重跑本脚本即可确认。")

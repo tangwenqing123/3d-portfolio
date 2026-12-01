@@ -1,0 +1,1209 @@
+{
+ "version": 1,
+ "pointN": 2048,
+ "source": "Princeton ModelNet40 (modelnet.cs.princeton.edu)",
+ "classes": [
+  {
+   "en": "airplane",
+   "zh": "飞机"
+  },
+  {
+   "en": "bathtub",
+   "zh": "浴缸"
+  },
+  {
+   "en": "bed",
+   "zh": "床"
+  },
+  {
+   "en": "bench",
+   "zh": "长凳"
+  },
+  {
+   "en": "bookshelf",
+   "zh": "书架"
+  },
+  {
+   "en": "bottle",
+   "zh": "瓶子"
+  },
+  {
+   "en": "bowl",
+   "zh": "碗"
+  },
+  {
+   "en": "car",
+   "zh": "汽车"
+  },
+  {
+   "en": "chair",
+   "zh": "椅子"
+  },
+  {
+   "en": "cone",
+   "zh": "圆锥"
+  },
+  {
+   "en": "cup",
+   "zh": "杯子"
+  },
+  {
+   "en": "curtain",
+   "zh": "窗帘"
+  },
+  {
+   "en": "desk",
+   "zh": "书桌"
+  },
+  {
+   "en": "door",
+   "zh": "门"
+  },
+  {
+   "en": "dresser",
+   "zh": "五斗柜"
+  },
+  {
+   "en": "flower_pot",
+   "zh": "花盆"
+  },
+  {
+   "en": "glass_box",
+   "zh": "玻璃柜"
+  },
+  {
+   "en": "guitar",
+   "zh": "吉他"
+  },
+  {
+   "en": "keyboard",
+   "zh": "键盘"
+  },
+  {
+   "en": "lamp",
+   "zh": "台灯"
+  },
+  {
+   "en": "laptop",
+   "zh": "笔记本"
+  },
+  {
+   "en": "mantel",
+   "zh": "壁炉架"
+  },
+  {
+   "en": "monitor",
+   "zh": "显示器"
+  },
+  {
+   "en": "night_stand",
+   "zh": "床头柜"
+  },
+  {
+   "en": "person",
+   "zh": "人形"
+  },
+  {
+   "en": "piano",
+   "zh": "钢琴"
+  },
+  {
+   "en": "plant",
+   "zh": "盆栽"
+  },
+  {
+   "en": "radio",
+   "zh": "收音机"
+  },
+  {
+   "en": "range_hood",
+   "zh": "抽油烟机"
+  },
+  {
+   "en": "sink",
+   "zh": "水槽"
+  },
+  {
+   "en": "sofa",
+   "zh": "沙发"
+  },
+  {
+   "en": "stairs",
+   "zh": "楼梯"
+  },
+  {
+   "en": "stool",
+   "zh": "凳子"
+  },
+  {
+   "en": "table",
+   "zh": "桌子"
+  },
+  {
+   "en": "tent",
+   "zh": "帐篷"
+  },
+  {
+   "en": "toilet",
+   "zh": "马桶"
+  },
+  {
+   "en": "tv_stand",
+   "zh": "电视柜"
+  },
+  {
+   "en": "vase",
+   "zh": "花瓶"
+  },
+  {
+   "en": "wardrobe",
+   "zh": "衣柜"
+  },
+  {
+   "en": "xbox",
+   "zh": "游戏主机"
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "class": "airplane",
+   "classZh": "飞机",
+   "split": "train",
+   "id": "airplane_0319",
+   "glb": "models/airplane__train_airplane.glb",
+   "tris": 54047,
+   "verts": 16885,
+   "decimated": true,
+   "pOff": 0,
+   "pCount": 2048
+  },
+  {
+   "i": 1,
+   "class": "airplane",
+   "classZh": "飞机",
+   "split": "test",
+   "id": "airplane_0689",
+   "glb": "models/airplane__test_airplane.glb",
+   "tris": 55727,
+   "verts": 15245,
+   "decimated": true,
+   "pOff": 1,
+   "pCount": 2048
+  },
+  {
+   "i": 2,
+   "class": "bathtub",
+   "classZh": "浴缸",
+   "split": "train",
+   "id": "bathtub_0001",
+   "glb": "models/bathtub__train_bathtub_.glb",
+   "tris": 3546,
+   "verts": 3514,
+   "decimated": false,
+   "pOff": 2,
+   "pCount": 2048
+  },
+  {
+   "i": 3,
+   "class": "bathtub",
+   "classZh": "浴缸",
+   "split": "test",
+   "id": "bathtub_0114",
+   "glb": "models/bathtub__test_bathtub_.glb",
+   "tris": 3148,
+   "verts": 3208,
+   "decimated": false,
+   "pOff": 3,
+   "pCount": 2048
+  },
+  {
+   "i": 4,
+   "class": "bed",
+   "classZh": "床",
+   "split": "train",
+   "id": "bed_0056",
+   "glb": "models/bed__train_bed_0056.glb",
+   "tris": 2848,
+   "verts": 7848,
+   "decimated": false,
+   "pOff": 4,
+   "pCount": 2048
+  },
+  {
+   "i": 5,
+   "class": "bed",
+   "classZh": "床",
+   "split": "test",
+   "id": "bed_0591",
+   "glb": "models/bed__test_bed_0591.glb",
+   "tris": 3870,
+   "verts": 4720,
+   "decimated": false,
+   "pOff": 5,
+   "pCount": 2048
+  },
+  {
+   "i": 6,
+   "class": "bench",
+   "classZh": "长凳",
+   "split": "train",
+   "id": "bench_0081",
+   "glb": "models/bench__train_bench_00.glb",
+   "tris": 1455,
+   "verts": 2200,
+   "decimated": false,
+   "pOff": 6,
+   "pCount": 2048
+  },
+  {
+   "i": 7,
+   "class": "bench",
+   "classZh": "长凳",
+   "split": "test",
+   "id": "bench_0191",
+   "glb": "models/bench__test_bench_01.glb",
+   "tris": 1854,
+   "verts": 3148,
+   "decimated": false,
+   "pOff": 7,
+   "pCount": 2048
+  },
+  {
+   "i": 8,
+   "class": "bookshelf",
+   "classZh": "书架",
+   "split": "train",
+   "id": "bookshelf_0156",
+   "glb": "models/bookshelf__train_bookshel.glb",
+   "tris": 720,
+   "verts": 872,
+   "decimated": false,
+   "pOff": 8,
+   "pCount": 2048
+  },
+  {
+   "i": 9,
+   "class": "bookshelf",
+   "classZh": "书架",
+   "split": "test",
+   "id": "bookshelf_0662",
+   "glb": "models/bookshelf__test_bookshel.glb",
+   "tris": 650,
+   "verts": 668,
+   "decimated": false,
+   "pOff": 9,
+   "pCount": 2048
+  },
+  {
+   "i": 10,
+   "class": "bottle",
+   "classZh": "瓶子",
+   "split": "train",
+   "id": "bottle_0217",
+   "glb": "models/bottle__train_bottle_0.glb",
+   "tris": 4026,
+   "verts": 3872,
+   "decimated": false,
+   "pOff": 10,
+   "pCount": 2048
+  },
+  {
+   "i": 11,
+   "class": "bottle",
+   "classZh": "瓶子",
+   "split": "test",
+   "id": "bottle_0354",
+   "glb": "models/bottle__test_bottle_0.glb",
+   "tris": 3618,
+   "verts": 3254,
+   "decimated": false,
+   "pOff": 11,
+   "pCount": 2048
+  },
+  {
+   "i": 12,
+   "class": "bowl",
+   "classZh": "碗",
+   "split": "train",
+   "id": "bowl_0020",
+   "glb": "models/bowl__train_bowl_002.glb",
+   "tris": 1234,
+   "verts": 322,
+   "decimated": false,
+   "pOff": 12,
+   "pCount": 2048
+  },
+  {
+   "i": 13,
+   "class": "bowl",
+   "classZh": "碗",
+   "split": "test",
+   "id": "bowl_0075",
+   "glb": "models/bowl__test_bowl_007.glb",
+   "tris": 1340,
+   "verts": 1344,
+   "decimated": false,
+   "pOff": 13,
+   "pCount": 2048
+  },
+  {
+   "i": 14,
+   "class": "car",
+   "classZh": "汽车",
+   "split": "train",
+   "id": "car_0177",
+   "glb": "models/car__train_car_0177.glb",
+   "tris": 26013,
+   "verts": 11913,
+   "decimated": true,
+   "pOff": 14,
+   "pCount": 2048
+  },
+  {
+   "i": 15,
+   "class": "car",
+   "classZh": "汽车",
+   "split": "test",
+   "id": "car_0219",
+   "glb": "models/car__test_car_0219.glb",
+   "tris": 37855,
+   "verts": 16189,
+   "decimated": true,
+   "pOff": 15,
+   "pCount": 2048
+  },
+  {
+   "i": 16,
+   "class": "chair",
+   "classZh": "椅子",
+   "split": "train",
+   "id": "chair_0663",
+   "glb": "models/chair__train_chair_06.glb",
+   "tris": 5230,
+   "verts": 4857,
+   "decimated": false,
+   "pOff": 16,
+   "pCount": 2048
+  },
+  {
+   "i": 17,
+   "class": "chair",
+   "classZh": "椅子",
+   "split": "test",
+   "id": "chair_0966",
+   "glb": "models/chair__test_chair_09.glb",
+   "tris": 5454,
+   "verts": 2883,
+   "decimated": false,
+   "pOff": 17,
+   "pCount": 2048
+  },
+  {
+   "i": 18,
+   "class": "cone",
+   "classZh": "圆锥",
+   "split": "train",
+   "id": "cone_0032",
+   "glb": "models/cone__train_cone_003.glb",
+   "tris": 252,
+   "verts": 357,
+   "decimated": false,
+   "pOff": 18,
+   "pCount": 2048
+  },
+  {
+   "i": 19,
+   "class": "cone",
+   "classZh": "圆锥",
+   "split": "test",
+   "id": "cone_0187",
+   "glb": "models/cone__test_cone_018.glb",
+   "tris": 368,
+   "verts": 648,
+   "decimated": false,
+   "pOff": 19,
+   "pCount": 2048
+  },
+  {
+   "i": 20,
+   "class": "cup",
+   "classZh": "杯子",
+   "split": "train",
+   "id": "cup_0025",
+   "glb": "models/cup__train_cup_0025.glb",
+   "tris": 1292,
+   "verts": 648,
+   "decimated": false,
+   "pOff": 20,
+   "pCount": 2048
+  },
+  {
+   "i": 21,
+   "class": "cup",
+   "classZh": "杯子",
+   "split": "test",
+   "id": "cup_0084",
+   "glb": "models/cup__test_cup_0084.glb",
+   "tris": 1892,
+   "verts": 985,
+   "decimated": false,
+   "pOff": 21,
+   "pCount": 2048
+  },
+  {
+   "i": 22,
+   "class": "curtain",
+   "classZh": "窗帘",
+   "split": "train",
+   "id": "curtain_0008",
+   "glb": "models/curtain__train_curtain_.glb",
+   "tris": 5526,
+   "verts": 5660,
+   "decimated": false,
+   "pOff": 22,
+   "pCount": 2048
+  },
+  {
+   "i": 23,
+   "class": "curtain",
+   "classZh": "窗帘",
+   "split": "test",
+   "id": "curtain_0149",
+   "glb": "models/curtain__test_curtain_.glb",
+   "tris": 5233,
+   "verts": 4806,
+   "decimated": false,
+   "pOff": 23,
+   "pCount": 2048
+  },
+  {
+   "i": 24,
+   "class": "desk",
+   "classZh": "书桌",
+   "split": "train",
+   "id": "desk_0045",
+   "glb": "models/desk__train_desk_004.glb",
+   "tris": 1442,
+   "verts": 1998,
+   "decimated": false,
+   "pOff": 24,
+   "pCount": 2048
+  },
+  {
+   "i": 25,
+   "class": "desk",
+   "classZh": "书桌",
+   "split": "test",
+   "id": "desk_0249",
+   "glb": "models/desk__test_desk_024.glb",
+   "tris": 1758,
+   "verts": 1982,
+   "decimated": false,
+   "pOff": 25,
+   "pCount": 2048
+  },
+  {
+   "i": 26,
+   "class": "door",
+   "classZh": "门",
+   "split": "train",
+   "id": "door_0050",
+   "glb": "models/door__train_door_005.glb",
+   "tris": 1077,
+   "verts": 1661,
+   "decimated": false,
+   "pOff": 26,
+   "pCount": 2048
+  },
+  {
+   "i": 27,
+   "class": "door",
+   "classZh": "门",
+   "split": "test",
+   "id": "door_0121",
+   "glb": "models/door__test_door_012.glb",
+   "tris": 1462,
+   "verts": 2075,
+   "decimated": false,
+   "pOff": 27,
+   "pCount": 2048
+  },
+  {
+   "i": 28,
+   "class": "dresser",
+   "classZh": "五斗柜",
+   "split": "train",
+   "id": "dresser_0138",
+   "glb": "models/dresser__train_dresser_.glb",
+   "tris": 1549,
+   "verts": 2049,
+   "decimated": false,
+   "pOff": 28,
+   "pCount": 2048
+  },
+  {
+   "i": 29,
+   "class": "dresser",
+   "classZh": "五斗柜",
+   "split": "test",
+   "id": "dresser_0250",
+   "glb": "models/dresser__test_dresser_.glb",
+   "tris": 1556,
+   "verts": 2058,
+   "decimated": false,
+   "pOff": 29,
+   "pCount": 2048
+  },
+  {
+   "i": 30,
+   "class": "flower_pot",
+   "classZh": "花盆",
+   "split": "train",
+   "id": "flower_pot_0060",
+   "glb": "models/flower_pot__train_flower_p.glb",
+   "tris": 4748,
+   "verts": 2496,
+   "decimated": false,
+   "pOff": 30,
+   "pCount": 2048
+  },
+  {
+   "i": 31,
+   "class": "flower_pot",
+   "classZh": "花盆",
+   "split": "test",
+   "id": "flower_pot_0159",
+   "glb": "models/flower_pot__test_flower_p.glb",
+   "tris": 5782,
+   "verts": 6216,
+   "decimated": false,
+   "pOff": 31,
+   "pCount": 2048
+  },
+  {
+   "i": 32,
+   "class": "glass_box",
+   "classZh": "玻璃柜",
+   "split": "train",
+   "id": "glass_box_0002",
+   "glb": "models/glass_box__train_glass_bo.glb",
+   "tris": 812,
+   "verts": 1136,
+   "decimated": false,
+   "pOff": 32,
+   "pCount": 2048
+  },
+  {
+   "i": 33,
+   "class": "glass_box",
+   "classZh": "玻璃柜",
+   "split": "test",
+   "id": "glass_box_0180",
+   "glb": "models/glass_box__test_glass_bo.glb",
+   "tris": 812,
+   "verts": 1136,
+   "decimated": false,
+   "pOff": 33,
+   "pCount": 2048
+  },
+  {
+   "i": 34,
+   "class": "guitar",
+   "classZh": "吉他",
+   "split": "train",
+   "id": "guitar_0044",
+   "glb": "models/guitar__train_guitar_0.glb",
+   "tris": 20972,
+   "verts": 23826,
+   "decimated": false,
+   "pOff": 34,
+   "pCount": 2048
+  },
+  {
+   "i": 35,
+   "class": "guitar",
+   "classZh": "吉他",
+   "split": "test",
+   "id": "guitar_0236",
+   "glb": "models/guitar__test_guitar_0.glb",
+   "tris": 23746,
+   "verts": 30313,
+   "decimated": false,
+   "pOff": 35,
+   "pCount": 2048
+  },
+  {
+   "i": 36,
+   "class": "keyboard",
+   "classZh": "键盘",
+   "split": "train",
+   "id": "keyboard_0130",
+   "glb": "models/keyboard__train_keyboard.glb",
+   "tris": 10385,
+   "verts": 14098,
+   "decimated": false,
+   "pOff": 36,
+   "pCount": 2048
+  },
+  {
+   "i": 37,
+   "class": "keyboard",
+   "classZh": "键盘",
+   "split": "test",
+   "id": "keyboard_0147",
+   "glb": "models/keyboard__test_keyboard.glb",
+   "tris": 7844,
+   "verts": 10204,
+   "decimated": false,
+   "pOff": 37,
+   "pCount": 2048
+  },
+  {
+   "i": 38,
+   "class": "lamp",
+   "classZh": "台灯",
+   "split": "train",
+   "id": "lamp_0065",
+   "glb": "models/lamp__train_lamp_006.glb",
+   "tris": 3680,
+   "verts": 7376,
+   "decimated": false,
+   "pOff": 38,
+   "pCount": 2048
+  },
+  {
+   "i": 39,
+   "class": "lamp",
+   "classZh": "台灯",
+   "split": "test",
+   "id": "lamp_0132",
+   "glb": "models/lamp__test_lamp_013.glb",
+   "tris": 5280,
+   "verts": 12592,
+   "decimated": false,
+   "pOff": 39,
+   "pCount": 2048
+  },
+  {
+   "i": 40,
+   "class": "laptop",
+   "classZh": "笔记本",
+   "split": "train",
+   "id": "laptop_0046",
+   "glb": "models/laptop__train_laptop_0.glb",
+   "tris": 715,
+   "verts": 3546,
+   "decimated": false,
+   "pOff": 40,
+   "pCount": 2048
+  },
+  {
+   "i": 41,
+   "class": "laptop",
+   "classZh": "笔记本",
+   "split": "test",
+   "id": "laptop_0150",
+   "glb": "models/laptop__test_laptop_0.glb",
+   "tris": 1038,
+   "verts": 1221,
+   "decimated": false,
+   "pOff": 41,
+   "pCount": 2048
+  },
+  {
+   "i": 42,
+   "class": "mantel",
+   "classZh": "壁炉架",
+   "split": "train",
+   "id": "mantel_0143",
+   "glb": "models/mantel__train_mantel_0.glb",
+   "tris": 7815,
+   "verts": 7300,
+   "decimated": false,
+   "pOff": 42,
+   "pCount": 2048
+  },
+  {
+   "i": 43,
+   "class": "mantel",
+   "classZh": "壁炉架",
+   "split": "test",
+   "id": "mantel_0297",
+   "glb": "models/mantel__test_mantel_0.glb",
+   "tris": 7370,
+   "verts": 10323,
+   "decimated": false,
+   "pOff": 43,
+   "pCount": 2048
+  },
+  {
+   "i": 44,
+   "class": "monitor",
+   "classZh": "显示器",
+   "split": "train",
+   "id": "monitor_0203",
+   "glb": "models/monitor__train_monitor_.glb",
+   "tris": 1436,
+   "verts": 1636,
+   "decimated": false,
+   "pOff": 44,
+   "pCount": 2048
+  },
+  {
+   "i": 45,
+   "class": "monitor",
+   "classZh": "显示器",
+   "split": "test",
+   "id": "monitor_0479",
+   "glb": "models/monitor__test_monitor_.glb",
+   "tris": 1541,
+   "verts": 1651,
+   "decimated": false,
+   "pOff": 45,
+   "pCount": 2048
+  },
+  {
+   "i": 46,
+   "class": "night_stand",
+   "classZh": "床头柜",
+   "split": "train",
+   "id": "night_stand_0086",
+   "glb": "models/night_stand__train_night_st.glb",
+   "tris": 1243,
+   "verts": 1536,
+   "decimated": false,
+   "pOff": 46,
+   "pCount": 2048
+  },
+  {
+   "i": 47,
+   "class": "night_stand",
+   "classZh": "床头柜",
+   "split": "test",
+   "id": "night_stand_0229",
+   "glb": "models/night_stand__test_night_st.glb",
+   "tris": 1286,
+   "verts": 2099,
+   "decimated": false,
+   "pOff": 47,
+   "pCount": 2048
+  },
+  {
+   "i": 48,
+   "class": "person",
+   "classZh": "人形",
+   "split": "train",
+   "id": "person_0008",
+   "glb": "models/person__train_person_0.glb",
+   "tris": 5961,
+   "verts": 3570,
+   "decimated": false,
+   "pOff": 48,
+   "pCount": 2048
+  },
+  {
+   "i": 49,
+   "class": "person",
+   "classZh": "人形",
+   "split": "test",
+   "id": "person_0092",
+   "glb": "models/person__test_person_0.glb",
+   "tris": 9354,
+   "verts": 13322,
+   "decimated": false,
+   "pOff": 49,
+   "pCount": 2048
+  },
+  {
+   "i": 50,
+   "class": "piano",
+   "classZh": "钢琴",
+   "split": "train",
+   "id": "piano_0058",
+   "glb": "models/piano__train_piano_00.glb",
+   "tris": 4849,
+   "verts": 6213,
+   "decimated": false,
+   "pOff": 50,
+   "pCount": 2048
+  },
+  {
+   "i": 51,
+   "class": "piano",
+   "classZh": "钢琴",
+   "split": "test",
+   "id": "piano_0245",
+   "glb": "models/piano__test_piano_02.glb",
+   "tris": 3792,
+   "verts": 6820,
+   "decimated": false,
+   "pOff": 51,
+   "pCount": 2048
+  },
+  {
+   "i": 52,
+   "class": "plant",
+   "classZh": "盆栽",
+   "split": "train",
+   "id": "plant_0005",
+   "glb": "models/plant__train_plant_00.glb",
+   "tris": 7979,
+   "verts": 23867,
+   "decimated": false,
+   "pOff": 52,
+   "pCount": 2048
+  },
+  {
+   "i": 53,
+   "class": "plant",
+   "classZh": "盆栽",
+   "split": "test",
+   "id": "plant_0338",
+   "glb": "models/plant__test_plant_03.glb",
+   "tris": 8010,
+   "verts": 7862,
+   "decimated": false,
+   "pOff": 53,
+   "pCount": 2048
+  },
+  {
+   "i": 54,
+   "class": "radio",
+   "classZh": "收音机",
+   "split": "train",
+   "id": "radio_0071",
+   "glb": "models/radio__train_radio_00.glb",
+   "tris": 5747,
+   "verts": 8350,
+   "decimated": false,
+   "pOff": 54,
+   "pCount": 2048
+  },
+  {
+   "i": 55,
+   "class": "radio",
+   "classZh": "收音机",
+   "split": "test",
+   "id": "radio_0113",
+   "glb": "models/radio__test_radio_01.glb",
+   "tris": 6317,
+   "verts": 6711,
+   "decimated": false,
+   "pOff": 55,
+   "pCount": 2048
+  },
+  {
+   "i": 56,
+   "class": "range_hood",
+   "classZh": "抽油烟机",
+   "split": "train",
+   "id": "range_hood_0033",
+   "glb": "models/range_hood__train_range_ho.glb",
+   "tris": 2712,
+   "verts": 4542,
+   "decimated": false,
+   "pOff": 56,
+   "pCount": 2048
+  },
+  {
+   "i": 57,
+   "class": "range_hood",
+   "classZh": "抽油烟机",
+   "split": "test",
+   "id": "range_hood_0123",
+   "glb": "models/range_hood__test_range_ho.glb",
+   "tris": 2536,
+   "verts": 4196,
+   "decimated": false,
+   "pOff": 57,
+   "pCount": 2048
+  },
+  {
+   "i": 58,
+   "class": "sink",
+   "classZh": "水槽",
+   "split": "train",
+   "id": "sink_0059",
+   "glb": "models/sink__train_sink_005.glb",
+   "tris": 5632,
+   "verts": 4938,
+   "decimated": false,
+   "pOff": 58,
+   "pCount": 2048
+  },
+  {
+   "i": 59,
+   "class": "sink",
+   "classZh": "水槽",
+   "split": "test",
+   "id": "sink_0146",
+   "glb": "models/sink__test_sink_014.glb",
+   "tris": 12590,
+   "verts": 8620,
+   "decimated": false,
+   "pOff": 59,
+   "pCount": 2048
+  },
+  {
+   "i": 60,
+   "class": "sofa",
+   "classZh": "沙发",
+   "split": "train",
+   "id": "sofa_0026",
+   "glb": "models/sofa__train_sofa_002.glb",
+   "tris": 4554,
+   "verts": 11001,
+   "decimated": false,
+   "pOff": 60,
+   "pCount": 2048
+  },
+  {
+   "i": 61,
+   "class": "sofa",
+   "classZh": "沙发",
+   "split": "test",
+   "id": "sofa_0691",
+   "glb": "models/sofa__test_sofa_069.glb",
+   "tris": 3732,
+   "verts": 2640,
+   "decimated": false,
+   "pOff": 61,
+   "pCount": 2048
+  },
+  {
+   "i": 62,
+   "class": "stairs",
+   "classZh": "楼梯",
+   "split": "train",
+   "id": "stairs_0078",
+   "glb": "models/stairs__train_stairs_0.glb",
+   "tris": 2464,
+   "verts": 4429,
+   "decimated": false,
+   "pOff": 62,
+   "pCount": 2048
+  },
+  {
+   "i": 63,
+   "class": "stairs",
+   "classZh": "楼梯",
+   "split": "test",
+   "id": "stairs_0135",
+   "glb": "models/stairs__test_stairs_0.glb",
+   "tris": 1436,
+   "verts": 2528,
+   "decimated": false,
+   "pOff": 63,
+   "pCount": 2048
+  },
+  {
+   "i": 64,
+   "class": "stool",
+   "classZh": "凳子",
+   "split": "train",
+   "id": "stool_0021",
+   "glb": "models/stool__train_stool_00.glb",
+   "tris": 1796,
+   "verts": 3068,
+   "decimated": false,
+   "pOff": 64,
+   "pCount": 2048
+  },
+  {
+   "i": 65,
+   "class": "stool",
+   "classZh": "凳子",
+   "split": "test",
+   "id": "stool_0097",
+   "glb": "models/stool__test_stool_00.glb",
+   "tris": 5318,
+   "verts": 7449,
+   "decimated": false,
+   "pOff": 65,
+   "pCount": 2048
+  },
+  {
+   "i": 66,
+   "class": "table",
+   "classZh": "桌子",
+   "split": "train",
+   "id": "table_0135",
+   "glb": "models/table__train_table_01.glb",
+   "tris": 1164,
+   "verts": 1236,
+   "decimated": false,
+   "pOff": 66,
+   "pCount": 2048
+  },
+  {
+   "i": 67,
+   "class": "table",
+   "classZh": "桌子",
+   "split": "test",
+   "id": "table_0438",
+   "glb": "models/table__test_table_04.glb",
+   "tris": 668,
+   "verts": 804,
+   "decimated": false,
+   "pOff": 67,
+   "pCount": 2048
+  },
+  {
+   "i": 68,
+   "class": "tent",
+   "classZh": "帐篷",
+   "split": "train",
+   "id": "tent_0035",
+   "glb": "models/tent__train_tent_003.glb",
+   "tris": 747,
+   "verts": 2239,
+   "decimated": false,
+   "pOff": 68,
+   "pCount": 2048
+  },
+  {
+   "i": 69,
+   "class": "tent",
+   "classZh": "帐篷",
+   "split": "test",
+   "id": "tent_0171",
+   "glb": "models/tent__test_tent_017.glb",
+   "tris": 593,
+   "verts": 726,
+   "decimated": false,
+   "pOff": 69,
+   "pCount": 2048
+  },
+  {
+   "i": 70,
+   "class": "toilet",
+   "classZh": "马桶",
+   "split": "train",
+   "id": "toilet_0150",
+   "glb": "models/toilet__train_toilet_0.glb",
+   "tris": 7432,
+   "verts": 6134,
+   "decimated": false,
+   "pOff": 70,
+   "pCount": 2048
+  },
+  {
+   "i": 71,
+   "class": "toilet",
+   "classZh": "马桶",
+   "split": "test",
+   "id": "toilet_0397",
+   "glb": "models/toilet__test_toilet_0.glb",
+   "tris": 10257,
+   "verts": 9224,
+   "decimated": false,
+   "pOff": 71,
+   "pCount": 2048
+  },
+  {
+   "i": 72,
+   "class": "tv_stand",
+   "classZh": "电视柜",
+   "split": "train",
+   "id": "tv_stand_0081",
+   "glb": "models/tv_stand__train_tv_stand.glb",
+   "tris": 884,
+   "verts": 938,
+   "decimated": false,
+   "pOff": 72,
+   "pCount": 2048
+  },
+  {
+   "i": 73,
+   "class": "tv_stand",
+   "classZh": "电视柜",
+   "split": "test",
+   "id": "tv_stand_0364",
+   "glb": "models/tv_stand__test_tv_stand.glb",
+   "tris": 694,
+   "verts": 858,
+   "decimated": false,
+   "pOff": 73,
+   "pCount": 2048
+  },
+  {
+   "i": 74,
+   "class": "vase",
+   "classZh": "花瓶",
+   "split": "train",
+   "id": "vase_0224",
+   "glb": "models/vase__train_vase_022.glb",
+   "tris": 3820,
+   "verts": 5104,
+   "decimated": false,
+   "pOff": 74,
+   "pCount": 2048
+  },
+  {
+   "i": 75,
+   "class": "vase",
+   "classZh": "花瓶",
+   "split": "test",
+   "id": "vase_0517",
+   "glb": "models/vase__test_vase_051.glb",
+   "tris": 2920,
+   "verts": 1824,
+   "decimated": false,
+   "pOff": 75,
+   "pCount": 2048
+  },
+  {
+   "i": 76,
+   "class": "wardrobe",
+   "classZh": "衣柜",
+   "split": "train",
+   "id": "wardrobe_0036",
+   "glb": "models/wardrobe__train_wardrobe.glb",
+   "tris": 741,
+   "verts": 924,
+   "decimated": false,
+   "pOff": 76,
+   "pCount": 2048
+  },
+  {
+   "i": 77,
+   "class": "wardrobe",
+   "classZh": "衣柜",
+   "split": "test",
+   "id": "wardrobe_0095",
+   "glb": "models/wardrobe__test_wardrobe.glb",
+   "tris": 630,
+   "verts": 986,
+   "decimated": false,
+   "pOff": 77,
+   "pCount": 2048
+  },
+  {
+   "i": 78,
+   "class": "xbox",
+   "classZh": "游戏主机",
+   "split": "train",
+   "id": "xbox_0019",
+   "glb": "models/xbox__train_xbox_001.glb",
+   "tris": 5592,
+   "verts": 6310,
+   "decimated": false,
+   "pOff": 78,
+   "pCount": 2048
+  },
+  {
+   "i": 79,
+   "class": "xbox",
+   "classZh": "游戏主机",
+   "split": "test",
+   "id": "xbox_0106",
+   "glb": "models/xbox__test_xbox_010.glb",
+   "tris": 4514,
+   "verts": 5809,
+   "decimated": false,
+   "pOff": 79,
+   "pCount": 2048
+  }
+ ]
+}

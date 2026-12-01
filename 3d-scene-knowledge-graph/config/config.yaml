@@ -35,12 +35,36 @@ paths:
   # ---------- 阶段产物 ----------
   scene_objects_json: "data/processed/scene_objects.json"  # 物体清单（图谱 Object 节点来源）
   scene_glb: "web/assets/scene.glb"                        # 前端 Three.js 渲染资产
+  person_glb: "web/assets/person.glb"            # 站姿人体
+  person_sit_glb: "web/assets/person_sit.glb"    # 坐姿人体（沙发上）
+  person_lean_glb: "web/assets/person_lean.glb"  # 倚靠人体（后墙前）
+  person_touch_glb: "web/assets/person_touch.glb"  # 触摸人体（书架前）
+  person_meta_json: "data/processed/person_meta.json"      # 人体元信息
+  interactions_json: "data/processed/interactions.json"    # 交互关系（图谱边来源）
+  knowledge_json: "web/knowledge.json"                     # 知识图谱三元组（前端查询用）
+  anim_dir: "web/assets/anims"                             # 人物动画（morph targets .bin + manifest.json）
 
 # ---------- 人-场景交互判定参数（第3步使用） ----------
 interaction:
   contact_threshold_m: 0.02        # 距离阈值：<2cm 判定为"接触"
+  surface_sample_density: 1500     # 场景表面采样密度（点/平方米），让"面"可被距离查询
+  min_contact_points: 5            # 构成一次有效交互所需的最少接触点数（滤除贴边噪声）
   contact_height_bands_m:          # 按接触点高度划分交互类型（米，相对地面）
     standing:  [0.00, 0.15]        # 脚部高度接触 -> 站
     sitting:   [0.30, 0.55]        # 臀部高度接触 -> 坐
     touching:  [0.60, 1.60]        # 手部高度接触 -> 触摸
-    leaning:   [0.85, 1.20]        # 背/躯干高度接触 -> 靠
+    leaning:   [0.85, 1.45]        # 臀/背/肩高度接触 -> 靠（真人靠墙贴墙区到肩部）
+
+# ---------- 人体生成参数（第2步） ----------
+person:
+  gender: "neutral"      # neutral / female / male（需对应 pkl 已解压）
+  butt_offset_m: 0.07    # 骨盆关节中心到臀部接触面的垂直偏移（坐姿定位用）
+  placement:             # 各姿态在场景中的落位（米，世界坐标 x, y, z）
+    stand: [0.0, 0.0, 0.3]                 # 站姿：客厅中部
+    sit:   [0.7, 0.45, -1.45]              # 坐姿：沙发座面中心（座面高 0.45）
+    lean:  [-2.24, 0.0, -1.0, 1.5708]      # 靠姿：背贴左墙(x=-2.38)，第4位=yaw面向+x
+    touch: [1.56, 0.0, -0.5, 1.5708]       # 触摸：面向书架(+x)，右臂前伸触碰书架正面
+
+# ---------- 人物动画参数（第7步增强） ----------
+animation:
+  amass_max_files: 0    # 每次运行最多转换多少个 AMASS 动作；0 = 全部（断点续转，已转换的自动跳过）
