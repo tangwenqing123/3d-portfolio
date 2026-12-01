@@ -76,6 +76,32 @@ class GatesTest(unittest.TestCase):
         self.assertGreaterEqual(len(reasons), len(gate["items"]))
         self.assertTrue(all("未验收" in reason for reason in reasons))
 
+    def test_build_gate_rejects_tutorial_without_checklist(self):
+        path = self.repo / "resource-hub" / "content" / "workflow" / "no-checklist.md"
+        path.write_text("# 无清单\n\n## 正文\n\n这里没有检查清单。\n", encoding="utf-8")
+        self.conn.execute(
+            "INSERT INTO workflow_steps (id, number, title, tutorial_path)"
+            " VALUES ('step-no', 2, '无清单步骤', ?)",
+            ("resource-hub/content/workflow/no-checklist.md",),
+        )
+        self.conn.commit()
+        with self.assertRaises(ValueError):
+            gates.build_gate(self.conn, "step-no")
+
+    def test_validate_stage_pass_rejects_empty_gate(self):
+        self.conn.execute(
+            "INSERT INTO projects (id, name, status) VALUES ('p1', 'demo', 'planning')"
+        )
+        self.conn.execute(
+            "INSERT INTO stages (id, project_id, step_id, number, status, gate_json)"
+            " VALUES ('s-empty', 'p1', 'step-1-modeling', 1, 'active', ?)",
+            (json.dumps({"step_id": "step-1-modeling", "items": []}),),
+        )
+        self.conn.commit()
+        ok, reasons = gates.validate_stage_pass(self.conn, "s-empty", self.repo)
+        self.assertFalse(ok)
+        self.assertIn("gate 为空", "；".join(reasons))
+
 
 if __name__ == "__main__":
     unittest.main()

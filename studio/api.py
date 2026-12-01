@@ -10,6 +10,7 @@
 
 import copy
 import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -140,6 +141,26 @@ def write_manifest(conn, project_id: str) -> Path:
             }
         )
 
+    done_event = conn.execute(
+        "SELECT detail_json FROM events WHERE project_id = ? AND kind = 'project_done'"
+        " ORDER BY id DESC LIMIT 1",
+        (project_id,),
+    ).fetchone()
+    approved_by = (
+        json.loads(done_event["detail_json"]).get("approved_by") if done_event else None
+    )
+    events = [
+        {
+            "id": row["id"],
+            "kind": row["kind"],
+            "detail": json.loads(row["detail_json"] or "{}"),
+            "created_at": row["created_at"],
+        }
+        for row in conn.execute(
+            "SELECT * FROM events WHERE project_id = ? ORDER BY id", (project_id,)
+        ).fetchall()
+    ]
+
     manifest = {
         "project": {
             "id": project["id"],
@@ -148,12 +169,14 @@ def write_manifest(conn, project_id: str) -> Path:
             "status": project["status"],
             "brief_path": project["brief_path"],
             "budgets": json.loads(project["budgets_json"] or "{}"),
+            "approved_by": approved_by,
             "created_at": project["created_at"],
             "updated_at": project["updated_at"],
         },
         "stages": stages,
         "decisions": decisions,
         "assets": assets,
+        "events": events,
         "generated_at": _now(),
     }
 
@@ -165,7 +188,9 @@ def write_manifest(conn, project_id: str) -> Path:
         / "manifest.json"
     )
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp_path = path.with_name(path.name + ".tmp")
+    tmp_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp_path, path)
     return path
 
 
@@ -230,6 +255,8 @@ def project_new(
 ) -> dict:
     if not name or not re.fullmatch(r"[\w.-]+", name):
         raise ValueError("项目名必须非空且只含字母/数字/中文/下划线/点/连字符")
+    if name in (".", "..") or Path(name).name != name:
+        raise ValueError("项目名不能是路径片段")
     if conn.execute("SELECT 1 FROM projects WHERE name = ?", (name,)).fetchone():
         raise ValueError(f"项目已存在: {name}")
 
@@ -288,6 +315,10 @@ def stage_start(conn, project_id: str, number: int) -> dict:
         raise ValueError(f"阶段不存在: {project_id} step {number}")
     if stage["status"] in ("passed", "blocked"):
         raise ValueError(f"阶段 {stage['id']} 已处于 {stage['status']}，不能重新启动")
+    if stage["status"] == "active":
+        # 重启 active 阶段 = 新快照 + 重新验收；旧的记录不得与新 gate 混淆。
+        conn.execute("DELETE FROM acceptance_records WHERE stage_id = ?", (stage["id"],))
+        _log_event(conn, project_id, "stage_restart", {"stage_id": stage["id"]})
 
     gate = gates.build_gate(conn, stage["step_id"])
     now = _now()
@@ -406,6 +437,59 @@ def project_status(conn, project_id: str) -> dict:
             }
         )
 
+    decisions_detail = [
+        {
+            "id": row["id"],
+            "topic": row["topic"],
+            "choice": row["choice"],
+            "reason": row["reason"],
+            "sources": json.loads(row["sources_json"] or "[]"),
+            "skill_used": row["skill_used"],
+            "created_at": row["created_at"],
+        }
+        for row in conn.execute(
+            "SELECT * FROM decisions WHERE project_id = ? ORDER BY id", (project_id,)
+        ).fetchall()
+    ]
+
+    assets = []
+    for asset in conn.execute(
+        "SELECT id, stage_id, kind, name, rel_path, note FROM assets"
+        " WHERE project_id = ? ORDER BY id",
+        (project_id,),
+    ).fetchall():
+        versions = [
+            {
+                "version": row["version"],
+                "rel_path": row["rel_path"],
+                "bytes": row["bytes"],
+                "tris": row["tris"],
+                "budget_slot": row["budget_slot"],
+                "decision_id": row["decision_id"],
+            }
+            for row in conn.execute(
+                "SELECT * FROM asset_versions WHERE asset_id = ? ORDER BY version",
+                (asset["id"],),
+            ).fetchall()
+        ]
+        assets.append({**dict(asset), "versions": versions})
+
+    acceptance_records = [
+        {
+            "stage_id": row["stage_id"],
+            "item": row["item"],
+            "result": row["result"],
+            "evidence_rel_path": row["evidence_rel_path"],
+            "detail": row["detail"],
+            "checked_at": row["checked_at"],
+        }
+        for row in conn.execute(
+            "SELECT r.* FROM acceptance_records r JOIN stages s ON s.id = r.stage_id"
+            " WHERE s.project_id = ? ORDER BY r.id",
+            (project_id,),
+        ).fetchall()
+    ]
+
     return {
         "id": project["id"],
         "name": project["name"],
@@ -413,10 +497,11 @@ def project_status(conn, project_id: str) -> dict:
         "status": project["status"],
         "budgets": json.loads(project["budgets_json"] or "{}"),
         "stages": stages,
-        "decisions": conn.execute(
-            "SELECT COUNT(*) FROM decisions WHERE project_id = ?", (project_id,)
-        ).fetchone()[0],
+        "decisions": len(decisions_detail),
+        "decisions_detail": decisions_detail,
+        "assets": assets,
         "acceptance": acceptance_total,
+        "acceptance_records": acceptance_records,
     }
 
 
@@ -425,13 +510,6 @@ def project_status(conn, project_id: str) -> dict:
 
 def _root(conn, repo_root=None) -> Path:
     return Path(repo_root) if repo_root is not None else gates._repo_root_from_conn(conn)
-
-
-def _gate_items(conn, stage_id: str) -> list[str]:
-    row = conn.execute("SELECT gate_json FROM stages WHERE id = ?", (stage_id,)).fetchone()
-    if row is None or row["gate_json"] is None:
-        return []
-    return [entry["item"] for entry in json.loads(row["gate_json"]).get("items", [])]
 
 
 def _set_gate_item_status(conn, stage_id: str, item: str, status: str) -> None:
@@ -480,8 +558,8 @@ def accept(
     if result == "pass":
         if not evidence:
             raise ValueError("pass 必须带 evidence 文件路径")
-        if not gates._evidence_exists(_root(conn, repo_root), evidence):
-            raise ValueError(f"evidence 文件不存在: {evidence}")
+        if gates.evidence_path(_root(conn, repo_root), evidence) is None:
+            raise ValueError(f"evidence 必须是仓库内存在的文件（相对路径）: {evidence}")
     elif result in ("fail", "skip") and not (detail or "").strip():
         raise ValueError(f"{result} 必须带 detail 说明")
 
@@ -563,9 +641,13 @@ def asset_version_add(
     decision_id: int | None = None,
     repo_root: Path | None = None,
 ) -> dict:
-    asset = conn.execute("SELECT id, project_id FROM assets WHERE id = ?", (asset_id,)).fetchone()
+    asset = conn.execute(
+        "SELECT id, project_id, kind FROM assets WHERE id = ?", (asset_id,)
+    ).fetchone()
     if asset is None:
         raise ValueError(f"资产不存在: {asset_id}")
+    if asset["kind"] in ("model", "glb") and tris is None:
+        raise ValueError(f"{asset['kind']} 资产版本必须记录实测 tris")
     if budget_slot not in TRI_SLOTS:
         raise ValueError(f"budget_slot 必须是 {TRI_SLOTS} 之一: {budget_slot}")
     if tris is not None and (isinstance(tris, bool) or not isinstance(tris, int) or tris < 0):
@@ -632,6 +714,8 @@ def stage_pass(conn, stage_id: str, repo_root: Path) -> dict:
     stage = conn.execute("SELECT * FROM stages WHERE id = ?", (stage_id,)).fetchone()
     if stage is None:
         raise ValueError(f"阶段不存在: {stage_id}")
+    if stage["status"] != "active":
+        raise ValueError(f"阶段 {stage_id} 状态为 {stage['status']}，只有 active 阶段可验收")
 
     violations = gates.budget_violations(conn, stage_id)
     if violations:
@@ -695,7 +779,7 @@ def stage_pass(conn, stage_id: str, repo_root: Path) -> dict:
     }
 
 
-def project_done(conn, project_id: str, approved_by: str) -> dict:
+def project_done(conn, project_id: str, approved_by: str, repo_root: Path | None = None) -> dict:
     if not (approved_by or "").strip():
         raise ValueError("project done 必须带 approved_by（人工批准记录）")
     if conn.execute("SELECT 1 FROM projects WHERE id = ?", (project_id,)).fetchone() is None:
@@ -704,9 +788,23 @@ def project_done(conn, project_id: str, approved_by: str) -> dict:
     stages = conn.execute(
         "SELECT id, status FROM stages WHERE project_id = ? ORDER BY number", (project_id,)
     ).fetchall()
+    if not stages:
+        raise ValueError("项目没有可验收阶段（全部被裁剪），不能 done")
     not_passed = [stage["id"] for stage in stages if stage["status"] != "passed"]
     if not_passed:
         raise ValueError(f"以下阶段未通过，项目不能 done: {not_passed}")
+
+    # done 是最后一道闸：重新核验 evidence 与项目级预算，不信任历史 passed 状态。
+    reasons = []
+    root = _root(conn, repo_root)
+    for stage in stages:
+        ok, stage_reasons = gates.validate_stage_pass(
+            conn, stage["id"], root, require_active=False
+        )
+        if not ok:
+            reasons.append(f"{stage['id']}: " + "；".join(stage_reasons))
+    if reasons:
+        raise ValueError("项目不能 done：" + "；".join(reasons))
 
     conn.execute(
         "UPDATE projects SET status = 'done', updated_at = ? WHERE id = ?",

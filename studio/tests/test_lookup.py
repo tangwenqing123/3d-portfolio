@@ -111,6 +111,24 @@ class LookupTest(unittest.TestCase):
             second["unchanged"],
         )
 
+    def test_deleted_skill_file_removes_skill_row(self):
+        skill_md = (
+            self.repo
+            / "resource-hub"
+            / "external"
+            / "repos"
+            / "pack-web"
+            / "pack-web-main"
+            / "skill-real"
+            / "SKILL.md"
+        )
+        skill_md.unlink()
+        second = ingest.ingest_all(self.repo, self.db)
+        self.assertIsNone(
+            self.conn.execute("SELECT 1 FROM skills WHERE id = 'skill-real'").fetchone()
+        )
+        self.assertIn("skills/skill-real", second["removed"])
+
     def test_search_two_char_falls_back_to_like(self):
         result = lookup.search(self.conn, "材质")
         self.assertEqual(set(result), {"corpus", "resources", "skills", "matrix"})

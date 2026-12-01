@@ -47,8 +47,11 @@ def _upsert(conn, sql: str, params: tuple) -> None:
     conn.execute(sql, params)
 
 
-def _ingest_resources(conn, doc: dict) -> None:
+def _ingest_resources(conn, doc: dict, result: dict) -> None:
+    category_ids = set()
+    item_ids = set()
     for cat_pos, cat in enumerate(doc.get("categories", [])):
+        category_ids.add(cat["id"])
         _upsert(
             conn,
             "INSERT INTO resource_categories (id, name, icon, position) VALUES (?, ?, ?, ?)"
@@ -57,6 +60,7 @@ def _ingest_resources(conn, doc: dict) -> None:
             (cat["id"], cat.get("name"), cat.get("icon"), cat_pos),
         )
         for item_pos, item in enumerate(cat.get("items", [])):
+            item_ids.add(item["id"])
             _upsert(
                 conn,
                 "INSERT INTO resources (id, category_id, name, url, note, position)"
@@ -74,8 +78,17 @@ def _ingest_resources(conn, doc: dict) -> None:
                 ),
             )
 
+    for row in conn.execute("SELECT id FROM resources").fetchall():
+        if row["id"] not in item_ids:
+            conn.execute("DELETE FROM resources WHERE id = ?", (row["id"],))
+            result["removed"].append(f"resources/{row['id']}")
+    for row in conn.execute("SELECT id FROM resource_categories").fetchall():
+        if row["id"] not in category_ids:
+            conn.execute("DELETE FROM resource_categories WHERE id = ?", (row["id"],))
+            result["removed"].append(f"resource_categories/{row['id']}")
 
-def _ingest_skills(conn, doc: dict) -> None:
+
+def _ingest_skills(conn, doc: dict, result: dict) -> None:
     for pack in doc.get("packs", []):
         _upsert(
             conn,
@@ -121,8 +134,11 @@ def _tutorial_path(repo_root: Path, tutorial: str | None) -> Path | None:
     return path if path.exists() else None
 
 
-def _ingest_workflow(conn, doc: dict, repo_root: Path) -> None:
+def _ingest_workflow(conn, doc: dict, repo_root: Path, result: dict) -> None:
+    step_ids = set()
+    point_ids = set()
     for step in doc.get("steps", []):
+        step_ids.add(step["id"])
         tutorial = _tutorial_path(repo_root, step.get("tutorial"))
         tutorial_sha = _sha256(tutorial) if tutorial else None
         _upsert(
@@ -144,6 +160,8 @@ def _ingest_workflow(conn, doc: dict, repo_root: Path) -> None:
             ),
         )
         for point_pos, point in enumerate(step.get("points", [])):
+            point_id = f"{step['id']}-point-{point_pos + 1}"
+            point_ids.add(point_id)
             _upsert(
                 conn,
                 "INSERT INTO workflow_points (id, step_id, term, \"desc\", position)"
@@ -152,7 +170,7 @@ def _ingest_workflow(conn, doc: dict, repo_root: Path) -> None:
                 " term=excluded.term, \"desc\"=excluded.\"desc\","
                 " position=excluded.position",
                 (
-                    f"{step['id']}-point-{point_pos + 1}",
+                    point_id,
                     step["id"],
                     point.get("term"),
                     point.get("desc"),
@@ -160,9 +178,31 @@ def _ingest_workflow(conn, doc: dict, repo_root: Path) -> None:
                 ),
             )
 
+    for row in conn.execute("SELECT id FROM workflow_points").fetchall():
+        if row["id"] not in point_ids:
+            conn.execute("DELETE FROM workflow_points WHERE id = ?", (row["id"],))
+            result["removed"].append(f"workflow_points/{row['id']}")
 
-def _ingest_matrix(conn, doc: dict) -> None:
+    referenced = {
+        row["step_id"] for row in conn.execute("SELECT DISTINCT step_id FROM stages").fetchall()
+    }
+    for row in conn.execute("SELECT id FROM workflow_steps").fetchall():
+        step_id = row["id"]
+        if step_id in step_ids:
+            continue
+        if step_id in referenced:
+            result["warnings"].append(
+                f"workflow_steps/{step_id} 在源中已删除，但仍有阶段引用，保留未删"
+            )
+            continue
+        conn.execute("DELETE FROM workflow_steps WHERE id = ?", (step_id,))
+        result["removed"].append(f"workflow_steps/{step_id}")
+
+
+def _ingest_matrix(conn, doc: dict, result: dict) -> None:
+    entry_ids = set()
     for pos, entry in enumerate(doc.get("entries", [])):
+        entry_ids.add(entry["id"])
         step = entry.get("workflow_step")
         _upsert(
             conn,
@@ -183,6 +223,11 @@ def _ingest_matrix(conn, doc: dict) -> None:
                 pos,
             ),
         )
+
+    for row in conn.execute("SELECT id FROM matrix_entries").fetchall():
+        if row["id"] not in entry_ids:
+            conn.execute("DELETE FROM matrix_entries WHERE id = ?", (row["id"],))
+            result["removed"].append(f"matrix_entries/{row['id']}")
 
 
 def _parse_frontmatter(text: str) -> dict:
@@ -219,10 +264,20 @@ def _skill_sources(repo_root: Path) -> list[tuple[Path, str]]:
     return sources
 
 
-def _sync_real_skills(conn, repo_root: Path) -> None:
-    """从 external/ 与 resource-hub/skills/ 派生真实技能行（矩阵引用需可解析）。"""
+def _sync_real_skills(conn, repo_root: Path, result: dict) -> None:
+    """从 external/ 与 resource-hub/skills/ 派生真实技能行，并对账删除源中已消失的技能。"""
     sources = _skill_sources(repo_root)
-    if any(pack_id == "local" for _, pack_id in sources):
+    skills_json = repo_root / DATA_DIR / "skills.json"
+    packs = json.loads(skills_json.read_text(encoding="utf-8")).get("packs", []) if skills_json.exists() else []
+    pack_ids = {pack["id"] for pack in packs}
+    authored_ids = {
+        skill["id"]
+        for pack in packs
+        for skill in pack.get("authored_skills", [])
+        if skill.get("id")
+    }
+    local_used = any(pack_id == "local" for _, pack_id in sources)
+    if local_used:
         conn.execute(
             "INSERT INTO skill_packs (id, name, subtitle, repo, url, tag)"
             " VALUES ('local', '本地技能', 'resource-hub/skills 下的工作流入口技能',"
@@ -251,6 +306,18 @@ def _sync_real_skills(conn, repo_root: Path) -> None:
             ),
         )
 
+    allowed_skills = authored_ids | {md.parent.name for md, _ in sources}
+    for row in conn.execute("SELECT id FROM skills").fetchall():
+        if row["id"] not in allowed_skills:
+            conn.execute("DELETE FROM skills WHERE id = ?", (row["id"],))
+            result["removed"].append(f"skills/{row['id']}")
+
+    allowed_packs = pack_ids | ({"local"} if local_used else set())
+    for row in conn.execute("SELECT id FROM skill_packs").fetchall():
+        if row["id"] not in allowed_packs:
+            conn.execute("DELETE FROM skill_packs WHERE id = ?", (row["id"],))
+            result["removed"].append(f"skill_packs/{row['id']}")
+
 
 def _discover_corpus(repo_root: Path) -> list[tuple[str, str, object]]:
     """语料文档清单：(相对路径, kind, 分块函数)。kind 口径 = external 33 篇 + llms + 6 教程。"""
@@ -270,15 +337,21 @@ def _discover_corpus(repo_root: Path) -> list[tuple[str, str, object]]:
 
 
 def _sync_corpus(conn, repo_root: Path, result: dict) -> None:
-    """按 sha256 增量重建语料块；有变更（或 FTS 与块数不符）时全量重建 trigram 索引。"""
+    """按 sha256 增量重建语料块；源文件删除时清理 ghost doc/chunk；FTS 按块数对账。"""
     any_changed = False
+    discovered_ids = set()
     for source_path, kind, chunker in _discover_corpus(repo_root):
+        discovered_ids.add(source_path)
         path = repo_root / source_path
         digest = _sha256(path)
         row = conn.execute("SELECT sha256 FROM corpus_docs WHERE id = ?", (source_path,)).fetchone()
         if row is not None and row["sha256"] == digest:
-            result["unchanged"].append(source_path)
-            continue
+            chunk_count = conn.execute(
+                "SELECT COUNT(*) FROM corpus_chunks WHERE doc_id = ?", (source_path,)
+            ).fetchone()[0]
+            if chunk_count > 0:
+                result["unchanged"].append(source_path)
+                continue
 
         text = path.read_bytes().decode("utf-8")
         chunks = chunker(text)
@@ -309,6 +382,15 @@ def _sync_corpus(conn, repo_root: Path, result: dict) -> None:
         result["changed"].append(source_path)
         any_changed = True
 
+    for row in conn.execute("SELECT id FROM corpus_docs WHERE kind != 'json'").fetchall():
+        doc_id = row["id"]
+        if doc_id in discovered_ids:
+            continue
+        conn.execute("DELETE FROM corpus_chunks WHERE doc_id = ?", (doc_id,))
+        conn.execute("DELETE FROM corpus_docs WHERE id = ?", (doc_id,))
+        result["removed"].append(f"corpus_docs/{doc_id}")
+        any_changed = True
+
     fts_rows = conn.execute("SELECT COUNT(*) FROM corpus_fts").fetchone()[0]
     chunk_rows = conn.execute("SELECT COUNT(*) FROM corpus_chunks").fetchone()[0]
     if any_changed or fts_rows != chunk_rows:
@@ -316,6 +398,19 @@ def _sync_corpus(conn, repo_root: Path, result: dict) -> None:
         conn.execute(
             "INSERT INTO corpus_fts (rowid, content, section)"
             " SELECT id, content, section FROM corpus_chunks"
+        )
+
+
+def _refresh_tutorial_hashes(conn, repo_root: Path) -> None:
+    """教程正文变化即使 workflow.json 未变，也刷新 workflow_steps.tutorial_sha256。"""
+    for step in conn.execute(
+        "SELECT id, tutorial_path FROM workflow_steps ORDER BY number"
+    ).fetchall():
+        path = _tutorial_path(repo_root, step["tutorial_path"])
+        digest = _sha256(path) if path else None
+        conn.execute(
+            "UPDATE workflow_steps SET tutorial_sha256 = ? WHERE id = ?",
+            (digest, step["id"]),
         )
 
 
@@ -327,7 +422,7 @@ def _sync_source(conn, repo_root: Path, source_path: str, ingest_fn, result: dic
         result["unchanged"].append(source_path)
         return
 
-    ingest_fn(conn, json.loads(path.read_text(encoding="utf-8")))
+    ingest_fn(conn, json.loads(path.read_text(encoding="utf-8")), result)
     _upsert(
         conn,
         "INSERT INTO corpus_docs (id, kind, source_path, sha256, bytes, mtime)"
@@ -344,7 +439,7 @@ def ingest_all(repo_root: Path, db_path: Path) -> dict:
     """把 resource-hub 静态层（四源 JSON + 语料）幂等重建，返回变更报告与实测计数。"""
     started = time.perf_counter()
     repo_root = Path(repo_root)
-    result = {"counts": {}, "changed": [], "unchanged": [], "seconds": 0.0}
+    result = {"counts": {}, "changed": [], "unchanged": [], "removed": [], "warnings": [], "seconds": 0.0}
 
     conn = hub.connect(Path(db_path))
     try:
@@ -352,13 +447,17 @@ def ingest_all(repo_root: Path, db_path: Path) -> dict:
         sources = (
             (f"{DATA_DIR}/resources.json", _ingest_resources),
             (f"{DATA_DIR}/skills.json", _ingest_skills),
-            (f"{DATA_DIR}/workflow.json", lambda c, d: _ingest_workflow(c, d, repo_root)),
+            (
+                f"{DATA_DIR}/workflow.json",
+                lambda c, d, r: _ingest_workflow(c, d, repo_root, r),
+            ),
             (f"{DATA_DIR}/matrix.json", _ingest_matrix),
         )
         with conn:
             for source_path, ingest_fn in sources:
                 _sync_source(conn, repo_root, source_path, ingest_fn, result)
-            _sync_real_skills(conn, repo_root)
+            _sync_real_skills(conn, repo_root, result)
+            _refresh_tutorial_hashes(conn, repo_root)
             _sync_corpus(conn, repo_root, result)
             for table in COUNT_TABLES:
                 result["counts"][table] = conn.execute(

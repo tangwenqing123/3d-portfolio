@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import cli
+import hub
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "mini"
 
@@ -94,6 +95,60 @@ class CliTest(unittest.TestCase):
         status = self._json_out("project", "status", "demo")
         self.assertEqual(status["id"], "demo")
         self.assertEqual(status["decisions"], 1)
+
+    def test_stage_pass_cli_persists_budget_failures(self):
+        # CLI 在 stage pass 失败时必须提交自动 fail 留痕，而不是随异常回滚。
+        self._json_out("ingest")
+        self._json_out("project", "new", "demo")
+        self._json_out("stage", "start", "--project", "demo", "--number", "1")
+
+        (self.repo / "evidence").mkdir(exist_ok=True)
+        (self.repo / "evidence" / "ok.txt").write_text("ok\n", encoding="utf-8")
+        (self.repo / "evidence" / "big.glb").write_bytes(b"big")
+        asset = self._json_out(
+            "asset", "add", "--project", "demo", "--kind", "glb", "--name", "big",
+            "--path", "evidence/big.glb", "--number", "1",
+        )
+        self._json_out(
+            "asset", "version", "--project", "demo", "--asset-id", str(asset["id"]),
+            "--path", "evidence/big.glb", "--tris", "60000", "--slot", "tris_background",
+        )
+
+        conn = hub.connect(self.db)
+        gate = json.loads(
+            conn.execute("SELECT gate_json FROM stages WHERE id = 'demo-step-1'").fetchone()[0]
+        )
+        conn.close()
+        for entry in gate["items"]:
+            self._json_out(
+                "accept", "--project", "demo", "--number", "1",
+                "--item", entry["item"], "--result", "pass", "--evidence", "evidence/ok.txt",
+            )
+
+        cli_path = Path(__file__).resolve().parents[1] / "cli.py"
+        proc = subprocess.run(
+            [
+                sys.executable, "-I", str(cli_path),
+                "--repo-root", str(self.repo), "--db", str(self.db),
+                "stage", "pass", "--project", "demo", "--number", "1",
+            ],
+            capture_output=True,
+        )
+        self.assertEqual(proc.returncode, 2)
+
+        conn = hub.connect(self.db)
+        try:
+            fails = conn.execute(
+                "SELECT COUNT(*) FROM acceptance_records"
+                " WHERE stage_id = 'demo-step-1' AND result = 'fail'"
+            ).fetchone()[0]
+            budget_events = conn.execute(
+                "SELECT COUNT(*) FROM events WHERE kind = 'budget_fail'"
+            ).fetchone()[0]
+        finally:
+            conn.close()
+        self.assertGreaterEqual(fails, 1)
+        self.assertGreaterEqual(budget_events, 1)
 
     def test_cli_stdout_is_utf8_under_isolated_mode(self):
         # -I 会忽略 PYTHONIOENCODING；CLI 必须自行把重定向流设为 UTF-8。

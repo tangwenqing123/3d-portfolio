@@ -103,7 +103,7 @@ cd studio/projects/drill/exports && python -m http.server 8793
 # 浏览器打开 http://127.0.0.1:8793/drill.html
 ```
 
-### status JSON 存档（`evidence/drill-status.json`）
+### status JSON 节选（完整存档：`evidence/drill-status.json`）
 
 <details>
 <summary>展开完整 project status</summary>
@@ -135,7 +135,7 @@ cd studio/projects/drill/exports && python -m http.server 8793
 
 </details>
 
-完整验收明细见 `projects/drill/manifest.json`（含每个 gate 项、evidence 路径与 checked_at）。
+完整验收明细见 `projects/drill/manifest.json`（含每个 gate 项、evidence 路径、`approved_by` 与 events 审计流）。
 
 ## 终验收记录（设计文档 §10）
 
@@ -146,11 +146,13 @@ cd studio/projects/drill/exports && python -m http.server 8793
 | 3 | 矩阵引用全解析 | `validate_matrix == []`（26 条 / 33 技能 + 本地 2） | 同上 |
 | 4 | 闸门有效 | 未验收 `stage pass` 退出码 2；fail/缺证据/skip 无理由由单测覆盖 | `evidence/acceptance/gate-rejection.json`、`final-tests.txt` |
 | 5 | 演练全景可回放 | 5 阶段 passed、13 pass / 11 skip、project done | `evidence/drill-status.json`、`manifest.json` |
-| 6 | 零第三方依赖 | 全部命令 `python -I`；48 测试全绿 | `evidence/acceptance/final-tests.txt` |
+| 6 | 零第三方依赖 | 全部命令 `python -I`；64 测试全绿 | `evidence/acceptance/final-tests.txt` |
 
 ## 已知边界
 
 - `asset_versions.budget_slot` 为运行时派生列（设计文档字段清单外的一处补充）；旧库不会自动迁移，删 `db/hub.sqlite` 重建即可。
 - `skill_packs` 中 `local` 包是 ingest 从 `resource-hub/skills/` 派生出的合成包（用于矩阵校验），不是 `data/*.json` 的第五个包。
 - fps 在 IAB / headless 环境因 rAF 节流无法实测；drill 以 tris=1、drawCalls=1、首屏资源大小记录基线，fps 项诚实 skip。
+- evidence 目前只硬校验「仓库内相对路径 + 真实文件」，未存内容哈希；文件被替换不会被发现（评审 deferred，后续加 `evidence_sha256`）。
+- `tasks` 只有登记没有状态推进 API；`project status` 已能回放 decisions/assets/acceptance 明细，完整回放以 manifest 为准。
 - `05-deploy-monitor.md` 的清单节已统一为 `## 检查清单`（原为 `## 部署清单`），否则该阶段 gate 会为空。

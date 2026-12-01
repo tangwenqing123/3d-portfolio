@@ -113,6 +113,47 @@ class IngestTest(unittest.TestCase):
         tutorial = self.repo / "resource-hub" / "content" / "workflow" / "mini-01.md"
         self.assertEqual(row["tutorial_sha256"], hashlib.sha256(tutorial.read_bytes()).hexdigest())
 
+    def test_removed_resource_item_is_deleted(self):
+        self._ingest()
+        data_path = self.repo / "resource-hub" / "data" / "resources.json"
+        doc = json.loads(data_path.read_text(encoding="utf-8"))
+        doc["categories"][0]["items"] = doc["categories"][0]["items"][:1]
+        data_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+
+        second = self._ingest()
+        self.assertEqual(second["counts"]["resources"], 2)
+        self.assertIn("resources/mini-blender", second["removed"])
+
+    def test_removed_matrix_entry_is_deleted(self):
+        self._ingest()
+        data_path = self.repo / "resource-hub" / "data" / "matrix.json"
+        doc = json.loads(data_path.read_text(encoding="utf-8"))
+        doc["entries"] = doc["entries"][1:]
+        data_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+
+        second = self._ingest()
+        self.assertEqual(second["counts"]["matrix_entries"], 2)
+        self.assertIn("matrix_entries/mini-scene", second["removed"])
+
+    def test_deleted_tutorial_removes_corpus_docs(self):
+        self._ingest()
+        (self.repo / "resource-hub" / "content" / "workflow" / "mini-02.md").unlink()
+
+        second = self._ingest()
+        self.assertEqual(second["counts"]["corpus_docs"], 5)
+        self.assertIn(
+            "corpus_docs/resource-hub/content/workflow/mini-02.md", second["removed"]
+        )
+
+    def test_tutorial_sha_refreshed_when_body_changes(self):
+        self._ingest()
+        tutorial = self.repo / "resource-hub" / "content" / "workflow" / "mini-01.md"
+        tutorial.write_text(tutorial.read_text(encoding="utf-8") + "\n补充说明\n", encoding="utf-8")
+
+        self._ingest()
+        row = self._rows("SELECT tutorial_sha256 FROM workflow_steps WHERE id = ?", ("step-1-modeling",))[0]
+        self.assertEqual(row["tutorial_sha256"], hashlib.sha256(tutorial.read_bytes()).hexdigest())
+
 
 if __name__ == "__main__":
     unittest.main()

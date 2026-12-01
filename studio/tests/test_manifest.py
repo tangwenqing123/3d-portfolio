@@ -51,9 +51,12 @@ class ManifestTest(unittest.TestCase):
         return json.loads(self._path(name).read_text(encoding="utf-8"))
 
     def _db_facts(self, name="demo"):
-        stage_status = self.conn.execute(
-            "SELECT group_concat(status) FROM stages WHERE project_id = ? ORDER BY number", (name,)
-        ).fetchone()[0]
+        stage_status = [
+            row[0]
+            for row in self.conn.execute(
+                "SELECT status FROM stages WHERE project_id = ? ORDER BY number", (name,)
+            ).fetchall()
+        ]
         acceptance = self.conn.execute(
             "SELECT COUNT(*) FROM acceptance_records r JOIN stages s ON s.id = r.stage_id"
             " WHERE s.project_id = ?",
@@ -87,7 +90,7 @@ class ManifestTest(unittest.TestCase):
             data = json.loads(manifest)
             stage_status, acceptance, decisions, assets = self._db_facts()
             self.assertEqual(
-                [stage["status"] for stage in data["stages"]], stage_status.split(",")
+                [stage["status"] for stage in data["stages"]], stage_status
             )
             self.assertEqual(
                 sum(len(stage["acceptance"]) for stage in data["stages"]), acceptance
@@ -122,6 +125,10 @@ class ManifestTest(unittest.TestCase):
 
         api.project_done(self.conn, "demo", "user")
         assert_in_sync("project_done")
+
+        data = self._read()
+        self.assertEqual(data["project"].get("approved_by"), "user")
+        self.assertTrue(any(event["kind"] == "project_done" for event in data["events"]))
 
     def test_manifest_contains_acceptance_details(self):
         api.project_new(

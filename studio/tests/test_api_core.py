@@ -149,13 +149,25 @@ class ApiCoreTest(unittest.TestCase):
             0,
         )
 
+    def test_project_name_path_traversal_rejected(self):
+        for name in (".", ".."):
+            with self.assertRaises(ValueError):
+                api.project_new(
+                    self.conn, name, "非法名", f"studio/projects/{name}/brief.md", {}
+                )
+
     def test_project_status_has_full_shape(self):
         self._project()
         api.stage_start(self.conn, "demo", 1)
         status = api.project_status(self.conn, "demo")
 
         self.assertEqual(
-            set(status), {"id", "name", "title", "status", "budgets", "stages", "decisions", "acceptance"}
+            set(status),
+            {
+                "id", "name", "title", "status", "budgets", "stages",
+                "decisions", "decisions_detail", "assets", "acceptance",
+                "acceptance_records",
+            },
         )
         self.assertEqual(status["status"], "active")
         self.assertEqual(len(status["stages"]), 6)
@@ -163,6 +175,9 @@ class ApiCoreTest(unittest.TestCase):
         self.assertEqual(set(status["stages"][0]), {"id", "number", "step_id", "status", "acceptance", "tasks"})
         self.assertEqual(status["acceptance"], {"pass": 0, "fail": 0, "skip": 0})
         self.assertEqual(status["decisions"], 0)
+        self.assertEqual(status["decisions_detail"], [])
+        self.assertEqual(status["assets"], [])
+        self.assertEqual(status["acceptance_records"], [])
 
 
 if __name__ == "__main__":

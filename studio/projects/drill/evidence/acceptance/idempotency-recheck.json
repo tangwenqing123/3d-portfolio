@@ -1,0 +1,17 @@
+{
+  "counts_equal": true,
+  "second_changed": [],
+  "second_removed": [],
+  "second_warnings": [],
+  "counts": {
+    "resource_categories": 6,
+    "resources": 42,
+    "skill_packs": 5,
+    "skills": 40,
+    "workflow_steps": 6,
+    "workflow_points": 24,
+    "matrix_entries": 26,
+    "corpus_docs": 44,
+    "corpus_chunks": 426
+  }
+}

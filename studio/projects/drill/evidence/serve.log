@@ -1,0 +1,56 @@
+{
+  "requests": [
+    {
+      "path": "drill.html",
+      "status": 200,
+      "bytes": 6049,
+      "ok": true
+    },
+    {
+      "path": "drill.glb",
+      "status": 200,
+      "bytes": 848,
+      "ok": true,
+      "glb_magic": "glTF"
+    },
+    {
+      "path": "vendor/three.module.min.js",
+      "status": 200,
+      "bytes": 392831,
+      "ok": true
+    },
+    {
+      "path": "vendor/three.core.js",
+      "status": 200,
+      "bytes": 1458113,
+      "ok": true
+    },
+    {
+      "path": "vendor/addons/controls/OrbitControls.js",
+      "status": 200,
+      "bytes": 40755,
+      "ok": true
+    },
+    {
+      "path": "vendor/addons/loaders/GLTFLoader.js",
+      "status": 200,
+      "bytes": 117570,
+      "ok": true
+    },
+    {
+      "path": "vendor/addons/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "bytes": 37712,
+      "ok": true
+    },
+    {
+      "path": "vendor/addons/utils/SkeletonUtils.js",
+      "status": 200,
+      "bytes": 11535,
+      "ok": true
+    }
+  ],
+  "not_found": 0,
+  "errors": 0,
+  "all_200": true
+}

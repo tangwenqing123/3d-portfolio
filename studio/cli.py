@@ -159,7 +159,7 @@ def _dispatch(conn, args, repo_root: Path):
             return api.project_new(conn, args.name, title, brief, budgets, skip_steps)
         if args.project_command == "status":
             return api.project_status(conn, args.name)
-        return api.project_done(conn, args.name, args.approved_by)
+        return api.project_done(conn, args.name, args.approved_by, repo_root=repo_root)
 
     if args.command == "stage":
         if args.stage_command == "start":
@@ -185,6 +185,7 @@ def _dispatch(conn, args, repo_root: Path):
             args.slot,
             _json_object(args.meta, "--meta"),
             args.decision_id,
+            repo_root=repo_root,
         )
 
     if args.command == "decide":
@@ -206,6 +207,7 @@ def _dispatch(conn, args, repo_root: Path):
             args.result,
             args.evidence,
             args.detail,
+            repo_root=repo_root,
         )
 
     raise ValueError(f"未知命令: {args.command}")
@@ -238,8 +240,17 @@ def main(argv: list[str] | None = None) -> int:
         else:
             conn = hub.connect(db_path)
             try:
-                with conn:
-                    result = _dispatch(conn, args, repo_root)
+                if args.command == "stage" and args.stage_command == "pass":
+                    # stage pass 失败时仍要提交自动 fail 留痕（审计要求），不能随异常回滚。
+                    try:
+                        result = _dispatch(conn, args, repo_root)
+                    except Exception:
+                        conn.commit()
+                        raise
+                    conn.commit()
+                else:
+                    with conn:
+                        result = _dispatch(conn, args, repo_root)
             finally:
                 conn.close()
     except Exception as exc:  # noqa: BLE001 - CLI 边界统一转 JSON 错误

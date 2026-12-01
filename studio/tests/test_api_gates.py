@@ -148,6 +148,98 @@ class ApiGatesTest(unittest.TestCase):
         status = api.project_status(self.conn, "demo")
         self.assertEqual(status["status"], "done")
 
+    def test_unassigned_over_budget_asset_blocks_stage_pass(self):
+        self._project()
+        api.stage_start(self.conn, "demo", 1)
+        (self.repo / "evidence" / "big.glb").write_bytes(b"big")
+        asset = api.asset_add(self.conn, "demo", "glb", "未挂阶段的大模型", "evidence/big.glb")
+        api.asset_version_add(
+            self.conn, asset["id"], "evidence/big.glb", tris=60000, budget_slot="tris_background"
+        )
+        self._accept_all("demo-step-1")
+        with self.assertRaises(ValueError) as ctx:
+            api.stage_pass(self.conn, "demo-step-1", self.repo)
+        self.assertIn("预算超标", str(ctx.exception))
+
+    def test_model_glb_version_requires_tris(self):
+        self._project()
+        api.stage_start(self.conn, "demo", 1)
+        (self.repo / "evidence" / "no-tris.glb").write_bytes(b"x")
+        asset = api.asset_add(
+            self.conn, "demo", "glb", "无面数模型", "evidence/no-tris.glb", stage_id="demo-step-1"
+        )
+        with self.assertRaises(ValueError):
+            api.asset_version_add(self.conn, asset["id"], "evidence/no-tris.glb", tris=None)
+
+    def test_accept_rejects_non_file_or_outside_evidence(self):
+        self._project()
+        api.stage_start(self.conn, "demo", 1)
+        (self.tmp / "outside.txt").write_text("outside\n", encoding="utf-8")
+
+        with self.assertRaises(ValueError):
+            api.accept(self.conn, "demo-step-1", "面数", "pass", evidence="evidence")
+        with self.assertRaises(ValueError):
+            api.accept(self.conn, "demo-step-1", "面数", "pass", evidence="../outside.txt")
+        with self.assertRaises(ValueError):
+            api.accept(
+                self.conn,
+                "demo-step-1",
+                "面数",
+                "pass",
+                evidence=str((self.repo / "evidence" / "ok.txt").resolve()),
+            )
+
+    def test_stage_restart_clears_acceptance(self):
+        self._project()
+        api.stage_start(self.conn, "demo", 1)
+        api.accept(self.conn, "demo-step-1", "面数", "pass", evidence="evidence/ok.txt")
+        self.assertEqual(
+            self.conn.execute(
+                "SELECT COUNT(*) FROM acceptance_records WHERE stage_id = 'demo-step-1'"
+            ).fetchone()[0],
+            1,
+        )
+        api.stage_start(self.conn, "demo", 1)
+        self.assertEqual(
+            self.conn.execute(
+                "SELECT COUNT(*) FROM acceptance_records WHERE stage_id = 'demo-step-1'"
+            ).fetchone()[0],
+            0,
+        )
+        gate = json.loads(
+            self.conn.execute("SELECT gate_json FROM stages WHERE id = 'demo-step-1'").fetchone()[0]
+        )
+        self.assertTrue(all(entry["status"] == "pending" for entry in gate["items"]))
+
+    def test_project_done_rejects_zero_stages(self):
+        self._project(skip_steps={number: "全部裁剪" for number in range(1, 7)})
+        with self.assertRaises(ValueError):
+            api.project_done(self.conn, "demo", "user")
+
+    def test_project_done_revalidates_budget(self):
+        self._project(skip_steps={number: "演练裁剪" for number in range(2, 7)})
+        api.stage_start(self.conn, "demo", 1)
+        self._accept_all("demo-step-1")
+        api.stage_pass(self.conn, "demo-step-1", self.repo)
+
+        (self.repo / "evidence" / "late.glb").write_bytes(b"late")
+        asset = api.asset_add(self.conn, "demo", "glb", "事后大模型", "evidence/late.glb")
+        api.asset_version_add(
+            self.conn, asset["id"], "evidence/late.glb", tris=60000, budget_slot="tris_background"
+        )
+        with self.assertRaises(ValueError) as ctx:
+            api.project_done(self.conn, "demo", "user")
+        self.assertIn("预算超标", str(ctx.exception))
+
+    def test_project_done_revalidates_evidence(self):
+        self._project(skip_steps={number: "演练裁剪" for number in range(2, 7)})
+        api.stage_start(self.conn, "demo", 1)
+        self._accept_all("demo-step-1")
+        api.stage_pass(self.conn, "demo-step-1", self.repo)
+        (self.repo / "evidence" / "ok.txt").unlink()
+        with self.assertRaises(ValueError):
+            api.project_done(self.conn, "demo", "user")
+
     def test_ambiguous_accept_item_rejected(self):
         self._project()
         api.stage_start(self.conn, "demo", 1)

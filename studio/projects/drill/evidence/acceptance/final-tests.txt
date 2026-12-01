@@ -1,36 +1,52 @@
 test_invalid_budget_key_rejected (test_api_core.ApiCoreTest.test_invalid_budget_key_rejected) ... ok
 test_invalid_budget_value_rejected (test_api_core.ApiCoreTest.test_invalid_budget_value_rejected) ... ok
+test_project_name_path_traversal_rejected (test_api_core.ApiCoreTest.test_project_name_path_traversal_rejected) ... ok
 test_project_new_creates_six_pending_stages (test_api_core.ApiCoreTest.test_project_new_creates_six_pending_stages) ... ok
 test_project_new_skip_step_records_decision (test_api_core.ApiCoreTest.test_project_new_skip_step_records_decision) ... ok
 test_project_status_has_full_shape (test_api_core.ApiCoreTest.test_project_status_has_full_shape) ... ok
 test_stage_start_rejects_passed_stage (test_api_core.ApiCoreTest.test_stage_start_rejects_passed_stage) ... ok
 test_stage_start_snapshots_gate_from_tutorial (test_api_core.ApiCoreTest.test_stage_start_snapshots_gate_from_tutorial) ... ok
 test_task_add_and_decide_write_events (test_api_core.ApiCoreTest.test_task_add_and_decide_write_events) ... ok
+test_accept_rejects_non_file_or_outside_evidence (test_api_gates.ApiGatesTest.test_accept_rejects_non_file_or_outside_evidence) ... ok
 test_accept_requires_active_stage (test_api_gates.ApiGatesTest.test_accept_requires_active_stage) ... ok
 test_ambiguous_accept_item_rejected (test_api_gates.ApiGatesTest.test_ambiguous_accept_item_rejected) ... ok
 test_fail_blocks_stage_pass_and_lists_item (test_api_gates.ApiGatesTest.test_fail_blocks_stage_pass_and_lists_item) ... ok
 test_full_flow_project_done (test_api_gates.ApiGatesTest.test_full_flow_project_done) ... ok
+test_model_glb_version_requires_tris (test_api_gates.ApiGatesTest.test_model_glb_version_requires_tris) ... ok
 test_over_budget_auto_fails_and_corrected_version_passes (test_api_gates.ApiGatesTest.test_over_budget_auto_fails_and_corrected_version_passes) ... ok
 test_pass_with_missing_evidence_rejected (test_api_gates.ApiGatesTest.test_pass_with_missing_evidence_rejected) ... ok
+test_project_done_rejects_zero_stages (test_api_gates.ApiGatesTest.test_project_done_rejects_zero_stages) ... ok
+test_project_done_revalidates_budget (test_api_gates.ApiGatesTest.test_project_done_revalidates_budget) ... ok
+test_project_done_revalidates_evidence (test_api_gates.ApiGatesTest.test_project_done_revalidates_evidence) ... ok
 test_skip_without_reason_rejected (test_api_gates.ApiGatesTest.test_skip_without_reason_rejected) ... ok
+test_stage_restart_clears_acceptance (test_api_gates.ApiGatesTest.test_stage_restart_clears_acceptance) ... ok
+test_unassigned_over_budget_asset_blocks_stage_pass (test_api_gates.ApiGatesTest.test_unassigned_over_budget_asset_blocks_stage_pass) ... ok
 test_cli_stdout_is_utf8_under_isolated_mode (test_cli.CliTest.test_cli_stdout_is_utf8_under_isolated_mode) ... ok
 test_ingest_outputs_counts (test_cli.CliTest.test_ingest_outputs_counts) ... ok
 test_matrix_route_outputs_list (test_cli.CliTest.test_matrix_route_outputs_list) ... ok
 test_project_new_and_stage_flow_error_paths (test_cli.CliTest.test_project_new_and_stage_flow_error_paths) ... ok
 test_project_status_and_decide (test_cli.CliTest.test_project_status_and_decide) ... ok
 test_search_outputs_four_sections (test_cli.CliTest.test_search_outputs_four_sections) ... ok
+test_stage_pass_cli_persists_budget_failures (test_cli.CliTest.test_stage_pass_cli_persists_budget_failures) ... ok
 test_build_gate_matches_checklist_items (test_gates.GatesTest.test_build_gate_matches_checklist_items) ... ok
+test_build_gate_rejects_tutorial_without_checklist (test_gates.GatesTest.test_build_gate_rejects_tutorial_without_checklist) ... ok
 test_parse_checklist_reads_real_tutorial (test_gates.GatesTest.test_parse_checklist_reads_real_tutorial) ... ok
 test_parse_checklist_without_section_returns_empty (test_gates.GatesTest.test_parse_checklist_without_section_returns_empty) ... ok
+test_validate_stage_pass_rejects_empty_gate (test_gates.GatesTest.test_validate_stage_pass_rejects_empty_gate) ... ok
 test_validate_stage_pass_rejects_unchecked_items (test_gates.GatesTest.test_validate_stage_pass_rejects_unchecked_items) ... ok
 test_counts_match_fixture (test_ingest.IngestTest.test_counts_match_fixture) ... ok
+test_deleted_tutorial_removes_corpus_docs (test_ingest.IngestTest.test_deleted_tutorial_removes_corpus_docs) ... ok
 test_ingest_twice_is_idempotent (test_ingest.IngestTest.test_ingest_twice_is_idempotent) ... ok
 test_json_sources_registered_with_sha256 (test_ingest.IngestTest.test_json_sources_registered_with_sha256) ... ok
+test_removed_matrix_entry_is_deleted (test_ingest.IngestTest.test_removed_matrix_entry_is_deleted) ... ok
+test_removed_resource_item_is_deleted (test_ingest.IngestTest.test_removed_resource_item_is_deleted) ... ok
 test_tampered_source_is_detected (test_ingest.IngestTest.test_tampered_source_is_detected) ... ok
 test_tutorial_sha256_recorded (test_ingest.IngestTest.test_tutorial_sha256_recorded) ... ok
+test_tutorial_sha_refreshed_when_body_changes (test_ingest.IngestTest.test_tutorial_sha_refreshed_when_body_changes) ... ok
 test_chunk_llms_windows_long_sections (test_lookup.LookupTest.test_chunk_llms_windows_long_sections) ... ok
 test_chunk_markdown_respects_byte_ranges (test_lookup.LookupTest.test_chunk_markdown_respects_byte_ranges) ... ok
 test_chunk_markdown_sections_match_second_level_headings (test_lookup.LookupTest.test_chunk_markdown_sections_match_second_level_headings) ... ok
+test_deleted_skill_file_removes_skill_row (test_lookup.LookupTest.test_deleted_skill_file_removes_skill_row) ... ok
 test_ingest_indexes_corpus_docs_and_chunks (test_lookup.LookupTest.test_ingest_indexes_corpus_docs_and_chunks) ... ok
 test_matrix_route_chinese_keyword (test_lookup.LookupTest.test_matrix_route_chinese_keyword) ... ok
 test_matrix_route_sorts_by_workflow_step (test_lookup.LookupTest.test_matrix_route_sorts_by_workflow_step) ... ok
@@ -48,6 +64,6 @@ test_init_db_is_idempotent (test_schema.SchemaTest.test_init_db_is_idempotent) .
 test_stage_status_enum_rejects_invalid (test_schema.SchemaTest.test_stage_status_enum_rejects_invalid) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 13.794s
+Ran 64 tests in 18.398s
 
 OK

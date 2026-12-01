@@ -21,8 +21,9 @@
    "texture_max": 2048,
    "compression": "draco"
   },
+  "approved_by": "user",
   "created_at": "2026-12-01T19:06:40",
-  "updated_at": "2026-12-01T19:12:06"
+  "updated_at": "2026-12-01T19:58:16"
  },
  "stages": [
   {
@@ -430,5 +431,419 @@
    ]
   }
  ],
- "generated_at": "2026-12-01T19:12:06"
+ "events": [
+  {
+   "id": 1,
+   "kind": "project_new",
+   "detail": {
+    "skip_steps": {
+     "6": "电影扩展不适用"
+    },
+    "budgets": {
+     "tris_main": [
+      5000,
+      50000
+     ],
+     "tris_building": [
+      2000,
+      20000
+     ],
+     "tris_background": [
+      0,
+      500
+     ],
+     "texture_max": 2048,
+     "compression": "draco"
+    }
+   },
+   "created_at": "2026-12-01T19:06:40"
+  },
+  {
+   "id": 2,
+   "kind": "stage_start",
+   "detail": {
+    "stage_id": "drill-step-1",
+    "number": 1
+   },
+   "created_at": "2026-12-01T19:06:40"
+  },
+  {
+   "id": 3,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-1",
+    "item": "面数在预算内（Statistics 确认 tris 数）",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+   },
+   "created_at": "2026-12-01T19:06:55"
+  },
+  {
+   "id": 4,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-1",
+    "item": "UV 无重叠、接缝合理",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:06:56"
+  },
+  {
+   "id": 5,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-1",
+    "item": "物体原点在合理位置（便于旋转/定位）",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+   },
+   "created_at": "2026-12-01T19:06:56"
+  },
+  {
+   "id": 6,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-1",
+    "item": "应用全部变换（Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:06:56"
+  },
+  {
+   "id": 7,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-1",
+    "item": "命名符合「材质名__零件名」约定，无遗留默认名 Cube.001",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+   },
+   "created_at": "2026-12-01T19:06:56"
+  },
+  {
+   "id": 8,
+   "kind": "asset_add",
+   "detail": {
+    "asset_id": 1,
+    "kind": "glb",
+    "rel_path": "studio/projects/drill/exports/drill.glb"
+   },
+   "created_at": "2026-12-01T19:06:56"
+  },
+  {
+   "id": 9,
+   "kind": "asset_version_add",
+   "detail": {
+    "asset_id": 1,
+    "version": 1,
+    "tris": 1,
+    "bytes": 848
+   },
+   "created_at": "2026-12-01T19:07:18"
+  },
+  {
+   "id": 10,
+   "kind": "stage_pass",
+   "detail": {
+    "stage_id": "drill-step-1"
+   },
+   "created_at": "2026-12-01T19:07:18"
+  },
+  {
+   "id": 11,
+   "kind": "stage_start",
+   "detail": {
+    "stage_id": "drill-step-2",
+    "number": 2
+   },
+   "created_at": "2026-12-01T19:11:51"
+  },
+  {
+   "id": 12,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-2",
+    "item": "材质用 Principled BSDF（别的节点树导出 glTF 会丢）",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:11:51"
+  },
+  {
+   "id": 13,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-2",
+    "item": "贴图通道连接正确（BaseColor→Base Color，非 RGB 混到 Roughness）",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:11:51"
+  },
+  {
+   "id": 14,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-2",
+    "item": "导出后在 three.js 编辑器或 gltf.report 里抽查材质是否还原",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+   },
+   "created_at": "2026-12-01T19:11:51"
+  },
+  {
+   "id": 15,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-2",
+    "item": "烘焙贴图：UV 无重叠（工作流 1 的前提）、分辨率 ≤ 2048",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:11:51"
+  },
+  {
+   "id": 16,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-2",
+    "item": "透明材质：alpha 模式在导出面板选 Blend/Mask，Three.js 侧确认 depthWrite 行为",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:11:52"
+  },
+  {
+   "id": 17,
+   "kind": "stage_pass",
+   "detail": {
+    "stage_id": "drill-step-2"
+   },
+   "created_at": "2026-12-01T19:11:52"
+  },
+  {
+   "id": 18,
+   "kind": "stage_start",
+   "detail": {
+    "stage_id": "drill-step-3",
+    "number": 3
+   },
+   "created_at": "2026-12-01T19:11:52"
+  },
+  {
+   "id": 19,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-3",
+    "item": "GLB 体积 < 5MB（单模型场景参考值；city-roam 整城 2.85MB）",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+   },
+   "created_at": "2026-12-01T19:11:52"
+  },
+  {
+   "id": 20,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-3",
+    "item": "Draco/Meshopt 至少启用一个",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:11:53"
+  },
+  {
+   "id": 21,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-3",
+    "item": "在 three.js 编辑器或 gltf.report 目检通过",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:11:53"
+  },
+  {
+   "id": 22,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-3",
+    "item": "贴图 ≤ 2048、2 的幂",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:11:53"
+  },
+  {
+   "id": 23,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-3",
+    "item": "场景图干净：无 Cube.001、无隐藏辅助体",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+   },
+   "created_at": "2026-12-01T19:11:53"
+  },
+  {
+   "id": 24,
+   "kind": "stage_pass",
+   "detail": {
+    "stage_id": "drill-step-3"
+   },
+   "created_at": "2026-12-01T19:11:53"
+  },
+  {
+   "id": 25,
+   "kind": "stage_start",
+   "detail": {
+    "stage_id": "drill-step-4",
+    "number": 4
+   },
+   "created_at": "2026-12-01T19:12:03"
+  },
+  {
+   "id": 26,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-4",
+    "item": "importmap 或打包器引入，无过时全局脚本版 three.min.js",
+    "result": "pass",
+    "evidence": "studio/projects/drill/exports/drill.html"
+   },
+   "created_at": "2026-12-01T19:12:04"
+  },
+  {
+   "id": 27,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-4",
+    "item": "本地服务器运行，控制台 0 报错",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/browser-verify.json"
+   },
+   "created_at": "2026-12-01T19:12:04"
+  },
+  {
+   "id": 28,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-4",
+    "item": "拾取交互工作正常（悬停/点击）",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/browser-verify.json"
+   },
+   "created_at": "2026-12-01T19:12:04"
+  },
+  {
+   "id": 29,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-4",
+    "item": "renderer.info 面板确认 draw call 在预算内",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/browser-verify.json"
+   },
+   "created_at": "2026-12-01T19:12:04"
+  },
+  {
+   "id": 30,
+   "kind": "stage_pass",
+   "detail": {
+    "stage_id": "drill-step-4"
+   },
+   "created_at": "2026-12-01T19:12:04"
+  },
+  {
+   "id": 31,
+   "kind": "stage_start",
+   "detail": {
+    "stage_id": "drill-step-5",
+    "number": 5
+   },
+   "created_at": "2026-12-01T19:12:05"
+  },
+  {
+   "id": 32,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-5",
+    "item": "本地验收：`python -m http.server` 起服，控制台 0 报错（截图留档）",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/browser-verify.json"
+   },
+   "created_at": "2026-12-01T19:12:05"
+  },
+  {
+   "id": 33,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-5",
+    "item": "断网可用：所有依赖本地化（本作品集惯例：libs/three 离线副本）",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/serve.log"
+   },
+   "created_at": "2026-12-01T19:12:05"
+  },
+  {
+   "id": 34,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-5",
+    "item": "性能基线有数字：fps / tris / draw calls / 首屏加载时长",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:12:05"
+  },
+  {
+   "id": 35,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-5",
+    "item": "降级阶梯已接好，弱机有兜底",
+    "result": "skip",
+    "evidence": null
+   },
+   "created_at": "2026-12-01T19:12:05"
+  },
+  {
+   "id": 36,
+   "kind": "accept",
+   "detail": {
+    "stage_id": "drill-step-5",
+    "item": "CI 或脚本化冒烟：加载→渲染→交互三步断言（可参考 city-roam 的离线断言验收法）",
+    "result": "pass",
+    "evidence": "studio/projects/drill/evidence/browser-verify.json"
+   },
+   "created_at": "2026-12-01T19:12:06"
+  },
+  {
+   "id": 37,
+   "kind": "stage_pass",
+   "detail": {
+    "stage_id": "drill-step-5"
+   },
+   "created_at": "2026-12-01T19:12:06"
+  },
+  {
+   "id": 38,
+   "kind": "project_done",
+   "detail": {
+    "approved_by": "user"
+   },
+   "created_at": "2026-12-01T19:12:06"
+  },
+  {
+   "id": 39,
+   "kind": "project_done",
+   "detail": {
+    "approved_by": "user"
+   },
+   "created_at": "2026-12-01T19:58:16"
+  }
+ ],
+ "generated_at": "2026-12-01T19:58:16"
 }
