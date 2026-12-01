@@ -1,0 +1,9 @@
+# Sample LLM Reference
+
+## Renderer
+
+compression of geometry uses meshopt or Draco; renderer prefers WebGL2 and WebGPU.
+
+## Materials
+
+PBR materials map Principled BSDF to MeshStandardMaterial. Use roughness and metalness textures.

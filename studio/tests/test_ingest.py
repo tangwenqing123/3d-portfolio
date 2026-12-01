@@ -30,7 +30,8 @@ EXPECTED_COUNTS = {
     "workflow_steps": 2,
     "workflow_points": 5,
     "matrix_entries": 3,
-    "corpus_docs": 4,
+    # 四源 JSON + 2 篇教程（Task 4 起 ingest 同时登记语料文档）。
+    "corpus_docs": 6,
 }
 
 
@@ -65,7 +66,8 @@ class IngestTest(unittest.TestCase):
 
         self.assertEqual(first["counts"], second["counts"])
         self.assertEqual(second["changed"], [])
-        self.assertEqual(sorted(second["unchanged"]), sorted(SOURCE_PATHS))
+        # Task 4 起 changed/unchanged 还覆盖语料源，四源必须仍在 unchanged 中。
+        self.assertTrue(set(SOURCE_PATHS) <= set(second["unchanged"]))
         self.assertGreaterEqual(second["seconds"], 0.0)
 
     def test_counts_match_fixture(self):
@@ -97,7 +99,7 @@ class IngestTest(unittest.TestCase):
 
     def test_json_sources_registered_with_sha256(self):
         self._ingest()
-        rows = self._rows("SELECT * FROM corpus_docs ORDER BY id")
+        rows = self._rows("SELECT * FROM corpus_docs WHERE kind = 'json' ORDER BY id")
         self.assertEqual(len(rows), 4)
         for row in rows:
             self.assertEqual(row["kind"], "json")

@@ -8,6 +8,7 @@
 
 import hashlib
 import json
+import re
 import sys
 import time
 from datetime import datetime
@@ -17,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import hub
+import lookup
 
 DATA_DIR = "resource-hub/data"
 TUTORIAL_DIR = "resource-hub/content/workflow"
@@ -29,6 +31,7 @@ COUNT_TABLES = (
     "workflow_points",
     "matrix_entries",
     "corpus_docs",
+    "corpus_chunks",
 )
 
 
@@ -182,6 +185,140 @@ def _ingest_matrix(conn, doc: dict) -> None:
         )
 
 
+def _parse_frontmatter(text: str) -> dict:
+    match = re.match(r"---\r?\n(.*?)\r?\n---", text, re.S)
+    if not match:
+        return {}
+    fields = {}
+    for line in match.group(1).splitlines():
+        km = re.match(r"(name|description):\s*(.*)$", line)
+        if km:
+            fields[km.group(1)] = km.group(2).strip().strip('"').strip("'")
+    return fields
+
+
+def _skill_sources(repo_root: Path) -> list[tuple[Path, str]]:
+    """真实技能文件清单：(SKILL.md 绝对路径, 所属技能包 id)。"""
+    sources = []
+    skills_json = repo_root / DATA_DIR / "skills.json"
+    if skills_json.exists():
+        doc = json.loads(skills_json.read_text(encoding="utf-8"))
+        for pack in doc.get("packs", []):
+            external_dir = pack.get("external_dir")
+            if not external_dir:
+                continue
+            base = repo_root / "resource-hub" / external_dir
+            if not base.exists():
+                continue
+            for md in sorted(base.rglob("SKILL.md")):
+                sources.append((md, pack["id"]))
+    local_dir = repo_root / "resource-hub" / "skills"
+    if local_dir.exists():
+        for md in sorted(local_dir.glob("*/SKILL.md")):
+            sources.append((md, "local"))
+    return sources
+
+
+def _sync_real_skills(conn, repo_root: Path) -> None:
+    """从 external/ 与 resource-hub/skills/ 派生真实技能行（矩阵引用需可解析）。"""
+    sources = _skill_sources(repo_root)
+    if any(pack_id == "local" for _, pack_id in sources):
+        conn.execute(
+            "INSERT INTO skill_packs (id, name, subtitle, repo, url, tag)"
+            " VALUES ('local', '本地技能', 'resource-hub/skills 下的工作流入口技能',"
+            " NULL, NULL, '本地')"
+            " ON CONFLICT(id) DO NOTHING"
+        )
+    for md, pack_id in sources:
+        text = md.read_bytes().decode("utf-8", errors="replace")
+        frontmatter = _parse_frontmatter(text)
+        skill_id = md.parent.name
+        rel_path = md.relative_to(repo_root).as_posix()
+        conn.execute(
+            "INSERT INTO skills (id, pack_id, name, title, real_path, installed_path, bytes)"
+            " VALUES (?, ?, ?, ?, ?, NULL, ?)"
+            " ON CONFLICT(id) DO UPDATE SET pack_id=excluded.pack_id,"
+            " real_path=excluded.real_path, bytes=excluded.bytes,"
+            " name=COALESCE(skills.name, excluded.name),"
+            " title=COALESCE(skills.title, excluded.title)",
+            (
+                skill_id,
+                pack_id,
+                frontmatter.get("name") or skill_id,
+                frontmatter.get("description"),
+                rel_path,
+                md.stat().st_size,
+            ),
+        )
+
+
+def _discover_corpus(repo_root: Path) -> list[tuple[str, str, object]]:
+    """语料文档清单：(相对路径, kind, 分块函数)。kind 口径 = external 33 篇 + llms + 6 教程。"""
+    docs = []
+    for md, pack_id in _skill_sources(repo_root):
+        if pack_id == "local":
+            continue
+        docs.append((md.relative_to(repo_root).as_posix(), "skill_md", lookup.chunk_markdown))
+    llms = repo_root / "resource-hub" / "external" / "threejs" / "llms-full.txt"
+    if llms.exists():
+        docs.append((llms.relative_to(repo_root).as_posix(), "llms_txt", lookup.chunk_llms))
+    tutorial_dir = repo_root / TUTORIAL_DIR
+    if tutorial_dir.exists():
+        for md in sorted(tutorial_dir.glob("*.md")):
+            docs.append((md.relative_to(repo_root).as_posix(), "tutorial", lookup.chunk_markdown))
+    return docs
+
+
+def _sync_corpus(conn, repo_root: Path, result: dict) -> None:
+    """按 sha256 增量重建语料块；有变更（或 FTS 与块数不符）时全量重建 trigram 索引。"""
+    any_changed = False
+    for source_path, kind, chunker in _discover_corpus(repo_root):
+        path = repo_root / source_path
+        digest = _sha256(path)
+        row = conn.execute("SELECT sha256 FROM corpus_docs WHERE id = ?", (source_path,)).fetchone()
+        if row is not None and row["sha256"] == digest:
+            result["unchanged"].append(source_path)
+            continue
+
+        text = path.read_bytes().decode("utf-8")
+        chunks = chunker(text)
+        # 先 upsert 文档行（corpus_chunks.doc_id 外键依赖），再重建块。
+        conn.execute(
+            "INSERT INTO corpus_docs (id, kind, source_path, sha256, bytes, mtime)"
+            " VALUES (?, ?, ?, ?, ?, ?)"
+            " ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,"
+            " source_path=excluded.source_path, sha256=excluded.sha256,"
+            " bytes=excluded.bytes, mtime=excluded.mtime",
+            (source_path, kind, source_path, digest, path.stat().st_size, _mtime(path)),
+        )
+        conn.execute("DELETE FROM corpus_chunks WHERE doc_id = ?", (source_path,))
+        for ord_, chunk in enumerate(chunks):
+            conn.execute(
+                "INSERT INTO corpus_chunks"
+                " (doc_id, section, ord, content, byte_start, byte_end)"
+                " VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    source_path,
+                    chunk["section"],
+                    ord_,
+                    chunk["content"],
+                    chunk["byte_start"],
+                    chunk["byte_end"],
+                ),
+            )
+        result["changed"].append(source_path)
+        any_changed = True
+
+    fts_rows = conn.execute("SELECT COUNT(*) FROM corpus_fts").fetchone()[0]
+    chunk_rows = conn.execute("SELECT COUNT(*) FROM corpus_chunks").fetchone()[0]
+    if any_changed or fts_rows != chunk_rows:
+        conn.execute("DELETE FROM corpus_fts")
+        conn.execute(
+            "INSERT INTO corpus_fts (rowid, content, section)"
+            " SELECT id, content, section FROM corpus_chunks"
+        )
+
+
 def _sync_source(conn, repo_root: Path, source_path: str, ingest_fn, result: dict) -> None:
     path = repo_root / source_path
     digest = _sha256(path)
@@ -204,7 +341,7 @@ def _sync_source(conn, repo_root: Path, source_path: str, ingest_fn, result: dic
 
 
 def ingest_all(repo_root: Path, db_path: Path) -> dict:
-    """把 resource-hub 四源 JSON 幂等重建进静态层，返回变更报告与实测计数。"""
+    """把 resource-hub 静态层（四源 JSON + 语料）幂等重建，返回变更报告与实测计数。"""
     started = time.perf_counter()
     repo_root = Path(repo_root)
     result = {"counts": {}, "changed": [], "unchanged": [], "seconds": 0.0}
@@ -221,6 +358,8 @@ def ingest_all(repo_root: Path, db_path: Path) -> dict:
         with conn:
             for source_path, ingest_fn in sources:
                 _sync_source(conn, repo_root, source_path, ingest_fn, result)
+            _sync_real_skills(conn, repo_root)
+            _sync_corpus(conn, repo_root, result)
             for table in COUNT_TABLES:
                 result["counts"][table] = conn.execute(
                     f"SELECT COUNT(*) FROM {table}"
