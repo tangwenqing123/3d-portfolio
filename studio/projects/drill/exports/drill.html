@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Drill Viewer — 单三角 GLB 端到端演练</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; color: #dbe7f3;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  #hud { position: fixed; left: 12px; top: 12px; padding: 8px 12px; border-radius: 6px;
+    background: #101a26cc; font-size: 12px; line-height: 1.6; pointer-events: none; }
+  #card { position: fixed; right: 12px; bottom: 12px; max-width: 300px; padding: 10px 14px;
+    border-radius: 8px; background: #101a26dd; font-size: 12px; line-height: 1.7; }
+  #card.hidden { display: none; }
+  canvas { display: block; }
+</style>
+<script>
+  // 模块加载/执行错误早于 module 脚本，先在 head 捕获，供自动验收读取。
+  window.__earlyErrors = [];
+  window.addEventListener('error', event => {
+    window.__earlyErrors.push(`${event.message} @ ${event.filename}:${event.lineno}`);
+  });
+  window.addEventListener('unhandledrejection', event => {
+    window.__earlyErrors.push(`rejection: ${String(event.reason)}`);
+  });
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="hud">loading…</div>
+<div id="card" class="hidden"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+// 供自动验收读取的状态（浏览器侧可 evaluate window.__drill）。
+const state = {
+  loaded: false,
+  tris: 0,
+  drawCalls: 0,
+  fps: 0,
+  hover: false,
+  errors: [...window.__earlyErrors],
+  consoleErrors: [],
+};
+window.__drill = state;
+
+const pushError = (kind, message) => state.errors.push(`${kind}: ${message}`);
+window.addEventListener('error', event => pushError('error', event.message));
+window.addEventListener('unhandledrejection', event => pushError('rejection', String(event.reason)));
+const consoleErrorOriginal = console.error.bind(console);
+console.error = (...args) => {
+  state.consoleErrors.push(args.map(String).join(' '));
+  consoleErrorOriginal(...args);
+};
+
+const hud = document.getElementById('hud');
+const card = document.getElementById('card');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f14);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(2.6, 2.2, 3.4);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.set(0, 0, 0);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 1.2));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+keyLight.position.set(3, 4, 5);
+scene.add(keyLight);
+
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2(9, 9);
+let hovered = null;
+let model = null;
+
+function countTris(root) {
+  let total = 0;
+  root.traverse(object => {
+    if (!object.isMesh) return;
+    total += object.geometry.index
+      ? object.geometry.index.count / 3
+      : object.geometry.attributes.position.count / 3;
+  });
+  return Math.round(total);
+}
+
+new GLTFLoader().load(
+  './drill.glb',
+  gltf => {
+    model = gltf.scene;
+    model.traverse(object => {
+      if (object.isMesh) {
+        object.material = object.material.clone();
+        object.material.emissive = new THREE.Color(0x000000);
+      }
+    });
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    model.position.sub(center);
+    scene.add(model);
+    state.model = { node: model.children[0]?.name ?? null, tris: countTris(model) };
+    state.loaded = true;
+    renderFrame();
+  },
+  undefined,
+  error => {
+    state.loadError = String(error);
+    pushError('load', String(error));
+  },
+);
+
+renderer.domElement.addEventListener('pointermove', event => {
+  pointer.x = (event.clientX / innerWidth) * 2 - 1;
+  pointer.y = -(event.clientY / innerHeight) * 2 + 1;
+});
+
+renderer.domElement.addEventListener('click', () => {
+  if (!hovered) return;
+  card.classList.remove('hidden');
+  card.innerHTML =
+    `<strong>${hovered.name}</strong><br>` +
+    `tris: ${state.tris}<br>` +
+    `material: ${hovered.material.name}<br>` +
+    `draw calls: ${state.drawCalls}`;
+});
+
+let frames = 0;
+let fpsWindowStart = performance.now();
+
+function renderFrame() {
+  controls.update();
+
+  if (model) {
+    raycaster.setFromCamera(pointer, camera);
+    const hit = raycaster.intersectObject(model, true)[0]?.object ?? null;
+    if (hit !== hovered) {
+      if (hovered) hovered.material.emissive.setHex(0x000000);
+      hovered = hit;
+      if (hovered) hovered.material.emissive.setHex(0x224466);
+      state.hover = Boolean(hovered);
+      document.body.style.cursor = hovered ? 'pointer' : '';
+    }
+  }
+
+  renderer.render(scene, camera);
+  state.tris = renderer.info.render.triangles;
+  state.drawCalls = renderer.info.render.calls;
+  state.hovered = hovered?.name ?? null;
+
+  frames += 1;
+  const now = performance.now();
+  if (now - fpsWindowStart >= 1000) {
+    state.fps = Math.round((frames * 1000) / (now - fpsWindowStart));
+    frames = 0;
+    fpsWindowStart = now;
+  }
+
+  hud.textContent =
+    `tris=${state.tris} · drawCalls=${state.drawCalls} · fps=${state.fps} · hover=${state.hover}`;
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  renderFrame();
+}
+
+window.__drill.renderFrame = renderFrame;
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

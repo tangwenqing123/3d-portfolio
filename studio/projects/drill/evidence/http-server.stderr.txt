@@ -1,0 +1,16 @@
+::ffff:127.0.0.1 - - [01/Dec/2026 19:26:58] "GET /drill.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:26:58] "GET /drill.glb HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:26:58] "GET /vendor/three.module.min.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:26:58] "GET /vendor/three.core.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:26:58] "GET /vendor/addons/controls/OrbitControls.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:26:58] "GET /vendor/addons/loaders/GLTFLoader.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:26:58] "GET /vendor/addons/utils/BufferGeometryUtils.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:26:58] "GET /vendor/addons/utils/SkeletonUtils.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:27:15] "GET /drill.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:27:15] "GET /vendor/addons/loaders/GLTFLoader.js HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:27:15] "GET /vendor/addons/controls/OrbitControls.js HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:27:15] "GET /vendor/three.module.min.js HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:27:15] "GET /vendor/addons/utils/BufferGeometryUtils.js HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:27:15] "GET /vendor/addons/utils/SkeletonUtils.js HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:27:15] "GET /vendor/three.core.js HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [01/Dec/2026 19:27:15] "GET /drill.glb HTTP/1.1" 304 -

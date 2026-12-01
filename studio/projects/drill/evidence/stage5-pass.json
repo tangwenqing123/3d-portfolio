@@ -1,0 +1,32 @@
+{
+  "stage_id": "drill-step-5",
+  "status": "passed",
+  "passed_at": "2026-12-01T19:12:06",
+  "items": [
+    {
+      "item": "本地验收：`python -m http.server` 起服，控制台 0 报错（截图留档）",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/browser-verify.json"
+    },
+    {
+      "item": "断网可用：所有依赖本地化（本作品集惯例：libs/three 离线副本）",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/serve.log"
+    },
+    {
+      "item": "性能基线有数字：fps / tris / draw calls / 首屏加载时长",
+      "result": "skip",
+      "evidence": null
+    },
+    {
+      "item": "降级阶梯已接好，弱机有兜底",
+      "result": "skip",
+      "evidence": null
+    },
+    {
+      "item": "CI 或脚本化冒烟：加载→渲染→交互三步断言（可参考 city-roam 的离线断言验收法）",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/browser-verify.json"
+    }
+  ]
+}

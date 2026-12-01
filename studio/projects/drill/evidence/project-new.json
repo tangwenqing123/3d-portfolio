@@ -1,0 +1,23 @@
+{
+  "id": "drill",
+  "name": "drill",
+  "title": "单三角 GLB 端到端演练",
+  "status": "planning",
+  "budgets": {
+    "tris_main": [
+      5000,
+      50000
+    ],
+    "tris_building": [
+      2000,
+      20000
+    ],
+    "tris_background": [
+      0,
+      500
+    ],
+    "texture_max": 2048,
+    "compression": "draco"
+  },
+  "stages": 5
+}

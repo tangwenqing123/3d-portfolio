@@ -211,7 +211,17 @@ def _dispatch(conn, args, repo_root: Path):
     raise ValueError(f"未知命令: {args.command}")
 
 
+def _utf8_stream(stream) -> None:
+    """-I 隔离模式忽略 PYTHONIOENCODING；强制重定向流按 UTF-8 输出 JSON。"""
+    try:
+        stream.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_stream(sys.stdout)
+    _utf8_stream(sys.stderr)
     argv = list(sys.argv[1:] if argv is None else argv)
     try:
         args = _build_parser().parse_args(argv)

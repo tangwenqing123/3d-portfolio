@@ -1,0 +1,90 @@
+{
+  "id": "drill",
+  "name": "drill",
+  "title": "单三角 GLB 端到端演练",
+  "status": "done",
+  "budgets": {
+    "tris_main": [
+      5000,
+      50000
+    ],
+    "tris_building": [
+      2000,
+      20000
+    ],
+    "tris_background": [
+      0,
+      500
+    ],
+    "texture_max": 2048,
+    "compression": "draco"
+  },
+  "stages": [
+    {
+      "id": "drill-step-1",
+      "number": 1,
+      "step_id": "step-1-modeling",
+      "status": "passed",
+      "acceptance": {
+        "pass": 3,
+        "fail": 0,
+        "skip": 2
+      },
+      "tasks": 0
+    },
+    {
+      "id": "drill-step-2",
+      "number": 2,
+      "step_id": "step-2-pbr",
+      "status": "passed",
+      "acceptance": {
+        "pass": 1,
+        "fail": 0,
+        "skip": 4
+      },
+      "tasks": 0
+    },
+    {
+      "id": "drill-step-3",
+      "number": 3,
+      "step_id": "step-3-export",
+      "status": "passed",
+      "acceptance": {
+        "pass": 2,
+        "fail": 0,
+        "skip": 3
+      },
+      "tasks": 0
+    },
+    {
+      "id": "drill-step-4",
+      "number": 4,
+      "step_id": "step-4-scene",
+      "status": "passed",
+      "acceptance": {
+        "pass": 4,
+        "fail": 0,
+        "skip": 0
+      },
+      "tasks": 0
+    },
+    {
+      "id": "drill-step-5",
+      "number": 5,
+      "step_id": "step-5-deploy",
+      "status": "passed",
+      "acceptance": {
+        "pass": 3,
+        "fail": 0,
+        "skip": 2
+      },
+      "tasks": 0
+    }
+  ],
+  "decisions": 1,
+  "acceptance": {
+    "pass": 13,
+    "fail": 0,
+    "skip": 11
+  }
+}

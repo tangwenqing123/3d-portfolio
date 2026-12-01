@@ -1,0 +1,9 @@
+{
+  "id": 1,
+  "asset_id": 1,
+  "version": 1,
+  "rel_path": "studio/projects/drill/exports/drill.glb",
+  "bytes": 848,
+  "tris": 1,
+  "budget_slot": "tris_background"
+}

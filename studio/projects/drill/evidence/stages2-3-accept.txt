@@ -1,0 +1,80 @@
+{
+  "id": 6,
+  "stage_id": "drill-step-2",
+  "item": "材质用 Principled BSDF（别的节点树导出 glTF 会丢）",
+  "result": "skip",
+  "evidence": null,
+  "detail": "程序化 GLB 直接写 glTF PBR，无 Blender 节点树"
+}
+{
+  "id": 7,
+  "stage_id": "drill-step-2",
+  "item": "贴图通道连接正确（BaseColor→Base Color，非 RGB 混到 Roughness）",
+  "result": "skip",
+  "evidence": null,
+  "detail": "无贴图"
+}
+{
+  "id": 8,
+  "stage_id": "drill-step-2",
+  "item": "导出后在 three.js 编辑器或 gltf.report 里抽查材质是否还原",
+  "result": "pass",
+  "evidence": "studio/projects/drill/evidence/triangle_glb.json",
+  "detail": null
+}
+{
+  "id": 9,
+  "stage_id": "drill-step-2",
+  "item": "烘焙贴图：UV 无重叠（工作流 1 的前提）、分辨率 ≤ 2048",
+  "result": "skip",
+  "evidence": null,
+  "detail": "无烘焙贴图"
+}
+{
+  "id": 10,
+  "stage_id": "drill-step-2",
+  "item": "透明材质：alpha 模式在导出面板选 Blend/Mask，Three.js 侧确认 depthWrite 行为",
+  "result": "skip",
+  "evidence": null,
+  "detail": "不透明材质，无 alpha 通道"
+}
+{
+  "id": 11,
+  "stage_id": "drill-step-3",
+  "item": "GLB 体积 < 5MB（单模型场景参考值；city-roam 整城 2.85MB）",
+  "result": "pass",
+  "evidence": "studio/projects/drill/evidence/triangle_glb.json",
+  "detail": null
+}
+{
+  "id": 12,
+  "stage_id": "drill-step-3",
+  "item": "Draco/Meshopt 至少启用一个",
+  "result": "skip",
+  "evidence": null,
+  "detail": "单三角 848B，压缩收益为负；预算 compression=draco 仅作项目口径"
+}
+{
+  "id": 13,
+  "stage_id": "drill-step-3",
+  "item": "在 three.js 编辑器或 gltf.report 目检通过",
+  "result": "skip",
+  "evidence": null,
+  "detail": "离线环境无 gltf.report/编辑器；以结构自检 + 本地 viewer 截图替代（见 evidence/triangle_glb.json、viewer.png）"
+}
+{
+  "id": 14,
+  "stage_id": "drill-step-3",
+  "item": "贴图 ≤ 2048、2 的幂",
+  "result": "skip",
+  "evidence": null,
+  "detail": "无贴图"
+}
+{
+  "id": 15,
+  "stage_id": "drill-step-3",
+  "item": "场景图干净：无 Cube.001、无隐藏辅助体",
+  "result": "pass",
+  "evidence": "studio/projects/drill/evidence/triangle_glb.json",
+  "detail": null
+}

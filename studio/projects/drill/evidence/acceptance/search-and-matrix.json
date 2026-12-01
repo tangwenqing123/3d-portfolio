@@ -1,0 +1,28 @@
+{
+  "search": {
+    "材质": {
+      "corpus_hits": 8,
+      "has_source_path": true,
+      "first_source": "resource-hub/content/workflow/01-blender-modeling.md",
+      "sections": [
+        "corpus",
+        "resources",
+        "skills",
+        "matrix"
+      ]
+    },
+    "draco": {
+      "corpus_hits": 8,
+      "has_source_path": true,
+      "first_source": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "sections": [
+        "corpus",
+        "resources",
+        "skills",
+        "matrix"
+      ]
+    }
+  },
+  "validate_matrix": [],
+  "validate_ok": true
+}

@@ -1,0 +1,12 @@
+{
+  "demo": "stage pass 在未验收时被拒",
+  "exit_code": 2,
+  "error": "阶段不能通过：未验收: 面数在预算内（Statistics 确认 tris 数）；未验收: UV 无重叠、接缝合理；未验收: 物体原点在合理位置（便于旋转/定位）；未验收: 应用全部变换（Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异；未验收: 命名符合「材质名__零件名」约定，无遗留默认名 Cube.001",
+  "error_file": "studio/projects/drill/evidence/stage1-reject.json",
+  "unit_tests": [
+    "test_fail_blocks_stage_pass_and_lists_item",
+    "test_pass_with_missing_evidence_rejected",
+    "test_skip_without_reason_rejected"
+  ],
+  "manifest": "studio/projects/drill/manifest.json"
+}

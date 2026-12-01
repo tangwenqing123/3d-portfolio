@@ -48,7 +48,7 @@ setInterval(() => {
 
 检测手段：首帧渲染耗时 > 33ms 即降一档；或按 `navigator.hardwareConcurrency` / `deviceMemory` 预判。
 
-## 部署清单
+## 检查清单
 
 - [ ] 本地验收：`python -m http.server` 起服，控制台 0 报错（截图留档）
 - [ ] 断网可用：所有依赖本地化（本作品集惯例：libs/three 离线副本）

@@ -1,0 +1,27 @@
+{
+  "stage_id": "drill-step-4",
+  "status": "passed",
+  "passed_at": "2026-12-01T19:12:04",
+  "items": [
+    {
+      "item": "importmap 或打包器引入，无过时全局脚本版 three.min.js",
+      "result": "pass",
+      "evidence": "studio/projects/drill/exports/drill.html"
+    },
+    {
+      "item": "本地服务器运行，控制台 0 报错",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/browser-verify.json"
+    },
+    {
+      "item": "拾取交互工作正常（悬停/点击）",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/browser-verify.json"
+    },
+    {
+      "item": "renderer.info 面板确认 draw call 在预算内",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/browser-verify.json"
+    }
+  ]
+}

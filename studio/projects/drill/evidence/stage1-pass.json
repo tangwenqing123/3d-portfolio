@@ -1,0 +1,32 @@
+{
+  "stage_id": "drill-step-1",
+  "status": "passed",
+  "passed_at": "2026-12-01T19:07:18",
+  "items": [
+    {
+      "item": "面数在预算内（Statistics 确认 tris 数）",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+    },
+    {
+      "item": "UV 无重叠、接缝合理",
+      "result": "skip",
+      "evidence": null
+    },
+    {
+      "item": "物体原点在合理位置（便于旋转/定位）",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+    },
+    {
+      "item": "应用全部变换（Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异",
+      "result": "skip",
+      "evidence": null
+    },
+    {
+      "item": "命名符合「材质名__零件名」约定，无遗留默认名 Cube.001",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+    }
+  ]
+}

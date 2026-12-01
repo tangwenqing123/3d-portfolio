@@ -9,6 +9,8 @@ description: Orchestrator for producing Web 3D content via the local resource hu
 
 ## 第 1 步 · 检索（查矩阵，不靠记忆）
 
+**先查 studio 库（推荐）**：`python -I studio/cli.py search "<关键词>"` 与 `matrix "<需求>"`；命中自带 `skill` / `workflow_step` / `sources`，并可用 `project new` / `stage start|pass` / `accept` 把决策与验收落库（详见 `studio/README.md`）。库不可用时再走下面的文件检索。
+
 打开调度矩阵 `resource-hub/data/matrix.json`（或 `web/data.json` 的 `web3d_matrix` 字段），
 按需求关键词匹配 `keywords` 得到：`skill`（要用的技能）、`workflow_step`（对应教程）、`sources`（语料落点）。
 一条需求命中多个条目时，全部列出并按管线顺序排（建模 1 → 材质 2 → 导出 3 → 场景 4 → 部署 5）。

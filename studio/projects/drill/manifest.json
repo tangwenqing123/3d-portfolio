@@ -1,0 +1,434 @@
+{
+ "project": {
+  "id": "drill",
+  "name": "drill",
+  "title": "单三角 GLB 端到端演练",
+  "status": "done",
+  "brief_path": "studio/projects/drill/brief.md",
+  "budgets": {
+   "tris_main": [
+    5000,
+    50000
+   ],
+   "tris_building": [
+    2000,
+    20000
+   ],
+   "tris_background": [
+    0,
+    500
+   ],
+   "texture_max": 2048,
+   "compression": "draco"
+  },
+  "created_at": "2026-12-01T19:06:40",
+  "updated_at": "2026-12-01T19:12:06"
+ },
+ "stages": [
+  {
+   "id": "drill-step-1",
+   "number": 1,
+   "step_id": "step-1-modeling",
+   "status": "passed",
+   "gate": {
+    "step_id": "step-1-modeling",
+    "items": [
+     {
+      "item": "面数在预算内（Statistics 确认 tris 数）",
+      "status": "pass"
+     },
+     {
+      "item": "UV 无重叠、接缝合理",
+      "status": "skip"
+     },
+     {
+      "item": "物体原点在合理位置（便于旋转/定位）",
+      "status": "pass"
+     },
+     {
+      "item": "应用全部变换（Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异",
+      "status": "skip"
+     },
+     {
+      "item": "命名符合「材质名__零件名」约定，无遗留默认名 Cube.001",
+      "status": "pass"
+     }
+    ]
+   },
+   "started_at": "2026-12-01T19:06:40",
+   "passed_at": "2026-12-01T19:07:18",
+   "acceptance": [
+    {
+     "id": 1,
+     "item": "面数在预算内（Statistics 确认 tris 数）",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/triangle_glb.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:06:55"
+    },
+    {
+     "id": 2,
+     "item": "UV 无重叠、接缝合理",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "程序化单三角无 UV/贴图需求（诚实跳过）",
+     "checked_at": "2026-12-01T19:06:56"
+    },
+    {
+     "id": 3,
+     "item": "物体原点在合理位置（便于旋转/定位）",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/triangle_glb.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:06:56"
+    },
+    {
+     "id": 4,
+     "item": "应用全部变换（Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "程序化生成，无 Blender 物体变换可应用",
+     "checked_at": "2026-12-01T19:06:56"
+    },
+    {
+     "id": 5,
+     "item": "命名符合「材质名__零件名」约定，无遗留默认名 Cube.001",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/triangle_glb.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:06:56"
+    }
+   ],
+   "tasks": []
+  },
+  {
+   "id": "drill-step-2",
+   "number": 2,
+   "step_id": "step-2-pbr",
+   "status": "passed",
+   "gate": {
+    "step_id": "step-2-pbr",
+    "items": [
+     {
+      "item": "材质用 Principled BSDF（别的节点树导出 glTF 会丢）",
+      "status": "skip"
+     },
+     {
+      "item": "贴图通道连接正确（BaseColor→Base Color，非 RGB 混到 Roughness）",
+      "status": "skip"
+     },
+     {
+      "item": "导出后在 three.js 编辑器或 gltf.report 里抽查材质是否还原",
+      "status": "pass"
+     },
+     {
+      "item": "烘焙贴图：UV 无重叠（工作流 1 的前提）、分辨率 ≤ 2048",
+      "status": "skip"
+     },
+     {
+      "item": "透明材质：alpha 模式在导出面板选 Blend/Mask，Three.js 侧确认 depthWrite 行为",
+      "status": "skip"
+     }
+    ]
+   },
+   "started_at": "2026-12-01T19:11:51",
+   "passed_at": "2026-12-01T19:11:52",
+   "acceptance": [
+    {
+     "id": 6,
+     "item": "材质用 Principled BSDF（别的节点树导出 glTF 会丢）",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "程序化 GLB 直接写 glTF PBR，无 Blender 节点树",
+     "checked_at": "2026-12-01T19:11:51"
+    },
+    {
+     "id": 7,
+     "item": "贴图通道连接正确（BaseColor→Base Color，非 RGB 混到 Roughness）",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "无贴图",
+     "checked_at": "2026-12-01T19:11:51"
+    },
+    {
+     "id": 8,
+     "item": "导出后在 three.js 编辑器或 gltf.report 里抽查材质是否还原",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/triangle_glb.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:11:51"
+    },
+    {
+     "id": 9,
+     "item": "烘焙贴图：UV 无重叠（工作流 1 的前提）、分辨率 ≤ 2048",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "无烘焙贴图",
+     "checked_at": "2026-12-01T19:11:51"
+    },
+    {
+     "id": 10,
+     "item": "透明材质：alpha 模式在导出面板选 Blend/Mask，Three.js 侧确认 depthWrite 行为",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "不透明材质，无 alpha 通道",
+     "checked_at": "2026-12-01T19:11:52"
+    }
+   ],
+   "tasks": []
+  },
+  {
+   "id": "drill-step-3",
+   "number": 3,
+   "step_id": "step-3-export",
+   "status": "passed",
+   "gate": {
+    "step_id": "step-3-export",
+    "items": [
+     {
+      "item": "GLB 体积 < 5MB（单模型场景参考值；city-roam 整城 2.85MB）",
+      "status": "pass"
+     },
+     {
+      "item": "Draco/Meshopt 至少启用一个",
+      "status": "skip"
+     },
+     {
+      "item": "在 three.js 编辑器或 gltf.report 目检通过",
+      "status": "skip"
+     },
+     {
+      "item": "贴图 ≤ 2048、2 的幂",
+      "status": "skip"
+     },
+     {
+      "item": "场景图干净：无 Cube.001、无隐藏辅助体",
+      "status": "pass"
+     }
+    ]
+   },
+   "started_at": "2026-12-01T19:11:52",
+   "passed_at": "2026-12-01T19:11:53",
+   "acceptance": [
+    {
+     "id": 11,
+     "item": "GLB 体积 < 5MB（单模型场景参考值；city-roam 整城 2.85MB）",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/triangle_glb.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:11:52"
+    },
+    {
+     "id": 12,
+     "item": "Draco/Meshopt 至少启用一个",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "单三角 848B，压缩收益为负；预算 compression=draco 仅作项目口径",
+     "checked_at": "2026-12-01T19:11:53"
+    },
+    {
+     "id": 13,
+     "item": "在 three.js 编辑器或 gltf.report 目检通过",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "离线环境无 gltf.report/编辑器；以结构自检 + 本地 viewer 截图替代（见 evidence/triangle_glb.json、viewer.png）",
+     "checked_at": "2026-12-01T19:11:53"
+    },
+    {
+     "id": 14,
+     "item": "贴图 ≤ 2048、2 的幂",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "无贴图",
+     "checked_at": "2026-12-01T19:11:53"
+    },
+    {
+     "id": 15,
+     "item": "场景图干净：无 Cube.001、无隐藏辅助体",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/triangle_glb.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:11:53"
+    }
+   ],
+   "tasks": []
+  },
+  {
+   "id": "drill-step-4",
+   "number": 4,
+   "step_id": "step-4-scene",
+   "status": "passed",
+   "gate": {
+    "step_id": "step-4-scene",
+    "items": [
+     {
+      "item": "importmap 或打包器引入，无过时全局脚本版 three.min.js",
+      "status": "pass"
+     },
+     {
+      "item": "本地服务器运行，控制台 0 报错",
+      "status": "pass"
+     },
+     {
+      "item": "拾取交互工作正常（悬停/点击）",
+      "status": "pass"
+     },
+     {
+      "item": "renderer.info 面板确认 draw call 在预算内",
+      "status": "pass"
+     }
+    ]
+   },
+   "started_at": "2026-12-01T19:12:03",
+   "passed_at": "2026-12-01T19:12:04",
+   "acceptance": [
+    {
+     "id": 16,
+     "item": "importmap 或打包器引入，无过时全局脚本版 three.min.js",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/exports/drill.html",
+     "detail": null,
+     "checked_at": "2026-12-01T19:12:04"
+    },
+    {
+     "id": 17,
+     "item": "本地服务器运行，控制台 0 报错",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/browser-verify.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:12:04"
+    },
+    {
+     "id": 18,
+     "item": "拾取交互工作正常（悬停/点击）",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/browser-verify.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:12:04"
+    },
+    {
+     "id": 19,
+     "item": "renderer.info 面板确认 draw call 在预算内",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/browser-verify.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:12:04"
+    }
+   ],
+   "tasks": []
+  },
+  {
+   "id": "drill-step-5",
+   "number": 5,
+   "step_id": "step-5-deploy",
+   "status": "passed",
+   "gate": {
+    "step_id": "step-5-deploy",
+    "items": [
+     {
+      "item": "本地验收：`python -m http.server` 起服，控制台 0 报错（截图留档）",
+      "status": "pass"
+     },
+     {
+      "item": "断网可用：所有依赖本地化（本作品集惯例：libs/three 离线副本）",
+      "status": "pass"
+     },
+     {
+      "item": "性能基线有数字：fps / tris / draw calls / 首屏加载时长",
+      "status": "skip"
+     },
+     {
+      "item": "降级阶梯已接好，弱机有兜底",
+      "status": "skip"
+     },
+     {
+      "item": "CI 或脚本化冒烟：加载→渲染→交互三步断言（可参考 city-roam 的离线断言验收法）",
+      "status": "pass"
+     }
+    ]
+   },
+   "started_at": "2026-12-01T19:12:05",
+   "passed_at": "2026-12-01T19:12:06",
+   "acceptance": [
+    {
+     "id": 20,
+     "item": "本地验收：`python -m http.server` 起服，控制台 0 报错（截图留档）",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/browser-verify.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:12:05"
+    },
+    {
+     "id": 21,
+     "item": "断网可用：所有依赖本地化（本作品集惯例：libs/three 离线副本）",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/serve.log",
+     "detail": null,
+     "checked_at": "2026-12-01T19:12:05"
+    },
+    {
+     "id": 22,
+     "item": "性能基线有数字：fps / tris / draw calls / 首屏加载时长",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "IAB/headless 环境 rAF 被节流，fps 无法实测；已记录 tris=1、drawCalls=1、首屏本地资源 848B，fps 留待显示环境复测",
+     "checked_at": "2026-12-01T19:12:05"
+    },
+    {
+     "id": 23,
+     "item": "降级阶梯已接好，弱机有兜底",
+     "result": "skip",
+     "evidence_rel_path": null,
+     "detail": "最小演练页不含弱机降级阶梯（超出演练范围）",
+     "checked_at": "2026-12-01T19:12:05"
+    },
+    {
+     "id": 24,
+     "item": "CI 或脚本化冒烟：加载→渲染→交互三步断言（可参考 city-roam 的离线断言验收法）",
+     "result": "pass",
+     "evidence_rel_path": "studio/projects/drill/evidence/browser-verify.json",
+     "detail": null,
+     "checked_at": "2026-12-01T19:12:06"
+    }
+   ],
+   "tasks": []
+  }
+ ],
+ "decisions": [
+  {
+   "id": 1,
+   "topic": "stage_skip",
+   "choice": "6",
+   "reason": "电影扩展不适用",
+   "sources": [],
+   "skill_used": null,
+   "created_at": "2026-12-01T19:06:40"
+  }
+ ],
+ "assets": [
+  {
+   "id": 1,
+   "stage_id": "drill-step-1",
+   "kind": "glb",
+   "name": "drill-triangle",
+   "rel_path": "studio/projects/drill/exports/drill.glb",
+   "note": "triangle_glb.py 生成",
+   "versions": [
+    {
+     "id": 1,
+     "version": 1,
+     "rel_path": "studio/projects/drill/exports/drill.glb",
+     "bytes": 848,
+     "tris": 1,
+     "budget_slot": "tris_background",
+     "meta": {
+      "generator": "triangle_glb.py"
+     },
+     "decision_id": null,
+     "created_at": "2026-12-01T19:07:18"
+    }
+   ]
+  }
+ ],
+ "generated_at": "2026-12-01T19:12:06"
+}

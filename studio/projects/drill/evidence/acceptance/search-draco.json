@@ -1,0 +1,107 @@
+{
+  "corpus": [
+    {
+      "chunk_id": 16,
+      "doc_id": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "section": "Quick Start",
+      "snippet": "mize model.glb model.opt.glb --compress draco --texture-compress webp --texture-size 2048 npx @gltf-transform/cli inspect model.opt.glb ``` Draco output needs a DRACOLoader attache",
+      "source_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    },
+    {
+      "chunk_id": 17,
+      "doc_id": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "section": "Inspect and Validate",
+      "snippet": "Required` is the runtime contract: `KHR_draco_mesh_compression`, `EXT_meshopt_compression` and `KHR_texture_basisu` each map to a piece of loader wiring below, while `KHR_mesh_quan",
+      "source_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    },
+    {
+      "chunk_id": 18,
+      "doc_id": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "section": "The optimize Command",
+      "snippet": "— `inspect` first, then tune: ```bash # draco geometry + webp textures, capped at 2048px npx @gltf-transform/cli optimize model.glb model.opt.glb --compress draco --texture-compres",
+      "source_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    },
+    {
+      "chunk_id": 19,
+      "doc_id": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "section": "Geometry Compression",
+      "snippet": " — pick per model, not per project: - **Draco** (`--compress draco`, `draco` command): compresses triangle-mesh geometry only — animation, morph targets, textures, points and lines",
+      "source_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    },
+    {
+      "chunk_id": 21,
+      "doc_id": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "section": "Scene Optimization Commands",
+      "snippet": "es the primitive (points are skipped). `draco` welds by itself; `simplify` welds only unindexed primitives and `meshopt` none, and meshopt's reorder step skips unindexed primitives",
+      "source_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    },
+    {
+      "chunk_id": 22,
+      "doc_id": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "section": "Loader Setup for Each Output",
+      "snippet": "e choice decides the loader wiring. The Draco decoder and the Basis transcoder load from the three package by default — call `setDecoderPath` or `setTranscoderPath` only when you h",
+      "source_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    },
+    {
+      "chunk_id": 23,
+      "doc_id": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "section": "Scripted Pipelines",
+      "snippet": "rm/extensions @gltf-transform/functions draco3dgltf import { NodeIO } from \"@gltf-transform/core\"; import { ALL_EXTENSIONS } from \"@gltf-transform/extensions\"; import { dedup, prun",
+      "source_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    },
+    {
+      "chunk_id": 24,
+      "doc_id": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md",
+      "section": "React Output with gltfjsx",
+      "snippet": "ned meshes, welded and pruned geometry, Draco compression, and textures re-encoded as WebP, capped at `--resolution` (1024 by default) — normal maps are re-encoded as JPEG, capped ",
+      "source_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    }
+  ],
+  "resources": [
+    {
+      "id": "gltf-2.0-spec",
+      "category_id": "official-docs",
+      "name": "glTF 2.0 规范",
+      "url": "https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/README.md",
+      "note": "连接 Blender 与 Three.js 的通用语言；PBR 材质、骨骼动画、Draco 扩展均定义于此。"
+    },
+    {
+      "id": "tool-draco",
+      "category_id": "tools",
+      "name": "Draco",
+      "url": "https://github.com/google/draco",
+      "note": "3D 几何数据压缩库，GLB 导出时启用可大幅缩小体积（Three.js 侧配 DRACOLoader）。"
+    },
+    {
+      "id": "wf-gltf-exporter",
+      "category_id": "workflow-refs",
+      "name": "Blender glTF 导出器",
+      "url": "https://docs.blender.org/manual/en/latest/addons/io_scene_gltf2.html",
+      "note": "glTF 2.0 导出选项（Draco、动画、Y-up 约定）详解。"
+    },
+    {
+      "id": "wf-gltfloader",
+      "category_id": "workflow-refs",
+      "name": "GLTFLoader",
+      "url": "https://threejs.org/docs/#api/en/loaders/GLTFLoader",
+      "note": "异步加载 GLB/gltf，支持 Draco/KTX2 扩展与动画混合。"
+    }
+  ],
+  "skills": [
+    {
+      "id": "threejs-asset-pipeline",
+      "pack_id": "threejs-skills",
+      "name": "threejs-asset-pipeline",
+      "title": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup each output needs, and gltfjsx for React. Use when compressing, optimizing or validating 3D models before loading them.",
+      "real_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-asset-pipeline/SKILL.md"
+    }
+  ],
+  "matrix": [
+    {
+      "id": "load-gltf",
+      "task": "加载 GLB/glTF（含 Draco）",
+      "skill": "threejs-loaders",
+      "workflow_step": "4"
+    }
+  ]
+}

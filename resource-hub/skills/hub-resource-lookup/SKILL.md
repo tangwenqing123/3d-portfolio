@@ -21,6 +21,7 @@ description: Consult the local Three.js & Blender resource hub (dataset, skill p
 
 ## 检索方法
 
+0. **查库优先（studio 中台）**：`python -I studio/cli.py search <关键词>` 与 `matrix <需求>` 一次返回语料 / 资源 / 技能 / 矩阵命中并带 `source_path` 溯源；库不存在时先 `python -I studio/cli.py ingest`（详见 `studio/README.md`）。以下文件检索法是库不可用时的回退。
 1. **API 细节**：先 `grep -n "关键词" external/threejs/llms-full.txt`，命中段落即官方当前写法（r186），避免过时 API。
 2. **建模→导出→烘焙问题**：按技能目录匹配——降面查 `threejs-product-lowpoly`、贴图查 `threejs-product-basecolor`、布光查 `threejs-product-lighting`、光影进贴图查 `threejs-product-light-bake`、一键 GLB+查看器查 `threejs-export`（路径见 `data/skills.json` 的 `authored_skills[].real_path`）。
 3. **流程性问题**（面数预算/坐标系/压缩选择）：读对应 `content/workflow/0X-*.md`，文末有检查清单。

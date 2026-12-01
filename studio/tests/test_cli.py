@@ -8,6 +8,7 @@ import contextlib
 import io
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -93,6 +94,34 @@ class CliTest(unittest.TestCase):
         status = self._json_out("project", "status", "demo")
         self.assertEqual(status["id"], "demo")
         self.assertEqual(status["decisions"], 1)
+
+    def test_cli_stdout_is_utf8_under_isolated_mode(self):
+        # -I 会忽略 PYTHONIOENCODING；CLI 必须自行把重定向流设为 UTF-8。
+        self._json_out("ingest")
+        cli_path = Path(__file__).resolve().parents[1] / "cli.py"
+        out_path = self.tmp / "utf8.json"
+        with out_path.open("wb") as handle:
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    str(cli_path),
+                    "--repo-root",
+                    str(self.repo),
+                    "--db",
+                    str(self.db),
+                    "project",
+                    "new",
+                    "utf8demo",
+                    "--title",
+                    "中文标题",
+                ],
+                stdout=handle,
+                stderr=subprocess.PIPE,
+            )
+        self.assertEqual(proc.returncode, 0, proc.stderr.decode("utf-8", "replace"))
+        text = out_path.read_bytes().decode("utf-8")  # 非 UTF-8 会在这里抛 UnicodeDecodeError
+        self.assertIn("中文标题", text)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+{
+  "id": 1,
+  "project_id": "drill",
+  "stage_id": "drill-step-1",
+  "kind": "glb",
+  "name": "drill-triangle",
+  "rel_path": "studio/projects/drill/exports/drill.glb",
+  "note": "triangle_glb.py 生成"
+}

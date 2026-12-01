@@ -1,0 +1,120 @@
+{
+  "corpus": [
+    {
+      "chunk_id": 395,
+      "doc_id": "resource-hub/content/workflow/01-blender-modeling.md",
+      "section": "四个关键动作",
+      "snippet": "= 1 米，相机和物理参数都依赖它。 ### 4. 命名规范 - 页面约定：**材质名__零件名**（如 `steel__gear_body`）。好处是 GLB 加载后可直接 `scene.getObjectByName()` 定位零件，做信息卡/高亮（parts-showcase 的零件交互就是这么做的）。 - 导出前清理：Blender 大纲视图里删掉孤",
+      "source_path": "resource-hub/content/workflow/01-blender-modeling.md"
+    },
+    {
+      "chunk_id": 397,
+      "doc_id": "resource-hub/content/workflow/01-blender-modeling.md",
+      "section": "检查清单",
+      "snippet": "Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异 - [ ] 命名符合「材质名__零件名」约定，无遗留默认名 Cube.001",
+      "source_path": "resource-hub/content/workflow/01-blender-modeling.md"
+    },
+    {
+      "chunk_id": 399,
+      "doc_id": "resource-hub/content/workflow/02-pbr-materials.md",
+      "section": "Three.js 侧代码",
+      "snippet": "map }); ``` 加载 GLB 时这些参数由加载器自动还原，无需手填。手写材质时注意：**金属度高时把 color 想成\"反射率染色\"而非固有色**，纯金属 roughness 通常 ≤ 0.4 才有金属感。",
+      "source_path": "resource-hub/content/workflow/02-pbr-materials.md"
+    },
+    {
+      "chunk_id": 400,
+      "doc_id": "resource-hub/content/workflow/02-pbr-materials.md",
+      "section": "贴图烘焙（Web 端务实路线）",
+      "snippet": "*BaseColor 烘焙**：Cycles 里给物体包一个 Emission 材质（把原 BaseColor 接进去），烘焙 Emit 通道 → 得到不受光照影响的纯固有色贴图。对应技能包 `$threejs-product-basecolor`。 2. **光照预烘焙**：同场景烘焙 Combined/Diffuse → 光影直接进贴图，Web 端可用 ",
+      "source_path": "resource-hub/content/workflow/02-pbr-materials.md"
+    },
+    {
+      "chunk_id": 401,
+      "doc_id": "resource-hub/content/workflow/02-pbr-materials.md",
+      "section": "检查清单",
+      "snippet": "## 检查清单 - [ ] 材质用 Principled BSDF（别的节点树导出 glTF 会丢） - [ ] 贴图通道连接正确（BaseColor→Base Color，非 RGB 混到 Roughness） - [ ] 导出后在 three.js 编辑器或 gltf.report 里抽查材质是否还原 - [ ] 烘焙贴图：UV 无重叠（工作流 1 的前",
+      "source_path": "resource-hub/content/workflow/02-pbr-materials.md"
+    },
+    {
+      "chunk_id": 402,
+      "doc_id": "resource-hub/content/workflow/03-export-optimize.md",
+      "section": "GLB：Web 端的事实标准",
+      "snippet": " bin/贴图）适合开发期调参；**GLB**（单文件二进制）适合交付——几何、材质、动画、贴图全打包。 - Blender 导出：`File → Export → glTF 2.0 (.glb/.gltf)`，或脚本： ```python import bpy bpy.ops.export_scene.gltf( filepath=\"output/mode",
+      "source_path": "resource-hub/content/workflow/03-export-optimize.md"
+    },
+    {
+      "chunk_id": 405,
+      "doc_id": "resource-hub/content/workflow/03-export-optimize.md",
+      "section": "验证工具",
+      "snippet": "/gltf.report/)：在线分析 GLB 体积构成（几何/贴图占比）、抽查材质。 - three.js 官方编辑器（`https://threejs.org/editor/`）：拖入 GLB 快速目检朝向、材质、动画。 - 自检脚本思路：加载后遍历 `gltf.scene.traverse`，断言无未命名 Mesh、材质无 null、面数达标——par",
+      "source_path": "resource-hub/content/workflow/03-export-optimize.md"
+    },
+    {
+      "chunk_id": 408,
+      "doc_id": "resource-hub/content/workflow/04-threejs-scene.md",
+      "section": "交互：拾取",
+      "snippet": "hits[0].object → 悬停高亮 / 点击信息卡 }); ``` 按「材质名__零件名」约定命名的模型，这里直接 `object.name` 就能映射到信息卡数据。",
+      "source_path": "resource-hub/content/workflow/04-threejs-scene.md"
+    }
+  ],
+  "resources": [
+    {
+      "id": "blender-manual",
+      "category_id": "official-docs",
+      "name": "Blender 用户手册",
+      "url": "https://docs.blender.org/",
+      "note": "Blender 是最强大的开源 3D 创作套件，集建模、雕刻、UV 展开、材质、动画、渲染于一体。"
+    },
+    {
+      "id": "gltf-2.0-spec",
+      "category_id": "official-docs",
+      "name": "glTF 2.0 规范",
+      "url": "https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/README.md",
+      "note": "连接 Blender 与 Three.js 的通用语言；PBR 材质、骨骼动画、Draco 扩展均定义于此。"
+    },
+    {
+      "id": "tool-blender-mcp",
+      "category_id": "tools",
+      "name": "Blender MCP",
+      "url": "https://github.com/anthropics/model-context-protocol",
+      "note": "模型上下文协议：让 AI 代理直接操控 Blender 场景（建模/材质/导出）。"
+    },
+    {
+      "id": "wf-meshstandard",
+      "category_id": "workflow-refs",
+      "name": "MeshStandardMaterial",
+      "url": "https://threejs.org/docs/#api/en/materials/MeshStandardMaterial",
+      "note": "Three.js 侧的 PBR 材质（color/roughness/metalness/贴图通道）。"
+    }
+  ],
+  "skills": [
+    {
+      "id": "llm-on-demand",
+      "pack_id": "llm-reference",
+      "name": "按需加载",
+      "title": "按任务类型（材质/加载器/后处理）加载对应参考文档片段",
+      "real_path": null
+    },
+    {
+      "id": "threejs-materials",
+      "pack_id": "threejs-skills",
+      "name": "threejs-materials",
+      "title": "基础材质、物理材质、着色器材质",
+      "real_path": "resource-hub/external/repos/threejs-skills/threejs-skills-main/skills/threejs-materials/SKILL.md"
+    }
+  ],
+  "matrix": [
+    {
+      "id": "materials-pbr",
+      "task": "材质 / PBR / 贴图通道",
+      "skill": "threejs-materials",
+      "workflow_step": "2"
+    },
+    {
+      "id": "hdri-env",
+      "task": "HDRI 环境 / Polyhaven 材质与场景",
+      "skill": "polyhaven-studio-setup",
+      "workflow_step": "2"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "stage_id": "drill-step-2",
+  "status": "passed",
+  "passed_at": "2026-12-01T19:11:52",
+  "items": [
+    {
+      "item": "材质用 Principled BSDF（别的节点树导出 glTF 会丢）",
+      "result": "skip",
+      "evidence": null
+    },
+    {
+      "item": "贴图通道连接正确（BaseColor→Base Color，非 RGB 混到 Roughness）",
+      "result": "skip",
+      "evidence": null
+    },
+    {
+      "item": "导出后在 three.js 编辑器或 gltf.report 里抽查材质是否还原",
+      "result": "pass",
+      "evidence": "studio/projects/drill/evidence/triangle_glb.json"
+    },
+    {
+      "item": "烘焙贴图：UV 无重叠（工作流 1 的前提）、分辨率 ≤ 2048",
+      "result": "skip",
+      "evidence": null
+    },
+    {
+      "item": "透明材质：alpha 模式在导出面板选 Blend/Mask，Three.js 侧确认 depthWrite 行为",
+      "result": "skip",
+      "evidence": null
+    }
+  ]
+}

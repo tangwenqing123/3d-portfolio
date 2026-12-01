@@ -1,0 +1,27 @@
+{
+  "bytes": 848,
+  "tris": 1,
+  "vertices": 3,
+  "bbox": [
+    [
+      -1.0,
+      -1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "node": "mat_drill__triangle",
+  "material": "mat_drill",
+  "base_color": [
+    0.2,
+    0.55,
+    0.95,
+    1.0
+  ],
+  "glb_valid": true,
+  "path": "studio/projects/drill/exports/drill.glb"
+}

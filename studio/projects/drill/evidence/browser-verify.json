@@ -1,0 +1,19 @@
+{
+  "clickCardText": "mat_drill__triangletris: 1material: mat_drilldraw calls: 1",
+  "clickCardVisible": true,
+  "consoleErrors": [],
+  "drawCalls": 1,
+  "earlyErrors": [],
+  "fpsNote": "IAB/headless 环境 rAF 被节流，fps 不以本记录为准",
+  "hover": true,
+  "hoveredNode": "mat_drill__triangle",
+  "loaded": true,
+  "model": {
+    "node": "mat_drill__triangle",
+    "tris": 1
+  },
+  "runtimeErrors": [],
+  "screenshot": "studio/projects/drill/evidence/viewer.png",
+  "tris": 1,
+  "verifiedAt": "2026-12-01T11:27:18.566Z"
+}
