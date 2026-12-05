@@ -1,0 +1,19 @@
+{
+  "name": "blender-studio-local",
+  "plugins": [
+    {
+      "name": "blender-studio",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Unified Blender studio: art-direction style packs plus tested Blender 5.2/5.3 production pipeline skills, orchestrated by blender-studio-director with mandatory QA gating.",
+      "displayName": "Blender Studio",
+      "displayName_i18n": {
+        "zh-CN": "Blender 工作室"
+      },
+      "description_i18n": {
+        "zh-CN": "合并 arjun988 风格包与 EL4CTEO 生产管线，共 110 个上游技能，由 blender-studio-director 统一调度并强制 blender-asset-qa 交付门禁。"
+      },
+      "category": "creative"
+    }
+  ]
+}
