@@ -7,3 +7,51 @@ model-classifier/data_raw/
 # 大体积原始/烘焙资产（可经管线重新生成，不入库）
 3d-scene-knowledge-graph/data/raw/
 3d-scene-knowledge-graph/web/assets/anims/
+
+# Blender 自动备份文件
+*.blend1
+
+# ---- 2026-12 新增的 Blender 场景与接单目录 ----
+# 只入库：源码、文档、最终交付物、报告里引用的对比图与 QA 结果
+# 不入库（文件保留在本地）：过程试渲染、中间 .blend、平台参考图的原图与裁片
+# 注意：入库的对比图里会看到参考图的画面
+
+# 工厂流水线 360°：构建脚本在 work/，过程试渲染与早期存盘不入库
+factory-line-360/work/**/*.png
+factory-line-360/work/render_log*.txt
+factory-line-360/output/renders/views/
+factory-line-360/output/final_v*.blend
+
+# 花语花房：验收截图只入库 README 引用的 4 张
+flower-house/qa/out/*
+!flower-house/qa/out/house_clay.png
+!flower-house/qa/out/clay_rose.png
+!flower-house/qa/out/clay_camellia.png
+!flower-house/qa/out/qa_detail_mei.png
+
+# 山地雷暴气象站：平台参考图、过程 .blend 与审图不入库（final.blend / final.png 在 output/）
+storm-weather-station/ref/
+storm-weather-station/work/*.blend
+storm-weather-station/work/**/*.png
+!storm-weather-station/work/review_final/close_sheet.png
+!storm-weather-station/work/prev/final_blend50.png
+
+# 白膜接单流水线：实验产物里的 .blend 与渲染不入库（可由 gen run 重建），平台参考图的原图与裁片不入库
+blender-pipeline/--out*
+blender-pipeline/analysis_*.png
+blender-pipeline/skill_qc/crops/
+blender-pipeline/generated/**/refs/
+blender-pipeline/generated/**/*.blend
+blender-pipeline/generated/**/*.png
+!blender-pipeline/generated/7713887747685846825/compare.png
+!blender-pipeline/generated/v2_skill/compare_reference_v1_v2.png
+!blender-pipeline/generated/v2_skill/final/overlay.png
+!blender-pipeline/generated/v2_skill/final/renders/final_Camera_Hero.png
+!blender-pipeline/generated/v2_skill/final/renders/final_Camera_Window.png
+!blender-pipeline/generated/v3_studio/compare_reference_v2_v3.png
+!blender-pipeline/generated/v3_studio/overlay.png
+!blender-pipeline/generated/v3_studio/review_solid.png
+!blender-pipeline/generated/v3_studio/renders/v3_final_Camera_Hero.png
+
+# blender-studio-test：试跑过程的中间 .blend 不入库（脚本、贴图、导出与审图入库）
+blender-studio-test/work/*.blend
