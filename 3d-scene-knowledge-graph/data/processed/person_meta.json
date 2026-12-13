@@ -1,88 +1,88 @@
 {
-  "source": "smplx",
-  "gender": "neutral",
-  "poses": {
-    "stand": {
-      "glb": "C:\\Users\\25714\\Desktop\\3D项目\\3d-scene-knowledge-graph\\web\\assets\\person.glb",
-      "vertices": 10475,
-      "faces": 20908,
-      "bbox_min": [
-        -0.404,
-        0.0,
-        0.137
-      ],
-      "bbox_max": [
-        0.4,
-        1.721,
-        0.428
-      ],
-      "placement": [
-        0.0,
-        0.0,
-        0.3
-      ]
-    },
-    "sit": {
-      "glb": "C:\\Users\\25714\\Desktop\\3D项目\\3d-scene-knowledge-graph\\web\\assets\\person_sit.glb",
-      "vertices": 10475,
-      "faces": 20908,
-      "bbox_min": [
-        0.297,
-        -0.053,
-        -1.631
-      ],
-      "bbox_max": [
-        1.101,
-        1.289,
-        -0.871
-      ],
-      "placement": [
-        0.7,
-        0.45,
-        -1.45
-      ]
-    },
-    "lean": {
-      "glb": "C:\\Users\\25714\\Desktop\\3D项目\\3d-scene-knowledge-graph\\web\\assets\\person_lean.glb",
-      "vertices": 10475,
-      "faces": 20908,
-      "bbox_min": [
-        -2.416,
-        0.0,
-        -1.4
-      ],
-      "bbox_max": [
-        -2.111,
-        1.719,
-        -0.596
-      ],
-      "placement": [
-        -2.24,
-        0.0,
-        -1.0,
-        1.5708
-      ]
-    },
-    "touch": {
-      "glb": "C:\\Users\\25714\\Desktop\\3D项目\\3d-scene-knowledge-graph\\web\\assets\\person_touch.glb",
-      "vertices": 10475,
-      "faces": 20908,
-      "bbox_min": [
-        1.398,
-        0.0,
-        -0.899
-      ],
-      "bbox_max": [
-        2.08,
-        1.723,
-        0.139
-      ],
-      "placement": [
-        1.56,
-        0.0,
-        -0.5,
-        1.5708
-      ]
-    }
+ "source": "smplx",
+ "gender": "neutral",
+ "poses": {
+  "stand": {
+   "glb": "web\\assets\\person.glb",
+   "vertices": 10475,
+   "faces": 20908,
+   "bbox_min": [
+    -0.404,
+    0.0,
+    0.137
+   ],
+   "bbox_max": [
+    0.4,
+    1.721,
+    0.428
+   ],
+   "placement": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  "sit": {
+   "glb": "web\\assets\\person_sit.glb",
+   "vertices": 10475,
+   "faces": 20908,
+   "bbox_min": [
+    0.297,
+    -0.053,
+    -1.631
+   ],
+   "bbox_max": [
+    1.101,
+    1.289,
+    -0.871
+   ],
+   "placement": [
+    0.7,
+    0.45,
+    -1.45
+   ]
+  },
+  "lean": {
+   "glb": "web\\assets\\person_lean.glb",
+   "vertices": 10475,
+   "faces": 20908,
+   "bbox_min": [
+    -2.416,
+    0.0,
+    -1.4
+   ],
+   "bbox_max": [
+    -2.111,
+    1.719,
+    -0.596
+   ],
+   "placement": [
+    -2.24,
+    0.0,
+    -1.0,
+    1.5708
+   ]
+  },
+  "touch": {
+   "glb": "web\\assets\\person_touch.glb",
+   "vertices": 10475,
+   "faces": 20908,
+   "bbox_min": [
+    1.398,
+    0.0,
+    -0.899
+   ],
+   "bbox_max": [
+    2.08,
+    1.723,
+    0.139
+   ],
+   "placement": [
+    1.56,
+    0.0,
+    -0.5,
+    1.5708
+   ]
   }
+ }
 }
