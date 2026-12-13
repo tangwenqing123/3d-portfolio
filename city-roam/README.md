@@ -28,7 +28,7 @@ python -m http.server 8791
 
 ## V2 生动化（2026-11-29）
 
-- 🚗 **交通与行人**：260 辆汽车沿路网双车道按等级限速行驶（trunk 14 / primary 12 / secondary 8 / tertiary 6 m/s，夜间头灯）、200 名行人沿人行道行走——全部 InstancedMesh，实例坐标来自真实道路网；沿建筑与过江水面的路段已剔除（过江桥段车流进出伪影为此取舍的可感知残余）
+- 🚗 **交通与行人**：按道路总长动态 80–260 辆汽车（本场景实测 179 辆）沿路网双车道按等级限速行驶（trunk 14 / primary 12 / secondary 8 / tertiary 6 m/s，夜间头灯）、200 名行人沿人行道行走——全部 InstancedMesh，实例坐标来自真实道路网；沿建筑与过江水面的路段已剔除（过江桥段车流进出伪影为此取舍的可感知残余）
 - 🏢 **建筑窗格**：程序化窗格贴图（日间格纹 / 夜间 42% 随机亮窗暖光），窗距 3m 在 Blender 构建期烘焙 UV，逐楼偏移去相关
 - 🌳 **绿化**：109 块 OSM 真实公园/草地（61.2 万m²）；行道树 = 42 个真实 natural=tree 点位 + 沿次干道程序化补植（OSM 树点不足，已如实注明）
 - 🚦 **街道家具**：12 处主干道交叉口斑马线、134 个真实 traffic_signals 红绿灯（红绿黄 18s 循环）、87 个真实公交站（雨棚+站牌）
@@ -46,7 +46,7 @@ python -I scripts/download_osm.py            # 产出 assets/data/{osm_raw.json,
 python -I scripts/download_osm.py --check    # 仅校验
 
 # ② Blender headless 建模（路径常量在脚本顶部可改）
-"D:/04_工具/Blender/5.0.0/blender.exe" -b -P scripts/build_city.py -- \
+"<Blender 安装目录>/blender.exe" -b -P scripts/build_city.py -- \
     --in assets/data/city.json --out assets/city.glb --meta assets/city_meta.json
 # 构建时取向探针：断言最高建筑沿 Z 轴（防止坐标双重转换导致城市侧躺），失败即退出
 # --check（无需 Blender）：断言 glb 节点键集/材质/逐楼三角形>0/总量/体积
@@ -61,7 +61,7 @@ python -I scripts/download_osm.py --check    # 仅校验
 
 ## 性能
 
-- 三角形 219,518（预算 3M 的 7%）｜ `city.glb` 3.99MB（含窗格 UV 与双材质槽，预算 20MB 的 20%）｜ 页面端实例化：车 260 + 行人 200 + 树 650（真实 42 + 补植 608）｜ 实测渲染帧率 ~165fps（1280×720 无头采集 rig）
+- GLB 静态 35,838 tris（预算 3M 的 1.2%）；运行时含实例化约 233k tris/帧 ｜ `city.glb` 3.99MB（含窗格 UV 与双材质槽，预算 20MB 的 20%）｜ 页面端实例化：车 179（动态 80–260）+ 行人 200 + 树 650（真实 42 + 补植 608）｜ 本机无头 d3d11 约 68–77fps（非真实 GPU 基准，两次采集见 `qa/QA-REPORT.md`）
 - 断网可完整加载（外部请求 0）；控制台 0 error / 0 unhandled rejection
 
 ## 验收（V1–V8 全部通过，2026-11-29）

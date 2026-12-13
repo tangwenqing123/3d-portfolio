@@ -1,0 +1,30 @@
+{
+  "name": "blender-studio",
+  "version": "1.0.0",
+  "description": "Unified Blender studio: art-direction style packs (arjun988) plus tested Blender 5.2/5.3 production pipeline skills (EL4CTEO), orchestrated by a single director skill with mandatory QA gating.",
+  "description_i18n": {
+    "zh-CN": "合并版 Blender 工作室：arjun988 的美术方向风格包 + EL4CTEO 经测试的 Blender 5.2/5.3 生产管线技能，由统一总入口调度并强制 QA 门禁。"
+  },
+  "author": {
+    "name": "blender-studio (merge of arjun988 and EL4CTEO)",
+    "url": "https://github.com/arjun988/blender-skills"
+  },
+  "homepage": "https://github.com/arjun988/blender-skills",
+  "repository": "https://github.com/EL4CTEO/blender-skills",
+  "license": "MIT",
+  "keywords": [
+    "blender",
+    "blender-5",
+    "3d",
+    "game-art",
+    "technical-art",
+    "pbr",
+    "rigging",
+    "animation",
+    "texturing",
+    "export",
+    "asset-qa",
+    "style-direction"
+  ],
+  "skills": "./skills"
+}

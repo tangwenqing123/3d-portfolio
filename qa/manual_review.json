@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "id": "D4-SEC-MANUAL",
+      "project": "portfolio",
+      "dimension": "D4",
+      "title": "XSS 插值人工审查",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "city-roam/main.js:56-72 名称走 textContent、行值仅数字/常量；model-classifier/main.js:55-60 setStageTag 用 textContent；resource-hub/web/app.js:32-39 先 esc() 再套 Markdown；KG viewer.js:305-308 仅插入本地图谱数据，查询词不落 DOM",
+      "detail": "未发现用户可控字符串未经转义直达 innerHTML；残留风险仅来自被篡改的本地 JSON。",
+      "fix": ""
+    },
+    {
+      "id": "D5-TEST-city-roam",
+      "project": "city-roam",
+      "dimension": "D5",
+      "title": "自动化回归测试",
+      "status": "partial",
+      "weight": 2,
+      "severity": "P2",
+      "evidence": "无 test runner；验收依赖 V1–V8 截图与 __city*/__furniture 调试断言，每次需人工重跑",
+      "detail": "截图无法像素级对比，几何/交互回归只能靠人眼与临时脚本",
+      "fix": "把 V1–V8 与本报告运行时断言固化为 Playwright 用例，纳入 CI"
+    },
+    {
+      "id": "D5-TEST-parts-showcase",
+      "project": "parts-showcase",
+      "dimension": "D5",
+      "title": "自动化回归测试",
+      "status": "partial",
+      "weight": 2,
+      "severity": "P2",
+      "evidence": "无 test runner；Phase 2 的 DOM 断言与截图是验收期一次性执行",
+      "detail": "爆炸/线框/孪生状态机复杂，缺少可重复断言，改动后回归成本高",
+      "fix": "把 __showcase 断言整理为 Playwright 用例（本报告已有可复用版本）"
+    },
+    {
+      "id": "D5-TEST-model-classifier",
+      "project": "model-classifier",
+      "dimension": "D5",
+      "title": "自动化回归测试",
+      "status": "partial",
+      "weight": 2,
+      "severity": "P3",
+      "evidence": "有 train_pointnet.py --eval、build_dataset --check、make_parity_fixture.py，但无浏览器推理的单测/CI",
+      "detail": "管线自检可重复，JS 前向一致性与上传解析缺少自动断言",
+      "fix": "把 parity fixture 与上传解析纳入 pytest/Playwright"
+    },
+    {
+      "id": "D5-TEST-3d-scene-knowledge-graph",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D5",
+      "title": "自动化回归测试",
+      "status": "partial",
+      "weight": 2,
+      "severity": "P2",
+      "evidence": "无测试目录；KD-Tree 接触判定、图谱生成、257 动画加载均无自动断言",
+      "detail": "数据管线改动后只能靠网页目测",
+      "fix": "为 interaction_engine/knowledge_graph 增加样本级 pytest，为 viewer 增加查询/播放断言"
+    },
+    {
+      "id": "D5-TEST-resource-hub",
+      "project": "resource-hub",
+      "dimension": "D5",
+      "title": "自动化回归测试",
+      "status": "partial",
+      "weight": 2,
+      "severity": "P3",
+      "evidence": "build_dataset --check/audit_downloads 可校验数据，但无前端渲染/搜索的单测",
+      "detail": "前台渲染计数与搜索行为依赖一次性 DOM 断言",
+      "fix": "把分区计数/搜索/弹窗断言固化为 Playwright 用例"
+    }
+  ],
+  "findings": [
+    {
+      "id": "M-CITY-DRAWCALLS",
+      "dedupe_key": "M-CITY-DRAWCALLS",
+      "project": "city-roam",
+      "dimension": "D4",
+      "severity": "P3",
+      "title": "城市每帧约 5,237 draw calls，性能余量偏紧",
+      "evidence": "qa/out/runtime.json：city-roam metrics.draw_calls_per_frame≈5237，fps≈68（无头 d3d11）；1140 栋建筑按多材质拆成 2280 个 mesh，逐个 draw",
+      "detail": "桌面 GPU 可运行，但低端集成显卡/移动端会明显掉帧；当前点击拾取依赖逐楼 mesh，优化需保留可拾取性。",
+      "fix": "将同材质建筑合并为少量大 mesh + 拾取映射表，或用 InstancedMesh 存几何、单独维护拾取索引。",
+      "counts_for_score": true
+    }
+  ]
+}

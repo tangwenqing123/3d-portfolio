@@ -1,0 +1,50 @@
+00:00.453  blend            | Read blend: "C:\Users\25714\Desktop\3D项目\storm-weather-station\work\full.blend"
+QA_GROUP Console pass=True objects=73 errors=0 warnings=37 (0.7s)
+   warn  SM_Console_Label_s: duplicate verts=114 loose verts=0
+   warn  SM_Console_Label_Cycle: duplicate verts=548 loose verts=0
+   warn  SM_Console_Label_Discharging: duplicate verts=596 loose verts=0
+   warn  SM_Console_Key_01_Text: duplicate verts=8 loose verts=0
+   warn  SM_Console_Key_02_Text: duplicate verts=80 loose verts=0
+   warn  SM_Console_Key_03_Text: duplicate verts=126 loose verts=0
+   warn  SM_Console_Key_04_Text: duplicate verts=30 loose verts=0
+   warn  SM_Console_Key_05_Text: duplicate verts=72 loose verts=0
+   warn  SM_Console_Key_06_Text: duplicate verts=102 loose verts=0
+   warn  SM_Console_Key_07_Text: duplicate verts=12 loose verts=0
+   warn  SM_Console_Key_08_Text: duplicate verts=160 loose verts=0
+   warn  SM_Console_Key_09_Text: duplicate verts=112 loose verts=0
+   warn  SM_Console_Key_10_Text: duplicate verts=232 loose verts=0
+   warn  SM_Console_Key_11_Text: duplicate verts=80 loose verts=0
+   warn  SM_Console_Label_Start: duplicate verts=248 loose verts=0
+QA_GROUP Accumulator pass=True objects=35 errors=0 warnings=0 (1.3s)
+QA_GROUP Cabin pass=True objects=38 errors=0 warnings=7 (1.0s)
+   warn  hidden back-to-back faces: SM_Cabin_Lamp_Cap<->SM_Cabin_Lamp_Glass (20 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Cabin_Lamp_Glass<->SM_Cabin_Lamp_Bottom (20 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Cabin_Podium_High<->SM_Cabin_Threshold (19 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Cabin_Shield_Plate<->SM_Cabin_Shield_Symbol_1 (6 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Cabin_Shield_Plate<->SM_Cabin_Shield_Symbol_2 (4 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Cabin_Shield_Plate<->SM_Cabin_Shield_Symbol_4 (2 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Cabin_Shield_Plate<->SM_Cabin_Shield_Symbol_3 (2 pairs) - delete to save tris
+QA_GROUP Architecture pass=True objects=134 errors=0 warnings=16 (3.4s)
+   warn  hidden back-to-back faces: SM_Arch_Floor<->SM_Arch_Clock_Step (82 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Door_Leaf<->SM_Arch_Door_Window_Glass (49 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Clock_Step<->SM_Arch_Clock_Pedestal (48 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Wall_Tall<->SM_Arch_Coping_Parapet (40 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Lantern_2_Cap_Top<->SM_Arch_Lantern_2_Cap_Dome (24 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Door_Leaf<->SM_Arch_Door_Handle_Rose (24 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Lantern_1_Cap_Top<->SM_Arch_Lantern_1_Cap_Dome (24 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Wall_Tall<->SM_Arch_Parapet (12 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Floor<->SM_Arch_Door_Leaf (6 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Floor<->SM_Arch_Door_Frame (4 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Door_Leaf<->SM_Arch_Door_Hinge_1 (2 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Door_Leaf<->SM_Arch_Door_Hinge_2 (2 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Door_Leaf<->SM_Arch_Door_Keyplate (2 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Floor<->SM_Arch_Rubble_07 (1 pairs) - delete to save tris
+   warn  hidden back-to-back faces: SM_Arch_Clock_Tick_06<->SM_Arch_Clock_Needle (1 pairs) - delete to save tris
+QA_GROUP Props pass=True objects=68 errors=0 warnings=1 (1.7s)
+   warn  asset lowest point z=-0.5 (not resting on ground plane z=0)
+QA_GROUP Environment pass=True objects=219 errors=0 warnings=2 (4.1s)
+   warn  SM_Env_Summit: 1 zero-area UV faces
+   warn  asset lowest point z=-190.0 (not resting on ground plane z=0)
+QA_ALL pass=True -> C:\Users\25714\Desktop\3D项目\storm-weather-station\work\qa_full.json
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Blender quit

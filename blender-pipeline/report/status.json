@@ -1,0 +1,881 @@
+{
+ "total": 40,
+ "by_state": {
+  "materials": 34,
+  "review_partial": 1,
+  "complete": 4,
+  "prompt_only": 1
+ },
+ "by_group": {
+  "2026-12-4": 8,
+  "2026-12-5": 2,
+  "未领取": 17,
+  "未领取/集合": 13
+ },
+ "by_grade": {
+  "0": 5
+ },
+ "generated_at": "2026-12-05T10:45:37",
+ "tasks": [
+  {
+   "id": "7713887747685846825",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887747685846825",
+   "group": "2026-12-4",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887747685846825\\7713887747685846825.txt",
+   "ref_views": 1,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796363017.340879
+  },
+  {
+   "id": "7713887848924434212",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887848924434212",
+   "group": "2026-12-4",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887848924434212\\7713887848924434212.txt",
+   "ref_views": 2,
+   "screenshots": 14,
+   "blends": [
+    "Z_4984k.blend",
+    "Z_581k.blend",
+    "Z_876k.blend"
+   ],
+   "shots": 43,
+   "scripts": 2,
+   "artifacts": {
+    "七维正文.md": true,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": true
+   },
+   "state": "review_partial",
+   "grade": "0",
+   "title": "",
+   "updated": 1796371285.4225004
+  },
+  {
+   "id": "7713887986097639222",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887986097639222",
+   "group": "2026-12-4",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887986097639222\\7713887986097639222.txt",
+   "ref_views": 4,
+   "screenshots": 14,
+   "blends": [
+    "Z_408k.blend",
+    "Z_463k.blend",
+    "Z_76151k.blend"
+   ],
+   "shots": 34,
+   "scripts": 1,
+   "artifacts": {
+    "七维正文.md": true,
+    "本题事实表.json": true,
+    "本题.txt": true,
+    "提交回执.md": true
+   },
+   "state": "complete",
+   "grade": "0",
+   "title": "7713887986097639222 临水现代展馆场景复刻・B1 人评正文",
+   "updated": 1796375476.011923
+  },
+  {
+   "id": "7713888543471537970",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888543471537970",
+   "group": "2026-12-4",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888543471537970\\7713888543471537970.txt",
+   "ref_views": 1,
+   "screenshots": 14,
+   "blends": [
+    "Z_3748k.blend",
+    "Z_713k.blend",
+    "Z_844k.blend"
+   ],
+   "shots": 12,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": true,
+    "本题事实表.json": true,
+    "本题.txt": true,
+    "提交回执.md": true
+   },
+   "state": "complete",
+   "grade": "0",
+   "title": "7713888543471537970・Blender 人评七维正文",
+   "updated": 1796375490.0831628
+  },
+  {
+   "id": "7713888643480637184",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888643480637184",
+   "group": "2026-12-4",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888643480637184\\7713888643480637184.txt",
+   "ref_views": 5,
+   "screenshots": 28,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796358457.5204043
+  },
+  {
+   "id": "7713888656641019663",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888656641019663",
+   "group": "2026-12-4",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888656641019663\\7713888656641019663.txt",
+   "ref_views": 1,
+   "screenshots": 0,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "prompt_only",
+   "grade": null,
+   "title": "",
+   "updated": 1796358381.3121643
+  },
+  {
+   "id": "7713888656754740992",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888656754740992",
+   "group": "2026-12-4",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888656754740992\\7713888656754740992.txt",
+   "ref_views": 1,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796360512.6295693
+  },
+  {
+   "id": "7713888657447456522",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888657447456522",
+   "group": "2026-12-4",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713888657447456522\\7713888657447456522.txt",
+   "ref_views": 2,
+   "screenshots": 14,
+   "blends": [
+    "Z_29397k.blend",
+    "Z_8931k.blend",
+    "Z_9938k.blend"
+   ],
+   "shots": 14,
+   "scripts": 4,
+   "artifacts": {
+    "七维正文.md": true,
+    "本题事实表.json": true,
+    "本题.txt": true,
+    "提交回执.md": true
+   },
+   "state": "complete",
+   "grade": "0",
+   "title": "7713888657447456522 扬州大学扬子津校区藏宝图式立体地图・B1 人评正文",
+   "updated": 1796375492.559697
+  },
+  {
+   "id": "7713887831764553535",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-5\\7713887831764553535",
+   "group": "2026-12-5",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-5\\7713887831764553535\\7713887831764553535.txt",
+   "ref_views": 4,
+   "screenshots": 14,
+   "blends": [
+    "Z_2174k.blend",
+    "Z_599k.blend",
+    "Z_747k.blend"
+   ],
+   "shots": 35,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": true,
+    "本题事实表.json": true,
+    "本题.txt": true,
+    "提交回执.md": true
+   },
+   "state": "complete",
+   "grade": "0",
+   "title": "7713887831764553535 地下拳馆擂台场景复刻・B1 人评正文",
+   "updated": 1796437185.4079678
+  },
+  {
+   "id": "7713889185422151487",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-5\\7713889185422151487",
+   "group": "2026-12-5",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-5\\7713889185422151487\\7713889185422151487.txt",
+   "ref_views": 6,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796437155.5434172
+  },
+  {
+   "id": "7713887747686518569",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887747686518569",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887747686518569\\7713887747686518569.txt",
+   "ref_views": 3,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388242.0582802
+  },
+  {
+   "id": "7713887747686551337",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887747686551337",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887747686551337\\7713887747686551337.txt",
+   "ref_views": 3,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388576.807313
+  },
+  {
+   "id": "7713887819386883859",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887819386883859",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887819386883859\\7713887819386883859.txt",
+   "ref_views": 3,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796387940.3850856
+  },
+  {
+   "id": "7713887830150254355",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887830150254355",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887830150254355\\7713887830150254355.txt",
+   "ref_views": 4,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796387680.6400285
+  },
+  {
+   "id": "7713887864090644287",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887864090644287",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887864090644287\\7713887864090644287.txt",
+   "ref_views": 4,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796387093.052619
+  },
+  {
+   "id": "7713887986098425654",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887986098425654",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713887986098425654\\7713887986098425654.txt",
+   "ref_views": 3,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796387216.6508183
+  },
+  {
+   "id": "7713888157359640356",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888157359640356",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888157359640356\\7713888157359640356.txt",
+   "ref_views": 1,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796387817.6850574
+  },
+  {
+   "id": "7713888678682513190",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888678682513190",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888678682513190\\7713888678682513190.txt",
+   "ref_views": 4,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796386675.282425
+  },
+  {
+   "id": "7713888727584001802",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888727584001802",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888727584001802\\7713888727584001802.txt",
+   "ref_views": 4,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796386515.6173072
+  },
+  {
+   "id": "7713888782692765440",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888782692765440",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888782692765440\\7713888782692765440.txt",
+   "ref_views": 1,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796386374.946218
+  },
+  {
+   "id": "7713888782693420800",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888782693420800",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888782693420800\\7713888782693420800.txt",
+   "ref_views": 1,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796386955.273075
+  },
+  {
+   "id": "7713888916671221545",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888916671221545",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888916671221545\\7713888916671221545.txt",
+   "ref_views": 4,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388145.7794323
+  },
+  {
+   "id": "7713888952406691618",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888952406691618",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888952406691618\\7713888952406691618.txt",
+   "ref_views": 5,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796387516.329794
+  },
+  {
+   "id": "7713888952696934178",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888952696934178",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888952696934178\\7713888952696934178.txt",
+   "ref_views": 5,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796387368.5779989
+  },
+  {
+   "id": "7713888970888056611",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888970888056611",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888970888056611\\7713888970888056611.txt",
+   "ref_views": 4,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388043.3845704
+  },
+  {
+   "id": "7713888977887923968",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888977887923968",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888977887923968\\7713888977887923968.txt",
+   "ref_views": 5,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388475.530176
+  },
+  {
+   "id": "7713888979032510248",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888979032510248",
+   "group": "未领取",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\7713888979032510248\\7713888979032510248.txt",
+   "ref_views": 1,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388378.0703297
+  },
+  {
+   "id": "7713887522531184426",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713887522531184426",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713887522531184426\\7713887522531184426.txt",
+   "ref_views": 5,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796389693.4271657
+  },
+  {
+   "id": "7713887787377200950",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713887787377200950",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713887787377200950\\7713887787377200950.txt",
+   "ref_views": 1,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796389465.250008
+  },
+  {
+   "id": "7713887986098622262",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713887986098622262",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713887986098622262\\7713887986098622262.txt",
+   "ref_views": 4,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388909.811818
+  },
+  {
+   "id": "7713888874623340326",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888874623340326",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888874623340326\\7713888874623340326.txt",
+   "ref_views": 4,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796389284.3717465
+  },
+  {
+   "id": "7713888874623487782",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888874623487782",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888874623487782\\7713888874623487782.txt",
+   "ref_views": 2,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796389597.6169312
+  },
+  {
+   "id": "7713888874623700774",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888874623700774",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888874623700774\\7713888874623700774.txt",
+   "ref_views": 1,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796390145.218357
+  },
+  {
+   "id": "7713888899253653257",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888899253653257",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888899253653257\\7713888899253653257.txt",
+   "ref_views": 4,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796389177.8023853
+  },
+  {
+   "id": "7713888942671875876",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888942671875876",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888942671875876\\7713888942671875876.txt",
+   "ref_views": 1,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388816.824871
+  },
+  {
+   "id": "7713888942673121060",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888942673121060",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888942673121060\\7713888942673121060.txt",
+   "ref_views": 6,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796390036.748214
+  },
+  {
+   "id": "7713888952176824104",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888952176824104",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888952176824104\\7713888952176824104.txt",
+   "ref_views": 3,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796388704.5916193
+  },
+  {
+   "id": "7713888958081421119",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888958081421119",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888958081421119\\7713888958081421119.txt",
+   "ref_views": 4,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796389081.6076882
+  },
+  {
+   "id": "7713888958082502463",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888958082502463",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713888958082502463\\7713888958082502463.txt",
+   "ref_views": 2,
+   "screenshots": 10,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796389917.7138426
+  },
+  {
+   "id": "7713889000503873314",
+   "path": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713889000503873314",
+   "group": "未领取/集合",
+   "prompt_file": "C:\\Users\\25714\\Desktop\\白膜接单\\未领取\\集合\\7713889000503873314\\7713889000503873314.txt",
+   "ref_views": 2,
+   "screenshots": 14,
+   "blends": [],
+   "shots": 0,
+   "scripts": 0,
+   "artifacts": {
+    "七维正文.md": false,
+    "本题事实表.json": false,
+    "本题.txt": false,
+    "提交回执.md": false
+   },
+   "state": "materials",
+   "grade": null,
+   "title": "",
+   "updated": 1796389821.8139837
+  }
+ ]
+}

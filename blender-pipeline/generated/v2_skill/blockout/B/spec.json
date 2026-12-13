@@ -1,0 +1,226 @@
+{
+ "task_id": "v2_blockout",
+ "title": "blockout B",
+ "ground_z": 0.0,
+ "requirements": {
+  "features": [
+   "bookshelf",
+   "window",
+   "chest"
+  ]
+ },
+ "materials": [
+  {
+   "name": "mass",
+   "base_color": [
+    0.86,
+    0.82,
+    0.74,
+    1
+   ],
+   "roughness": 1.0,
+   "emission": [
+    0.86,
+    0.82,
+    0.74,
+    1
+   ],
+   "emission_strength": 1.0
+  },
+  {
+   "name": "mass_dark",
+   "base_color": [
+    0.32,
+    0.31,
+    0.3,
+    1
+   ],
+   "roughness": 1.0,
+   "emission": [
+    0.32,
+    0.31,
+    0.3,
+    1
+   ],
+   "emission_strength": 0.55
+  }
+ ],
+ "entities": [
+  {
+   "id": "platform",
+   "type": "box",
+   "location": [
+    0,
+    0,
+    -0.25
+   ],
+   "params": {
+    "size": [
+     9.4,
+     7.0,
+     0.5
+    ]
+   },
+   "material": "mass_dark",
+   "feature": "floor"
+  },
+  {
+   "id": "shelf",
+   "type": "box",
+   "location": [
+    -1.5,
+    0.1,
+    1.3
+   ],
+   "params": {
+    "size": [
+     2.0,
+     0.8,
+     2.6
+    ]
+   },
+   "material": "mass",
+   "feature": "bookshelf"
+  },
+  {
+   "id": "wall_behind",
+   "type": "box",
+   "location": [
+    -1.4,
+    1.1,
+    1.6
+   ],
+   "params": {
+    "size": [
+     3.8,
+     0.5,
+     3.2
+    ]
+   },
+   "material": "mass_dark",
+   "feature": "wall"
+  },
+  {
+   "id": "wall_left",
+   "type": "box",
+   "location": [
+    -3.6,
+    0.5,
+    1.1
+   ],
+   "params": {
+    "size": [
+     1.2,
+     0.5,
+     2.2
+    ]
+   },
+   "material": "mass_dark",
+   "feature": "wall"
+  },
+  {
+   "id": "window_wall",
+   "type": "box",
+   "location": [
+    2.3,
+    0.9,
+    2.25
+   ],
+   "params": {
+    "size": [
+     2.7,
+     0.5,
+     4.5
+    ]
+   },
+   "material": "mass",
+   "feature": "window"
+  },
+  {
+   "id": "wall_right",
+   "type": "box",
+   "location": [
+    3.9,
+    0.9,
+    2.0
+   ],
+   "params": {
+    "size": [
+     1.3,
+     0.5,
+     4.0
+    ]
+   },
+   "material": "mass_dark",
+   "feature": "wall"
+  },
+  {
+   "id": "chest",
+   "type": "box",
+   "location": [
+    2.8,
+    -1.3,
+    0.25
+   ],
+   "params": {
+    "size": [
+     1.2,
+     0.6,
+     0.5
+    ]
+   },
+   "material": "mass",
+   "feature": "chest"
+  },
+  {
+   "id": "globe",
+   "type": "ico_sphere",
+   "location": [
+    -3.0,
+    -0.15,
+    0.35
+   ],
+   "params": {
+    "radius": 0.33
+   },
+   "material": "mass",
+   "feature": "globe"
+  }
+ ],
+ "lights": [],
+ "cameras": [
+  {
+   "name": "Camera_Block",
+   "location": [
+    -5.8,
+    -10.0,
+    6.2
+   ],
+   "look_at": [
+    0.4,
+    0.0,
+    1.7
+   ],
+   "lens": 50
+  }
+ ],
+ "render": {
+  "engine": "BLENDER_EEVEE",
+  "resolution": [
+   1280,
+   752
+  ],
+  "samples": 8,
+  "view_transform": "Standard",
+  "look": "None"
+ },
+ "world": {
+  "color": [
+   0.01,
+   0.01,
+   0.015,
+   1
+  ],
+  "strength": 0.2
+ }
+}

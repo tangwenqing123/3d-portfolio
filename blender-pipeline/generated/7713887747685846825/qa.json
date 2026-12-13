@@ -1,0 +1,150 @@
+{
+ "total": 87.2,
+ "verdict": "pass",
+ "scores": {
+  "features": 1.0,
+  "materials": 1.0,
+  "grounding": 1.0,
+  "framing": 0.513,
+  "image": 0.78
+ },
+ "features": {
+  "required": [
+   "stone_wall",
+   "stone_floor",
+   "gothic_window",
+   "stained_glass",
+   "bookshelf",
+   "book",
+   "vine",
+   "thorn",
+   "flower",
+   "caustic",
+   "fallen_wood",
+   "globe",
+   "chest",
+   "moss"
+  ],
+  "present": [
+   "stone_wall",
+   "stone_floor",
+   "gothic_window",
+   "stained_glass",
+   "bookshelf",
+   "book",
+   "vine",
+   "thorn",
+   "flower",
+   "caustic",
+   "fallen_wood",
+   "globe",
+   "chest",
+   "moss"
+  ],
+  "missing": []
+ },
+ "materials": {
+  "missing": [],
+  "objects": 957
+ },
+ "grounding": {
+  "floating": [],
+  "sunk": [],
+  "grounded_objects": 152
+ },
+ "framing": {
+  "Camera_Hero": {
+   "coverage": 0.233,
+   "all_inside": true,
+   "score": 0.513
+  },
+  "Camera_Window": {
+   "coverage": 0.896,
+   "all_inside": false,
+   "score": 0.448
+  }
+ },
+ "image": {
+  "score": 0.7804,
+  "hist_similarity": 0.7473,
+  "mean_similarity": 0.8615,
+  "std_similarity": 0.8581,
+  "color_similarity": 0.8581,
+  "edge_similarity": 0.7945,
+  "render": {
+   "mean": 0.24174068868160248,
+   "std": 0.14299824833869934,
+   "colorfulness": 0.0674506425857544,
+   "edge_density": 0.04147450905338294,
+   "size": [
+    1280,
+    720
+   ]
+  },
+  "reference": {
+   "mean": 0.3109684884548187,
+   "std": 0.21393264830112457,
+   "colorfulness": 0.13839082419872284,
+   "edge_density": 0.14420692431561996,
+   "size": [
+    921,
+    541
+   ]
+  }
+ },
+ "counts": {
+  "MESH": 952,
+  "CURVE": 5,
+  "CAMERA": 2,
+  "LIGHT": 10,
+  "EMPTY": 19,
+  "FONT": 0
+ },
+ "task_id": "7713887747685846825",
+ "generated_at": "2026-12-05T11:47:26",
+ "files": {
+  "spec": "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\scene_spec.json",
+  "blend": "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\output\\final.blend",
+  "render": "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\renders\\final_Camera_Hero.png",
+  "reference": "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_01.png"
+ },
+ "report": "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\qa.md",
+ "compare": "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\compare.png",
+ "build_stats": {
+  "objects": 988,
+  "counts": {
+   "MESH": 952,
+   "CURVE": 5,
+   "CAMERA": 2,
+   "LIGHT": 10,
+   "EMPTY": 19,
+   "FONT": 0
+  },
+  "materials": 32,
+  "cameras": [
+   "Camera_Hero",
+   "Camera_Window"
+  ],
+  "engine": "BLENDER_EEVEE",
+  "resolution": [
+   1280,
+   720
+  ]
+ },
+ "meta": {
+  "task_id": "7713887747685846825",
+  "task_dir": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887747685846825",
+  "prompt": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887747685846825\\7713887747685846825.txt",
+  "refs": [
+   "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_01.png",
+   "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_02.png",
+   "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_03.png",
+   "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_04.png",
+   "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_05.png",
+   "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_06.png",
+   "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_07.png",
+   "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_08.png"
+  ],
+  "prepared_at": "2026-12-05T11:46:17"
+ }
+}

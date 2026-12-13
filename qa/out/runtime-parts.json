@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-12-02T19:33:50+08:00",
+  "environment": {
+    "browser": "Chrome headless (Playwright channel=chrome)",
+    "viewport": "1280x720（parts 为 1280x800）",
+    "network": "默认拦截全部非 127.0.0.1 请求；知识图谱另做一次 CDN→本地替换的功能验证",
+    "note": "无头 Chrome d3d11 的 fps/三角面仅用于横向对比，不代表真实 GPU 表现"
+  },
+  "facts": {},
+  "projects": {
+    "parts-showcase": {
+      "console": [
+        {
+          "type": "warning",
+          "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        },
+        {
+          "type": "warning",
+          "text": "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."
+        }
+      ],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": true,
+        "seconds": 1.5,
+        "frames": 249,
+        "fps": 166.0,
+        "tris_per_frame": 48662.0,
+        "draw_calls_per_frame": 113.0
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "D2-FEAT-parts-count",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "10 个零件加载",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "partEntries=10",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-select",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "悬停/点击打开详情侧栏",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "sidebar.show=True name='直齿轮' labels=['直齿轮', '深沟球轴承', '法兰盘', '六角螺栓', 'L 型支架', '台阶轴', 'V 带轮', '90° 弯管接头', '六角螺母', '平垫圈']",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-explode",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "轴承 11 壳爆炸拆解",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "exploded=True shells=11 spread=0.493",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-wireframe",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "单壳零件线框切换",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "wireframeOn=True",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-twin",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "数字孪生故障注入/重置",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "faulted=True panel故障=True reset=True",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-parts-memory",
+      "project": "parts-showcase",
+      "dimension": "D4",
+      "title": "GPU 资源计数",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "geometries=63 textures=15（README 声称 geometries=63）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-parts-showcase-load",
+      "project": "parts-showcase",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-parts-showcase-console",
+      "project": "parts-showcase",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-parts-showcase-http",
+      "project": "parts-showcase",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-parts-showcase-offline",
+      "project": "parts-showcase",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-parts-showcase",
+      "project": "parts-showcase",
+      "dimension": "D4",
+      "title": "运行时性能采样",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "fps≈166.0（无头 Chrome d3d11，仅参考）｜三角面/帧≈48662｜draw calls/帧≈113.0",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-degrade",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "sensors.json 缺失降级",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "panelOffline=True parts=10",
+      "detail": "",
+      "fix": ""
+    }
+  ],
+  "summary": {
+    "checks": 12,
+    "pass": 12,
+    "partial": 0,
+    "fail": 0,
+    "not_verified": 0
+  }
+}

@@ -1,0 +1,23 @@
+region                    reference           render   dLum  (mean sRGB 0-255)
+floor_center         184  151  125     185  156  131     +3.7
+floor_front          173  139  114     165  132  109     -6.4
+plaster_wall         133  102   74     139  108   79     +5.3
+coping_back          139   87   64     145   92   80     +8.9
+coping_front          61   39   29      56   38   29     -2.0
+brick_front           61   47   39      56   38   30     -8.1
+wainscot_back        125   89   65     116   82   59     -7.3
+cabin_shell          125  106   86     118   98   75     -8.5
+console_body          57   42   28     145  118   97    +77.3  <<
+pedestal             161  132  106     164  145  126    +12.0
+door_wood             83   51   34      95   48   21     -1.2
+sky_topleft           48   47   51      36   40   49     -7.1
+sky_topcenter         53   53   58      53   58   70     +5.7
+sky_topright          47   48   52      31   33   41    -13.5
+porthole_A            94   96  103      92   93   93     -4.9
+porthole_B            95   97  106      85   84   87    -14.0
+porthole_C            73   72   75      87   83   82    +10.5
+left_horn            100   86   84      97   79   76     -5.9
+right_horn           104   99  102     111  107  105     +6.4
+boulders_BR           69   60   54      58   54   51     -6.6
+whole frame  ref mean 88.3  render mean 91.6   ref p5/p95 26/164  render p5/p95 25/161
+channel spread (saturation proxy)  ref 47.3  render 48.9

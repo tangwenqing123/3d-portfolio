@@ -1,0 +1,12 @@
+# 下载来的语料文件：qa/static_audit.py 会按 resource-hub/external/manifest.json
+# 核对它的字节数和 sha256。保持逐字节一致：检出时不做换行符转换。
+resource-hub/external/threejs/llms-full.txt -text
+
+# three.js 副本按原始字节比对 sha256（qa/static_audit.py 的 D4-DUP-three）。仓库里共七份：
+# 六个项目的 libs/three/ 和 studio 演练的 exports/vendor/。按文件名全部设为不做换行符转换，
+# 避免 core.autocrlf=true 把换行符差异报成“副本漂移”；规则必须覆盖全部七份。
+three.core.js -text
+three.module.min.js -text
+
+# Shell 脚本必须保持 LF：CRLF 会让 shebang 失效。
+*.sh text eol=lf

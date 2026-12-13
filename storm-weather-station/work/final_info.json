@@ -1,0 +1,164 @@
+{
+ "file": "C:\\Users\\25714\\Desktop\\3D项目\\storm-weather-station\\output\\final.blend",
+ "size_mb": 5.91,
+ "blender": "5.2.2 LTS",
+ "objects": {
+  "EMPTY": 6,
+  "MESH": 567,
+  "LIGHT": 8,
+  "CAMERA": 6
+ },
+ "tris": 213076,
+ "materials": 37,
+ "material_names": [
+  "MAT_Alarm_Tile_Dark_Teal",
+  "MAT_Amber_Bolt_Icon",
+  "MAT_Copper",
+  "MAT_Cream_Ceramic",
+  "MAT_Dark_Teal_Text",
+  "MAT_Doormat_Teal",
+  "MAT_Emit_Cabin_Lamp",
+  "MAT_Emit_Lantern",
+  "MAT_Emit_Lightning_Core",
+  "MAT_Emit_Lightning_Glow",
+  "MAT_Emit_Lock_Cyan",
+  "MAT_Emit_Segment_Amber",
+  "MAT_Fabric_Cushion",
+  "MAT_Floor_Stone",
+  "MAT_Glass_Opaque_Blue",
+  "MAT_Glass_Porthole",
+  "MAT_Ground_Symbol",
+  "MAT_Interior_Floor",
+  "MAT_Interior_Warm_Plaster",
+  "MAT_Label_Emboss",
+  "MAT_Mercury_Red",
+  "MAT_Mountain",
+  "MAT_Mountain_Far",
+  "MAT_Needle_Black",
+  "MAT_Orange_Button",
+  "MAT_Plaster_Wall",
+  "MAT_Rock",
+  "MAT_Screen_Dark",
+  "MAT_Stucco_Cabin",
+  "MAT_Teal_Metal",
+  "MAT_Terracotta_Coping",
+  "MAT_Terracotta_Wainscot",
+  "MAT_Terracotta_Wall",
+  "MAT_Thermo_Face",
+  "MAT_Tick_Blue",
+  "MAT_Windsock_Striped",
+  "MAT_Wood_Door"
+ ],
+ "groups": {
+  "COL_Accumulator": {
+   "meshes": 35,
+   "tris": 30312
+  },
+  "COL_Architecture": {
+   "meshes": 134,
+   "tris": 56588
+  },
+  "COL_Cabin": {
+   "meshes": 38,
+   "tris": 22424
+  },
+  "COL_Cameras": {
+   "meshes": 0,
+   "tris": 0
+  },
+  "COL_Console": {
+   "meshes": 73,
+   "tris": 13560
+  },
+  "COL_Environment": {
+   "meshes": 219,
+   "tris": 62136
+  },
+  "COL_Lights": {
+   "meshes": 0,
+   "tris": 0
+  },
+  "COL_Props": {
+   "meshes": 68,
+   "tris": 28056
+  }
+ },
+ "images": [
+  {
+   "name": "TEX_Sky_Storm",
+   "packed": true,
+   "size": [
+    3072,
+    2048
+   ]
+  },
+  {
+   "name": "TEX_Sky_Storm_Streak",
+   "packed": true,
+   "size": [
+    3072,
+    2048
+   ]
+  }
+ ],
+ "external_files": [],
+ "missing_files": [],
+ "cameras": [
+  "CAM_Hero",
+  "CAM_Review_Accumulator",
+  "CAM_Review_Back",
+  "CAM_Review_Cabin",
+  "CAM_Review_Console",
+  "CAM_Review_ThreeQuarter"
+ ],
+ "scene_camera": "CAM_Hero",
+ "lights": [
+  "LGT_Cabin_Interior",
+  "LGT_Discharge_Bolt",
+  "LGT_Discharge_Core",
+  "LGT_Fill_Front",
+  "LGT_Key_StormBreak",
+  "LGT_Lantern_1",
+  "LGT_Lantern_2",
+  "LGT_Rim_BackRight"
+ ],
+ "render": {
+  "engine": "CYCLES",
+  "res": [
+   2304,
+   1536
+  ],
+  "pct": 100,
+  "filepath": "//renders\\final.png",
+  "format": "PNG"
+ },
+ "cycles": {
+  "device": "CPU",
+  "samples": 256,
+  "adaptive": true,
+  "denoise": true
+ },
+ "color": {
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.0
+ },
+ "compositor": "COMP_StormStation",
+ "world": "WORLD_Storm",
+ "unit": {
+  "system": "METRIC",
+  "scale_length": 1.0
+ },
+ "bad_names": [],
+ "non_unit_world_scale": [],
+ "meshes_with_own_transform": {
+  "loc": 0,
+  "rot": 0,
+  "scale": 0
+ },
+ "frame": [
+  1,
+  250,
+  1
+ ]
+}

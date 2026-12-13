@@ -2,9 +2,9 @@
 """build_city.py — 城市漫游数据管线第 2 段：Blender headless 读 city.json → city.glb + city_meta.json
 
 用法（建模必须在 Blender 内运行）：
-  "D:/04_工具/Blender/5.0.0/blender.exe" -b -P scripts/build_city.py -- \
+  "<Blender 安装目录>/blender.exe" -b -P scripts/build_city.py -- \
       --in assets/data/city.json --out assets/city.glb --meta assets/city_meta.json
-  "D:/04_工具/Blender/5.0.0/blender.exe" -b -P scripts/build_city.py -- --check
+  "<Blender 安装目录>/blender.exe" -b -P scripts/build_city.py -- --check
 """
 import argparse
 import hashlib

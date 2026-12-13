@@ -1,0 +1,746 @@
+{
+  "generated_at": "2026-12-02T19:35:45+08:00",
+  "environment": {
+    "browser": "Chrome headless (Playwright channel=chrome)",
+    "viewport": "1280x720（parts 为 1280x800）",
+    "network": "默认拦截全部非 127.0.0.1 请求；知识图谱另做一次 CDN→本地替换的功能验证",
+    "note": "无头 Chrome d3d11 的 fps/三角面仅用于横向对比，不代表真实 GPU 表现"
+  },
+  "facts": {
+    "run_city": {
+      "city": {
+        "buildings": 1140,
+        "lamps": 2872,
+        "roads": 1,
+        "water": 1
+      },
+      "life": {
+        "cars": 179,
+        "peds": 200
+      },
+      "furn": {
+        "crosswalks": 12,
+        "lights": 134,
+        "stops": 87,
+        "trees": 650,
+        "treesReal": 42
+      }
+    }
+  },
+  "projects": {
+    "city-roam": {
+      "console": [],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": true,
+        "seconds": 2.5,
+        "frames": 192,
+        "fps": 76.8,
+        "tris_per_frame": 233252.0,
+        "draw_calls_per_frame": 5237.0
+      }
+    },
+    "3d-scene-knowledge-graph": {
+      "console": [
+        {
+          "type": "warning",
+          "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        }
+      ],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": true,
+        "seconds": 1.5,
+        "frames": 249,
+        "fps": 166.0,
+        "tris_per_frame": 24520.0,
+        "draw_calls_per_frame": 17.0
+      }
+    },
+    "model-classifier": {
+      "console": [
+        {
+          "type": "warning",
+          "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        },
+        {
+          "type": "warning",
+          "text": "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."
+        }
+      ],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": true,
+        "seconds": 2.0,
+        "frames": 467,
+        "fps": 233.5,
+        "tris_per_frame": 327692.0,
+        "draw_calls_per_frame": 201.8
+      }
+    },
+    "parts-showcase": {
+      "console": [
+        {
+          "type": "warning",
+          "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        },
+        {
+          "type": "warning",
+          "text": "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."
+        }
+      ],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": true,
+        "seconds": 1.5,
+        "frames": 249,
+        "fps": 166.0,
+        "tris_per_frame": 48662.0,
+        "draw_calls_per_frame": 113.0
+      }
+    },
+    "resource-hub": {
+      "console": [],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": false
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "D2-FEAT-city-buildings",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "1140 栋建筑加载",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "__city={'buildings': 1140, 'lamps': 2872, 'roads': 1, 'water': 1}；按 base name 去重后的唯一建筑数",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-life",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "179 车（动态 80–260）/ 200 行人",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "__cityLife={'cars': 179, 'peds': 200}；车数由道路总长公式动态计算（80–260），本场景 179",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-furniture",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "街道家具与绿化计数",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "__furniture={'crosswalks': 12, 'lights': 134, 'stops': 87, 'trees': 650, 'treesReal': 42}",
+      "detail": "",
+      "fix": "核对实例化数量与 README"
+    },
+    {
+      "id": "D2-FEAT-city-daynight",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "昼夜循环状态变化",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "day={'sun': 1.6500000000000001, 'sky': '9db8d0', 'fog': '9db8d0', 'lamp': 0, 'glass': 0.04} night={'sun': 0.05, 'sky': '0a1226', 'fog': '0a1226', 'lamp': 2, 'glass': 0.7000000000000001}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-card",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "点击建筑信息卡",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "hit=bld_177930863 shown=True name='未命名建筑'",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-fp",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "F 第一人称 / Esc 退出",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "按键生效=True API生效=True hint='第一人称：WASD 移动 · 鼠标环视（指针锁定失败时按住拖拽） · Esc 退'",
+      "detail": "",
+      "fix": "确认键盘监听捕获 F/Esc"
+    },
+    {
+      "id": "D2-FEAT-city-cruise",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "P 夜景巡航 / 任意键退出",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "按键生效=True 巡航中=True 退出后=False",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-errors",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "页面自探针 0 错误",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "window.__errors=[]",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-city-roam-load",
+      "project": "city-roam",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-city-roam-console",
+      "project": "city-roam",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-city-roam-http",
+      "project": "city-roam",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-city-roam-offline",
+      "project": "city-roam",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-city-roam",
+      "project": "city-roam",
+      "dimension": "D4",
+      "title": "运行时性能采样",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "fps≈76.8（无头 Chrome d3d11，仅参考）｜三角面/帧≈233252｜draw calls/帧≈5237.0",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-kg-load",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D2",
+      "title": "知识图谱与场景加载",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "__viewer.state={'objects': 9, 'pose': 'stand', 'edges': 7, 'selected': -1}；知识图谱 11 节点 = 9 Object + Scene + Person",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-kg-anims",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D2",
+      "title": "动画栏 257 项",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "option 数=257",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-kg-query",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D2",
+      "title": "中文查询「靠墙」过滤联动",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "{\"total\": 1, \"visible\": 1, \"text\": \"查询命中 1 条 清除靠左墙lean · 0.3cm\"}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-kg-play",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D2",
+      "title": "动作播放（walk）",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "{\"influences\": [0, 0, 0, 0], \"nInfluences\": 36, \"nonzero\": [[27, 0.96], [28, 0.04]], \"actionTime\": 0.9, \"actionRunning\": true, \"paused\": false, \"pos0\": [0.06, 1.6, 0.28, 0.06, 1.59, 0.28], \"nMorph\": 35, \"relative\": true, \"count\": 10475, \"visible\": true, \"inSce",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-load",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-console",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-http",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-offline",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-3d-scene-knowledge-graph",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D4",
+      "title": "运行时性能采样",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "fps≈166.0（无头 Chrome d3d11，仅参考）｜三角面/帧≈24520｜draw calls/帧≈17.0",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-cls-wall",
+      "project": "model-classifier",
+      "dimension": "D2",
+      "title": "40 类展墙加载",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "cells=40",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-cls-oa",
+      "project": "model-classifier",
+      "dimension": "D2",
+      "title": "测试集 OA 徽标显示",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "oaBadge='测试集 OA 59.6% · top5 88.5%'",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-cls-random",
+      "project": "model-classifier",
+      "dimension": "D2",
+      "title": "随机样本识别流程",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "{\"main\": \"\\n    笔记本laptop\\n    置信度 96.6% · 推断 33 ms\\n  \", \"zh\": \"笔记本\", \"truth\": \"✓ 判断正确：真实类别就是 笔记本\", \"top5\": \"笔记本laptop\\n      \\n      96.6%椅子chair\\n      \\n      1.6%游戏主机xbox\\n      \\n      0.4%床\", \"err\": \"\"}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-cls-upload",
+      "project": "model-classifier",
+      "dimension": "D2",
+      "title": "OBJ 上传识别（齿轮）",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "before='\\n    笔记本laptop\\n    置信度 96.6% · 推断 33 ms\\n  ' after={\"main\": \"\\n    书架bookshelf\\n    置信度 80.4% · 推断 28 ms\\n  \", \"zh\": \"书架\", \"stage\": \"📤 上传模型「gear.obj」 · AI 判断 书架\", \"err\": \"\", \"visible\": false}",
+      "detail": "",
+      "fix": "确认 handleFile→demoClassify 异步链与 stageTag/predMain 更新时机"
+    },
+    {
+      "id": "D1-RUN-model-classifier-load",
+      "project": "model-classifier",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-model-classifier-console",
+      "project": "model-classifier",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-model-classifier-http",
+      "project": "model-classifier",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-model-classifier-offline",
+      "project": "model-classifier",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-model-classifier",
+      "project": "model-classifier",
+      "dimension": "D4",
+      "title": "运行时性能采样",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "fps≈233.5（无头 Chrome d3d11，仅参考）｜三角面/帧≈327692｜draw calls/帧≈201.8",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-count",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "10 个零件加载",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "partEntries=10",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-select",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "悬停/点击打开详情侧栏",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "sidebar.show=True name='直齿轮' labels=['直齿轮', '深沟球轴承', '法兰盘', '六角螺栓', 'L 型支架', '台阶轴', 'V 带轮', '90° 弯管接头', '六角螺母', '平垫圈']",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-explode",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "轴承 11 壳爆炸拆解",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "exploded=True shells=11 spread=0.493",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-wireframe",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "单壳零件线框切换",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "wireframeOn=True",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-twin",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "数字孪生故障注入/重置",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "faulted=True panel故障=True reset=True",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-parts-memory",
+      "project": "parts-showcase",
+      "dimension": "D4",
+      "title": "GPU 资源计数",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "geometries=63 textures=15（README 声称 geometries=63）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-parts-showcase-load",
+      "project": "parts-showcase",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-parts-showcase-console",
+      "project": "parts-showcase",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-parts-showcase-http",
+      "project": "parts-showcase",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-parts-showcase-offline",
+      "project": "parts-showcase",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-parts-showcase",
+      "project": "parts-showcase",
+      "dimension": "D4",
+      "title": "运行时性能采样",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "fps≈166.0（无头 Chrome d3d11，仅参考）｜三角面/帧≈48662｜draw calls/帧≈113.0",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-parts-degrade",
+      "project": "parts-showcase",
+      "dimension": "D2",
+      "title": "sensors.json 缺失降级",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "panelOffline=True parts=10",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-rh-render",
+      "project": "resource-hub",
+      "dimension": "D2",
+      "title": "数据驱动分区渲染计数",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "counts={'official-docs': 12, 'skills': 37, 'tools': 6, 'learning': 5, 'community': 8, 'workflow-refs': 7, 'skillsCards': 4, 'skillsRows': 33, 'workflowSteps': 6} expected={'official-docs': 12, 'skills': 37, 'tools': 6, 'learning': 5, 'community': 8, 'workflow-refs': 7, 'workflowSteps': 6, 'skillsCards': 4, 'skillsRows': 33}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-rh-search",
+      "project": "resource-hub",
+      "dimension": "D2",
+      "title": "分区搜索与清空恢复",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "draco: hits=8/81 dim=73；清空后dim=0",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-rh-empty",
+      "project": "resource-hub",
+      "dimension": "D2",
+      "title": "零命中提示",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "no-result visible=True",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-rh-tutorial",
+      "project": "resource-hub",
+      "dimension": "D2",
+      "title": "教程弹窗 Markdown 渲染",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "{\"title\": \"Blender 建模与优化 · 实战教程\", \"body\": \"工作流 1/5 · Blender 建模与优化对应 data/workflow.json step-1。目标：把模型建出来之前，先想清楚它要在 Web 上跑。为什么 Web 建模和影视建模不是一回事影视渲染可以每帧几分钟，Web 端每帧只有\", \"hasMarkup\": true}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-resource-hub-load",
+      "project": "resource-hub",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-resource-hub-console",
+      "project": "resource-hub",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-resource-hub-http",
+      "project": "resource-hub",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-resource-hub-offline",
+      "project": "resource-hub",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    }
+  ],
+  "summary": {
+    "checks": 51,
+    "pass": 51,
+    "partial": 0,
+    "fail": 0,
+    "not_verified": 0
+  }
+}

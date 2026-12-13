@@ -1,0 +1,16 @@
+{
+ "task_id": "7713887747685846825",
+ "task_dir": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887747685846825",
+ "prompt": "C:\\Users\\25714\\Desktop\\白膜接单\\2026-12-4\\7713887747685846825\\7713887747685846825.txt",
+ "refs": [
+  "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_01.png",
+  "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_02.png",
+  "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_03.png",
+  "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_04.png",
+  "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_05.png",
+  "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_06.png",
+  "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_07.png",
+  "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_08.png"
+ ],
+ "prepared_at": "2026-12-05T11:46:17"
+}

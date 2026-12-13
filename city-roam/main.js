@@ -142,10 +142,13 @@ new GLTFLoader().load(
     scene.add(city);
 
     city.updateMatrixWorld(true);
+    const uniqueBldNames = new Set();
     city.traverse((o) => {
       if (!o.isMesh) return;
       if (o.name.startsWith('bld_')) {
         state.buildingMeshes.push(o);
+        // GLTFLoader 会把多材质组派生为 name_1/name_2；统计按 base name 去重
+        uniqueBldNames.add(o.name.replace(/_\d+$/, ''));
         state.buildingBoxes.push({ name: o.name, box: new THREE.Box3().setFromObject(o) });
       }
       if (o.material && o.material.name) {
@@ -165,7 +168,7 @@ new GLTFLoader().load(
       else if (o.name === 'roads') roadsN++;
       else if (o.name === 'water') waterN++;
     });
-    window.__city = { buildings: state.buildingMeshes.length, lamps, roads: roadsN, water: waterN };
+    window.__city = { buildings: uniqueBldNames.size, lamps, roads: roadsN, water: waterN };
 
     fetch('./assets/city_meta.json')
       .then(r => r.json())

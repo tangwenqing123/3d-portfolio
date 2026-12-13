@@ -37,14 +37,16 @@ python -m http.server 8793
 ## AI 模型（诚实性）
 
 - **架构**：PointNet-lite —— 逐点共享 MLP(3→64→128→256，BatchNorm+ReLU) → 逐点 max-pool →
-  FC(128，BN+ReLU+Dropout0.5) → 40 类 softmax，共 81,960 参数。
+  FC(128，BN+ReLU+Dropout0.5) → 40 类 softmax，共 79,656 参数（`model.json.metrics.params` 实测）。
   不含 T-Net 对齐层（轻量版），以**随机偏航旋转增强**替代，因此上传任意朝向的模型也可识别。
 - **训练**：纯 numpy 实现（Adam + BatchNorm + Dropout + max-pool 反传 scatter，全部手写），
   ModelNet40 官方 train 9,843 样本，每样本表面积加权采样 1024 点；训练期每 batch 随机取
   512 点子集 + 偏航旋转 + σ=0.02 抖动增强。
-- **测试集成绩（官方 test 2,468 样本，1024 点，导出权重）**：OA **XX.X%**，top-5 **XX.X%**。
+- **测试集成绩（官方 test 2,468 样本，1024 点，导出权重）**：OA **59.6%**，top-5 **88.5%**。
   参考：PointNet 原论文（T-Net 完整版）约 89.2% OA —— 本模型为求职演示用途的轻量实现，
   误差主要来自无 T-Net 与全局特征维度缩减，页面顶部徽标即为真实测试集 OA。
+- **当前权重状态**：`training_report.json` 仅有 4 个 epoch（`status="training"`，best epoch=4），
+  本仓库 `weights.bin` 即来自该次运行，**不是 40 epoch 完整训练**；页面徽标显示的 59.6% 与此对应。
 - **推理**：浏览器端纯 JS 矩阵运算（无 TensorFlow.js 等运行时），单次前向约 50-100ms；
   BN 折叠进卷积权重后推理。
 - **输入约定**：任意模型 → 三角形汤 → 表面积加权采样（与训练管线同一实现规则）→
@@ -76,10 +78,11 @@ python -I scripts/extract_dataset.py
 # ③ 展示资产：每类 2 代表模型 → GLB + 2048 点云包 + manifest（确定性挑选）
 python -I scripts/build_showcase.py --check
 
-# ④ 训练集：全量 12,311 OFF → 1024 点 float16 npz（约 X 分钟）
+# ④ 训练集：全量 12,311 OFF → 1024 点 float16 npz（耗时视机器而定）
 python -I scripts/build_dataset.py --check
 
 # ⑤ 训练 PointNet-lite（纯 numpy，Adam，早停）→ weights.bin + model.json + 报告
+# 完整训练建议 40 epoch；当前仓库权重来自 4 epoch 运行，重跑后用新报告替换 README 数字
 python -I scripts/train_pointnet.py --points 512 --epochs 40
 
 # ⑥ 管线自检

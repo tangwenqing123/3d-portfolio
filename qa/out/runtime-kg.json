@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-12-02T19:34:49+08:00",
+  "environment": {
+    "browser": "Chrome headless (Playwright channel=chrome)",
+    "viewport": "1280x720（parts 为 1280x800）",
+    "network": "默认拦截全部非 127.0.0.1 请求；知识图谱另做一次 CDN→本地替换的功能验证",
+    "note": "无头 Chrome d3d11 的 fps/三角面仅用于横向对比，不代表真实 GPU 表现"
+  },
+  "facts": {},
+  "projects": {
+    "3d-scene-knowledge-graph": {
+      "console": [
+        {
+          "type": "warning",
+          "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        }
+      ],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": true,
+        "seconds": 1.5,
+        "frames": 249,
+        "fps": 166.0,
+        "tris_per_frame": 24520.0,
+        "draw_calls_per_frame": 17.0
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "D2-FEAT-kg-load",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D2",
+      "title": "知识图谱与场景加载",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "__viewer.state={'objects': 9, 'pose': 'stand', 'edges': 7, 'selected': -1}；知识图谱 11 节点 = 9 Object + Scene + Person",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-kg-anims",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D2",
+      "title": "动画栏 257 项",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "option 数=257",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-kg-query",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D2",
+      "title": "中文查询「靠墙」过滤联动",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "{\"total\": 1, \"visible\": 1, \"text\": \"查询命中 1 条 清除靠左墙lean · 0.3cm\"}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-kg-play",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D2",
+      "title": "动作播放（walk）",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "{\"influences\": [0, 0, 0, 0], \"nInfluences\": 36, \"nonzero\": [[27, 0.96], [28, 0.04]], \"actionTime\": 0.9, \"actionRunning\": true, \"paused\": false, \"pos0\": [0.06, 1.6, 0.28, 0.06, 1.59, 0.28], \"nMorph\": 35, \"relative\": true, \"count\": 10475, \"visible\": true, \"inSce",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-load",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-console",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-http",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-offline",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-3d-scene-knowledge-graph",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D4",
+      "title": "运行时性能采样",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "fps≈166.0（无头 Chrome d3d11，仅参考）｜三角面/帧≈24520｜draw calls/帧≈17.0",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-3d-scene-knowledge-graph-offline",
+      "project": "3d-scene-knowledge-graph",
+      "dimension": "D1",
+      "title": "断网可用性（未替换 CDN）",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "__viewer 可用=True；pageerror=[]；拦截外链=0 次",
+      "detail": "importmap 指向 jsdelivr，断网时模块加载失败",
+      "fix": "本地化 three.module.min.js 与 addons"
+    }
+  ],
+  "summary": {
+    "checks": 10,
+    "pass": 10,
+    "partial": 0,
+    "fail": 0,
+    "not_verified": 0
+  }
+}
