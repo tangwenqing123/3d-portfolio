@@ -96,9 +96,8 @@ cd blender-pipeline && python -m unittest discover -s tests
 
 | 分支 | 用途 |
 |---|---|
-| `all-projects`（默认） | 6 个项目全集，推荐使用 |
-| `main` / `city-roam` / `studio-hub` | 阶段性开发分支，保留完整提交历史 |
-| `feat/blender-studio-plugin` | blender-studio 插件，以及 2026-12-02 质检整改和 12 月新增项目；尚未合并到 `all-projects` |
+| `all-projects`（默认） | 全部项目全集（含 2026-12 的质检整改与新增目录），推荐使用 |
+| `main` / `city-roam` / `studio-hub` / `feat/blender-studio-plugin` | 阶段性开发分支，已合并，保留完整提交历史 |
 
 ## 验收记录
 
