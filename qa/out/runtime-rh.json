@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-02T19:34:17+08:00",
+  "environment": {
+    "browser": "Chrome headless (Playwright channel=chrome)",
+    "viewport": "1280x720（parts 为 1280x800）",
+    "network": "默认拦截全部非 127.0.0.1 请求；知识图谱另做一次 CDN→本地替换的功能验证",
+    "note": "无头 Chrome d3d11 的 fps/三角面仅用于横向对比，不代表真实 GPU 表现"
+  },
+  "facts": {},
+  "projects": {
+    "resource-hub": {
+      "console": [],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": false
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "D2-FEAT-rh-render",
+      "project": "resource-hub",
+      "dimension": "D2",
+      "title": "数据驱动分区渲染计数",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "counts={'official-docs': 12, 'skills': 37, 'tools': 6, 'learning': 5, 'community': 8, 'workflow-refs': 7, 'skillsCards': 4, 'skillsRows': 33, 'workflowSteps': 6} expected={'official-docs': 12, 'skills': 37, 'tools': 6, 'learning': 5, 'community': 8, 'workflow-refs': 7, 'workflowSteps': 6, 'skillsCards': 4, 'skillsRows': 33}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-rh-search",
+      "project": "resource-hub",
+      "dimension": "D2",
+      "title": "分区搜索与清空恢复",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "draco: hits=8/81 dim=73；清空后dim=0",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-rh-empty",
+      "project": "resource-hub",
+      "dimension": "D2",
+      "title": "零命中提示",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "no-result visible=True",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-rh-tutorial",
+      "project": "resource-hub",
+      "dimension": "D2",
+      "title": "教程弹窗 Markdown 渲染",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "{\"title\": \"Blender 建模与优化 · 实战教程\", \"body\": \"工作流 1/5 · Blender 建模与优化对应 data/workflow.json step-1。目标：把模型建出来之前，先想清楚它要在 Web 上跑。为什么 Web 建模和影视建模不是一回事影视渲染可以每帧几分钟，Web 端每帧只有\", \"hasMarkup\": true}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-resource-hub-load",
+      "project": "resource-hub",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-resource-hub-console",
+      "project": "resource-hub",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-resource-hub-http",
+      "project": "resource-hub",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-resource-hub-offline",
+      "project": "resource-hub",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    }
+  ],
+  "summary": {
+    "checks": 8,
+    "pass": 8,
+    "partial": 0,
+    "fail": 0,
+    "not_verified": 0
+  }
+}

@@ -1,0 +1,545 @@
+{
+  "generated_at": "2026-12-02T19:35:51+08:00",
+  "checks": [
+    {
+      "id": "D5-SMOKE-ingest",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "ingest 幂等",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "exit=0/0，counts 相同=True，counts={\"resource_categories\": 6, \"resources\": 42, \"skill_packs\": 5, \"skills\": 40, \"workflow_steps\": 6, \"workflow_points\": 24, \"matrix_entries\": 26, \"corpus_docs\": 44, \"corpus_chunks\": 42",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-search",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "search / matrix 命令可用",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "search exit=0 keys=['corpus', 'resources', 'skills', 'matrix']；matrix exit=0 type=list len=1",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-setup",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "临时项目立项/开阶段",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "project new=0 stage start=0 gate_items=5",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-gate-reject",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "未验收 stage pass 被拒",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "exit=2，stderr={\n  \"error\": \"阶段不能通过：未验收: 面数在预算内（Statistics 确认 tris 数）；未验收: UV 无重叠、接缝合理；未验收: 物体原点在合理位置（便于旋转/定位）；未验收: 应用全部变换（Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异；未验收: 命名符合「材质名__零件名」约定，无",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-evidence-reject",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "证据文件不存在时 pass 被拒",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "exit=2，stderr={\n  \"error\": \"evidence 必须是仓库内存在的文件（相对路径）: qa/out/does-not-exist.json\"\n}\n",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-skip-reason",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "skip 无理由被拒",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "exit=2，stderr={\n  \"error\": \"skip 必须带 detail 说明\"\n}\n",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-stage-pass",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "完整验收后 stage pass 放行",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "accept exit=0；stage pass exit=0，stdout={\n  \"stage_id\": \"qa-smoke-probe-step-1\",\n  \"status\": \"passed\",\n  \"passed_at\": \"2026-12-02T19:35:49\",\n  \"items\": [\n    {\n      \"item\": \"面数在预算内（Statistics 确认 tris",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-budget-reject",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "资产超预算时 stage pass 被拒",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "asset id=1；stage pass exit=2，stderr={\n  \"error\": \"阶段不能通过：验收失败: 材质用 Principled BSDF（别的节点树导出 glTF 会丢）（实测 tris=999999，预算 tris_main=[5000, 50000]）；预算超标: qa-model tris=999999 不在 tris_main [5000, 50000]\"\n}\n",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-done-reject",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "未完成全部阶段时 project done 被拒",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "exit=2，stderr={\n  \"error\": \"以下阶段未通过，项目不能 done: ['qa-smoke-probe-step-2', 'qa-smoke-probe-step-3', 'qa-smoke-probe-step-4', 'qa-smoke-probe-step-5', 'qa-smoke-probe-step-6']\"\n",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-json",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "命令输出 UTF-8 JSON",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "25 条命令，成功命令中非 JSON=0",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D5-SMOKE-cleanup",
+      "project": "studio",
+      "dimension": "D5",
+      "title": "冒烟清理临时项目与库",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "已删除 studio/projects/qa-smoke-probe 与临时 sqlite",
+      "detail": "",
+      "fix": ""
+    }
+  ],
+  "commands": [
+    {
+      "args": [
+        "ingest"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"counts\": {\n    \"resource_categories\": 6,\n    \"resources\": 42,\n    \"skill_packs\": 5,\n    \"skills\": 40,\n    \"workflow_steps\": 6,\n    \"workflow_points\": 24,\n    \"matrix_entries\": 26,\n    \"corpus_docs\": 44,\n    \"corpus_chunks\": 426\n  },\n  \"changed\": [\n    \"resource-hub/data/resources.json\",\n    \"resource-hub/data/skills.json\",\n    \"resource-hub/data/workflow.json\",\n    \"resource-hub/data/matrix.j",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "ingest"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"counts\": {\n    \"resource_categories\": 6,\n    \"resources\": 42,\n    \"skill_packs\": 5,\n    \"skills\": 40,\n    \"workflow_steps\": 6,\n    \"workflow_points\": 24,\n    \"matrix_entries\": 26,\n    \"corpus_docs\": 44,\n    \"corpus_chunks\": 426\n  },\n  \"changed\": [],\n  \"unchanged\": [\n    \"resource-hub/data/resources.json\",\n    \"resource-hub/data/skills.json\",\n    \"resource-hub/data/workflow.json\",\n    \"resourc",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "search",
+        "材质"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"corpus\": [\n    {\n      \"chunk_id\": 395,\n      \"doc_id\": \"resource-hub/content/workflow/01-blender-modeling.md\",\n      \"section\": \"四个关键动作\",\n      \"snippet\": \"= 1 米，相机和物理参数都依赖它。 ### 4. 命名规范 - 页面约定：**材质名__零件名**（如 `steel__gear_body`）。好处是 GLB 加载后可直接 `scene.getObjectByName()` 定位零件，做信息卡/高亮（parts-showcase 的零件交互就是这么做的）。 - 导出前清理：Blender 大纲视图里删掉孤\",\n      \"source_path\": \"resource-hub/content/workflow/01-",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "matrix",
+        "降面"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "[\n  {\n    \"id\": \"lowpoly-decimate\",\n    \"task\": \"CAD/高模降面为 Web 资产\",\n    \"skill\": \"threejs-product-lowpoly\",\n    \"workflow_step\": 1,\n    \"matched_keywords\": [\n      \"降面\"\n    ],\n    \"sources\": [\n      \"content/workflow/01-blender-modeling.md\",\n      \"content/workflow/03-export-optimize.md\"\n    ]\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "project",
+        "new",
+        "qa-smoke-probe",
+        "--title",
+        "QA 冒烟",
+        "--brief",
+        "qa/out/studio-smoke-brief.md"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": \"qa-smoke-probe\",\n  \"name\": \"qa-smoke-probe\",\n  \"title\": \"QA 冒烟\",\n  \"status\": \"planning\",\n  \"budgets\": {\n    \"tris_main\": [\n      5000,\n      50000\n    ],\n    \"tris_building\": [\n      2000,\n      20000\n    ],\n    \"tris_background\": [\n      0,\n      500\n    ],\n    \"texture_max\": 2048,\n    \"compression\": \"draco\"\n  },\n  \"stages\": 6\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "stage",
+        "start",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": \"qa-smoke-probe-step-1\",\n  \"project_id\": \"qa-smoke-probe\",\n  \"number\": 1,\n  \"status\": \"active\",\n  \"gate_items\": 5\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "stage",
+        "pass",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1"
+      ],
+      "exit": 2,
+      "json_ok": false,
+      "stdout": "",
+      "stderr": "{\n  \"error\": \"阶段不能通过：未验收: 面数在预算内（Statistics 确认 tris 数）；未验收: UV 无重叠、接缝合理；未验收: 物体原点在合理位置（便于旋转/定位）；未验收: 应用全部变换（Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异；未验收: 命名符合「材质名__零件名」约定，无遗留默认名 Cube.001\"\n}\n"
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1",
+        "--item",
+        "面数在预算内",
+        "--result",
+        "pass",
+        "--evidence",
+        "qa/out/does-not-exist.json"
+      ],
+      "exit": 2,
+      "json_ok": false,
+      "stdout": "",
+      "stderr": "{\n  \"error\": \"evidence 必须是仓库内存在的文件（相对路径）: qa/out/does-not-exist.json\"\n}\n"
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1",
+        "--item",
+        "UV 无重叠",
+        "--result",
+        "skip"
+      ],
+      "exit": 2,
+      "json_ok": false,
+      "stdout": "",
+      "stderr": "{\n  \"error\": \"skip 必须带 detail 说明\"\n}\n"
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1",
+        "--item",
+        "面数在预算内",
+        "--result",
+        "pass",
+        "--evidence",
+        "qa/out/static.json"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 1,\n  \"stage_id\": \"qa-smoke-probe-step-1\",\n  \"item\": \"面数在预算内（Statistics 确认 tris 数）\",\n  \"result\": \"pass\",\n  \"evidence\": \"qa/out/static.json\",\n  \"detail\": null\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1",
+        "--item",
+        "UV 无重叠",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：不适用"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 2,\n  \"stage_id\": \"qa-smoke-probe-step-1\",\n  \"item\": \"UV 无重叠、接缝合理\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：不适用\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1",
+        "--item",
+        "物体原点在合",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：不适用"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 3,\n  \"stage_id\": \"qa-smoke-probe-step-1\",\n  \"item\": \"物体原点在合理位置（便于旋转/定位）\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：不适用\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1",
+        "--item",
+        "应用全部变换",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：不适用"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 4,\n  \"stage_id\": \"qa-smoke-probe-step-1\",\n  \"item\": \"应用全部变换（Ctrl+A）——未应用的旋转/缩放会导致导出后朝向诡异\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：不适用\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1",
+        "--item",
+        "命名符合「材",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：不适用"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 5,\n  \"stage_id\": \"qa-smoke-probe-step-1\",\n  \"item\": \"命名符合「材质名__零件名」约定，无遗留默认名 Cube.001\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：不适用\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "stage",
+        "pass",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "1"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"stage_id\": \"qa-smoke-probe-step-1\",\n  \"status\": \"passed\",\n  \"passed_at\": \"2026-12-02T19:35:49\",\n  \"items\": [\n    {\n      \"item\": \"面数在预算内（Statistics 确认 tris 数）\",\n      \"result\": \"pass\",\n      \"evidence\": \"qa/out/static.json\"\n    },\n    {\n      \"item\": \"UV 无重叠、接缝合理\",\n      \"result\": \"skip\",\n      \"evidence\": null\n    },\n    {\n      \"item\": \"物体原点在合理位置（便于旋转/定位）\",\n      \"result\": \"skip\",\n      \"ev",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "stage",
+        "start",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "2"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": \"qa-smoke-probe-step-2\",\n  \"project_id\": \"qa-smoke-probe\",\n  \"number\": 2,\n  \"status\": \"active\",\n  \"gate_items\": 5\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "asset",
+        "add",
+        "--project",
+        "qa-smoke-probe",
+        "--kind",
+        "model",
+        "--name",
+        "qa-model",
+        "--path",
+        "qa/out/static.json"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 1,\n  \"project_id\": \"qa-smoke-probe\",\n  \"stage_id\": null,\n  \"kind\": \"model\",\n  \"name\": \"qa-model\",\n  \"rel_path\": \"qa/out/static.json\",\n  \"note\": \"\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "asset",
+        "version",
+        "--project",
+        "qa-smoke-probe",
+        "--asset-id",
+        "1",
+        "--path",
+        "qa/out/static.json",
+        "--tris",
+        "999999",
+        "--slot",
+        "tris_main"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 1,\n  \"asset_id\": 1,\n  \"version\": 1,\n  \"rel_path\": \"qa/out/static.json\",\n  \"bytes\": 61246,\n  \"tris\": 999999,\n  \"budget_slot\": \"tris_main\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "2",
+        "--item",
+        "材质用 Pr",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：预算测试"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 6,\n  \"stage_id\": \"qa-smoke-probe-step-2\",\n  \"item\": \"材质用 Principled BSDF（别的节点树导出 glTF 会丢）\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：预算测试\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "2",
+        "--item",
+        "贴图通道连接",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：预算测试"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 7,\n  \"stage_id\": \"qa-smoke-probe-step-2\",\n  \"item\": \"贴图通道连接正确（BaseColor→Base Color，非 RGB 混到 Roughness）\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：预算测试\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "2",
+        "--item",
+        "导出后在 t",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：预算测试"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 8,\n  \"stage_id\": \"qa-smoke-probe-step-2\",\n  \"item\": \"导出后在 three.js 编辑器或 gltf.report 里抽查材质是否还原\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：预算测试\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "2",
+        "--item",
+        "烘焙贴图：U",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：预算测试"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 9,\n  \"stage_id\": \"qa-smoke-probe-step-2\",\n  \"item\": \"烘焙贴图：UV 无重叠（工作流 1 的前提）、分辨率 ≤ 2048\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：预算测试\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "accept",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "2",
+        "--item",
+        "透明材质：a",
+        "--result",
+        "skip",
+        "--detail",
+        "QA 冒烟：预算测试"
+      ],
+      "exit": 0,
+      "json_ok": true,
+      "stdout": "{\n  \"id\": 10,\n  \"stage_id\": \"qa-smoke-probe-step-2\",\n  \"item\": \"透明材质：alpha 模式在导出面板选 Blend/Mask，Three.js 侧确认 depthWrite 行为\",\n  \"result\": \"skip\",\n  \"evidence\": null,\n  \"detail\": \"QA 冒烟：预算测试\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "stage",
+        "pass",
+        "--project",
+        "qa-smoke-probe",
+        "--number",
+        "2"
+      ],
+      "exit": 2,
+      "json_ok": false,
+      "stdout": "",
+      "stderr": "{\n  \"error\": \"阶段不能通过：验收失败: 材质用 Principled BSDF（别的节点树导出 glTF 会丢）（实测 tris=999999，预算 tris_main=[5000, 50000]）；预算超标: qa-model tris=999999 不在 tris_main [5000, 50000]\"\n}\n"
+    },
+    {
+      "args": [
+        "project",
+        "done",
+        "qa-smoke-probe",
+        "--approved-by",
+        "qa"
+      ],
+      "exit": 2,
+      "json_ok": false,
+      "stdout": "",
+      "stderr": "{\n  \"error\": \"以下阶段未通过，项目不能 done: ['qa-smoke-probe-step-2', 'qa-smoke-probe-step-3', 'qa-smoke-probe-step-4', 'qa-smoke-probe-step-5', 'qa-smoke-probe-step-6']\"\n}\n"
+    }
+  ],
+  "summary": {
+    "checks": 11,
+    "pass": 11,
+    "fail": 0,
+    "partial": 0
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "generated_at": "2026-12-02T19:33:38+08:00",
+  "environment": {
+    "browser": "Chrome headless (Playwright channel=chrome)",
+    "viewport": "1280x720（parts 为 1280x800）",
+    "network": "默认拦截全部非 127.0.0.1 请求；知识图谱另做一次 CDN→本地替换的功能验证",
+    "note": "无头 Chrome d3d11 的 fps/三角面仅用于横向对比，不代表真实 GPU 表现"
+  },
+  "facts": {
+    "run_city": {
+      "city": {
+        "buildings": 1140,
+        "lamps": 2872,
+        "roads": 1,
+        "water": 1
+      },
+      "life": {
+        "cars": 179,
+        "peds": 200
+      },
+      "furn": {
+        "crosswalks": 12,
+        "lights": 134,
+        "stops": 87,
+        "trees": 650,
+        "treesReal": 42
+      }
+    }
+  },
+  "projects": {
+    "city-roam": {
+      "console": [],
+      "pageerrors": [],
+      "http": [],
+      "requestfailed": [],
+      "external": [],
+      "metrics": {
+        "available": true,
+        "seconds": 2.5,
+        "frames": 192,
+        "fps": 76.8,
+        "tris_per_frame": 233252.0,
+        "draw_calls_per_frame": 5237.0
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "D2-FEAT-city-buildings",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "1140 栋建筑加载",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "__city={'buildings': 1140, 'lamps': 2872, 'roads': 1, 'water': 1}；按 base name 去重后的唯一建筑数",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-life",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "179 车（动态 80–260）/ 200 行人",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "__cityLife={'cars': 179, 'peds': 200}；车数由道路总长公式动态计算（80–260），本场景 179",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-furniture",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "街道家具与绿化计数",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "__furniture={'crosswalks': 12, 'lights': 134, 'stops': 87, 'trees': 650, 'treesReal': 42}",
+      "detail": "",
+      "fix": "核对实例化数量与 README"
+    },
+    {
+      "id": "D2-FEAT-city-daynight",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "昼夜循环状态变化",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "day={'sun': 1.6500000000000001, 'sky': '9db8d0', 'fog': '9db8d0', 'lamp': 0, 'glass': 0.04} night={'sun': 0.05, 'sky': '0a1226', 'fog': '0a1226', 'lamp': 2, 'glass': 0.7000000000000001}",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-card",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "点击建筑信息卡",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "hit=bld_177930863 shown=True name='未命名建筑'",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-fp",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "F 第一人称 / Esc 退出",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "按键生效=True API生效=True hint='第一人称：WASD 移动 · 鼠标环视（指针锁定失败时按住拖拽） · Esc 退'",
+      "detail": "",
+      "fix": "确认键盘监听捕获 F/Esc"
+    },
+    {
+      "id": "D2-FEAT-city-cruise",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "P 夜景巡航 / 任意键退出",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "按键生效=True 巡航中=True 退出后=False",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D2-FEAT-city-errors",
+      "project": "city-roam",
+      "dimension": "D2",
+      "title": "页面自探针 0 错误",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "window.__errors=[]",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-city-roam-load",
+      "project": "city-roam",
+      "dimension": "D1",
+      "title": "页面加载与初始化",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "入口在超时内完成初始化",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-city-roam-console",
+      "project": "city-roam",
+      "dimension": "D1",
+      "title": "控制台 0 错误",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "0 JS 错误",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-city-roam-http",
+      "project": "city-roam",
+      "dimension": "D1",
+      "title": "资源请求 0×4xx/5xx",
+      "status": "pass",
+      "weight": 2,
+      "severity": null,
+      "evidence": "全部响应 <400",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D1-RUN-city-roam-offline",
+      "project": "city-roam",
+      "dimension": "D1",
+      "title": "断网可用性",
+      "status": "pass",
+      "weight": 3,
+      "severity": null,
+      "evidence": "拦截全部非本地请求后正常加载（外链尝试 0 次）",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "id": "D4-PERF-city-roam",
+      "project": "city-roam",
+      "dimension": "D4",
+      "title": "运行时性能采样",
+      "status": "pass",
+      "weight": 1,
+      "severity": null,
+      "evidence": "fps≈76.8（无头 Chrome d3d11，仅参考）｜三角面/帧≈233252｜draw calls/帧≈5237.0",
+      "detail": "",
+      "fix": ""
+    }
+  ],
+  "summary": {
+    "checks": 13,
+    "pass": 13,
+    "partial": 0,
+    "fail": 0,
+    "not_verified": 0
+  }
+}

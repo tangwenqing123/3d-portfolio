@@ -2,16 +2,19 @@
 # 3D人-场景交互知识图谱 - Python 依赖
 # 分阶段按需安装：基础依赖必装；SMPL-X 相关依赖体积较大（含 torch），
 # 第2步需要时再安装，符合"磁盘空间有限、按需下载"的约束。
+#
+# 版本锁定为本机 2026-12-02 实测版本（Python 3.14 / Windows）。
+# CPU-only torch: pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
 # ============================================================
 
 # --- 基础依赖（第1步即需要） ---
-numpy>=1.24
-scipy>=1.10          # 第3步：cKDTree 接触计算
-trimesh>=4.0         # 场景网格处理 + GLB 导出
-pillow>=10.0         # trimesh glTF 导出器的图像后端
-pyyaml>=6.0          # 读取 config/config.yaml
-requests>=2.31       # 数据下载脚本（断点续传）
+numpy==2.4.6
+scipy==1.17.1          # 第3步：cKDTree 接触计算
+trimesh==5.1.0         # 场景网格处理 + GLB 导出
+pillow==12.3.0         # trimesh glTF 导出器的图像后端
+pyyaml==6.0.3          # 读取 config/config.yaml
+requests==2.34.2       # 数据下载脚本（断点续传）
 
 # --- 第2步：SMPL-X 人体（已启用；torch 在 Windows 下默认装 CPU 版） ---
-smplx>=0.1.28
-torch>=2.0
+smplx==0.1.28
+torch==2.13.0
