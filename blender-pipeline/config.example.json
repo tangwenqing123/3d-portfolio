@@ -1,0 +1,10 @@
+{
+  "sources": [
+    "C:/Users/25714/Desktop/白膜接单"
+  ],
+  "archive_root": "C:/Users/25714/Desktop/资料库_测评出题与3D标准/人评留档",
+  "skill_root": "C:/Users/25714/Doubao/skills/blender-human-eval",
+  "blender": "D:/04_工具/Blender/5.0.0/blender.exe",
+  "state_dir": "state",
+  "report_dir": "report"
+}

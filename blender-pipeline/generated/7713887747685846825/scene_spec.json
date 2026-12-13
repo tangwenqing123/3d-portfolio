@@ -1,0 +1,1702 @@
+{
+ "task_id": "7713887747685846825",
+ "title": "废墟图书馆立体场景",
+ "ground_z": 0.02,
+ "style": "low_poly_stylized_diorama",
+ "requirements": {
+  "features": [
+   "stone_wall",
+   "stone_floor",
+   "gothic_window",
+   "stained_glass",
+   "bookshelf",
+   "book",
+   "vine",
+   "thorn",
+   "flower",
+   "caustic",
+   "fallen_wood",
+   "globe",
+   "chest",
+   "moss"
+  ]
+ },
+ "materials": [
+  {
+   "name": "stone_base",
+   "base_color": [
+    0.17,
+    0.17,
+    0.18,
+    1
+   ],
+   "roughness": 0.85,
+   "noise": {
+    "scale": 5,
+    "strength": 0.35
+   }
+  },
+  {
+   "name": "stone_dark",
+   "base_color": [
+    0.075,
+    0.08,
+    0.09,
+    1
+   ],
+   "roughness": 0.9,
+   "noise": {
+    "scale": 8,
+    "strength": 0.35
+   }
+  },
+  {
+   "name": "stone_slab",
+   "base_color": [
+    0.21,
+    0.21,
+    0.22,
+    1
+   ],
+   "roughness": 0.9,
+   "noise": {
+    "scale": 6,
+    "strength": 0.3
+   }
+  },
+  {
+   "name": "stone_trim",
+   "base_color": [
+    0.21,
+    0.2,
+    0.19,
+    1
+   ],
+   "roughness": 0.85,
+   "noise": {
+    "scale": 9,
+    "strength": 0.45
+   }
+  },
+  {
+   "name": "wood",
+   "base_color": [
+    0.29,
+    0.13,
+    0.055,
+    1
+   ],
+   "roughness": 0.72,
+   "noise": {
+    "scale": 4,
+    "strength": 0.2
+   }
+  },
+  {
+   "name": "wood_dark",
+   "base_color": [
+    0.14,
+    0.065,
+    0.035,
+    1
+   ],
+   "roughness": 0.8,
+   "noise": {
+    "scale": 5,
+    "strength": 0.2
+   }
+  },
+  {
+   "name": "moss",
+   "base_color": [
+    0.055,
+    0.2,
+    0.06,
+    1
+   ],
+   "roughness": 0.95
+  },
+  {
+   "name": "grass",
+   "base_color": [
+    0.1,
+    0.34,
+    0.1,
+    1
+   ],
+   "roughness": 0.9
+  },
+  {
+   "name": "vine",
+   "base_color": [
+    0.07,
+    0.22,
+    0.07,
+    1
+   ],
+   "roughness": 0.85
+  },
+  {
+   "name": "leaf",
+   "base_color": [
+    0.12,
+    0.4,
+    0.13,
+    1
+   ],
+   "roughness": 0.8
+  },
+  {
+   "name": "thorn",
+   "base_color": [
+    0.26,
+    0.1,
+    0.06,
+    1
+   ],
+   "roughness": 0.8
+  },
+  {
+   "name": "flower_red",
+   "base_color": [
+    0.62,
+    0.045,
+    0.05,
+    1
+   ],
+   "roughness": 0.6,
+   "emission": [
+    0.35,
+    0.02,
+    0.02,
+    1
+   ],
+   "emission_strength": 0.25
+  },
+  {
+   "name": "flower_white",
+   "base_color": [
+    0.9,
+    0.86,
+    0.78,
+    1
+   ],
+   "roughness": 0.6
+  },
+  {
+   "name": "book_red",
+   "base_color": [
+    0.45,
+    0.06,
+    0.05,
+    1
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "book_blue",
+   "base_color": [
+    0.06,
+    0.12,
+    0.38,
+    1
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "book_green",
+   "base_color": [
+    0.08,
+    0.25,
+    0.12,
+    1
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "book_yellow",
+   "base_color": [
+    0.62,
+    0.45,
+    0.08,
+    1
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "book_brown",
+   "base_color": [
+    0.28,
+    0.15,
+    0.08,
+    1
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "book_cream",
+   "base_color": [
+    0.72,
+    0.62,
+    0.42,
+    1
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "paper",
+   "base_color": [
+    0.86,
+    0.82,
+    0.7,
+    1
+   ],
+   "roughness": 0.8
+  },
+  {
+   "name": "globe",
+   "base_color": [
+    0.1,
+    0.26,
+    0.42,
+    1
+   ],
+   "roughness": 0.4,
+   "metallic": 0.25
+  },
+  {
+   "name": "metal",
+   "base_color": [
+    0.3,
+    0.28,
+    0.22,
+    1
+   ],
+   "roughness": 0.4,
+   "metallic": 0.8
+  },
+  {
+   "name": "glass_red",
+   "base_color": [
+    0.95,
+    0.1,
+    0.08,
+    1
+   ],
+   "roughness": 0.25,
+   "emission": [
+    1.0,
+    0.08,
+    0.05,
+    1
+   ],
+   "emission_strength": 0.55
+  },
+  {
+   "name": "glass_yellow",
+   "base_color": [
+    0.98,
+    0.78,
+    0.12,
+    1
+   ],
+   "roughness": 0.25,
+   "emission": [
+    1.0,
+    0.75,
+    0.08,
+    1
+   ],
+   "emission_strength": 0.7
+  },
+  {
+   "name": "glass_green",
+   "base_color": [
+    0.2,
+    0.78,
+    0.28,
+    1
+   ],
+   "roughness": 0.25,
+   "emission": [
+    0.15,
+    0.9,
+    0.25,
+    1
+   ],
+   "emission_strength": 0.55
+  },
+  {
+   "name": "glass_blue",
+   "base_color": [
+    0.16,
+    0.38,
+    0.92,
+    1
+   ],
+   "roughness": 0.25,
+   "emission": [
+    0.12,
+    0.35,
+    1.0,
+    1
+   ],
+   "emission_strength": 0.55
+  },
+  {
+   "name": "glass_amber",
+   "base_color": [
+    0.95,
+    0.45,
+    0.1,
+    1
+   ],
+   "roughness": 0.25,
+   "emission": [
+    1.0,
+    0.4,
+    0.05,
+    1
+   ],
+   "emission_strength": 0.55
+  },
+  {
+   "name": "caustic_red",
+   "base_color": [
+    0.9,
+    0.1,
+    0.1,
+    1
+   ],
+   "roughness": 0.5,
+   "emission": [
+    1.0,
+    0.1,
+    0.08,
+    1
+   ],
+   "emission_strength": 1.6,
+   "alpha": 0.16
+  },
+  {
+   "name": "caustic_yellow",
+   "base_color": [
+    0.95,
+    0.8,
+    0.2,
+    1
+   ],
+   "roughness": 0.5,
+   "emission": [
+    1.0,
+    0.8,
+    0.15,
+    1
+   ],
+   "emission_strength": 0.9,
+   "alpha": 0.4
+  },
+  {
+   "name": "caustic_green",
+   "base_color": [
+    0.3,
+    0.8,
+    0.3,
+    1
+   ],
+   "roughness": 0.5,
+   "emission": [
+    0.25,
+    0.9,
+    0.25,
+    1
+   ],
+   "emission_strength": 1.5,
+   "alpha": 0.14
+  },
+  {
+   "name": "caustic_blue",
+   "base_color": [
+    0.2,
+    0.4,
+    0.9,
+    1
+   ],
+   "roughness": 0.5,
+   "emission": [
+    0.15,
+    0.35,
+    1.0,
+    1
+   ],
+   "emission_strength": 1.5,
+   "alpha": 0.14
+  }
+ ],
+ "entities": [
+  {
+   "id": "platform",
+   "type": "rock_cluster",
+   "location": [
+    0,
+    0,
+    -0.42
+   ],
+   "params": {
+    "radius": 4.8,
+    "count": 30,
+    "seed": 31,
+    "height": 0.0
+   },
+   "material": "stone_base",
+   "feature": "stone_floor"
+  },
+  {
+   "id": "platform_base",
+   "type": "box",
+   "location": [
+    0,
+    0,
+    -0.48
+   ],
+   "params": {
+    "size": [
+     9.6,
+     7.0,
+     0.7
+    ]
+   },
+   "material": "stone_base",
+   "feature": "stone_floor"
+  },
+  {
+   "id": "rim_left",
+   "type": "rock_cluster",
+   "location": [
+    -4.4,
+    -1.4,
+    -0.25
+   ],
+   "params": {
+    "radius": 1.6,
+    "inner": 1.0,
+    "count": 18,
+    "ring": true,
+    "ratio": 0.95,
+    "seed": 37
+   },
+   "material": "stone_base",
+   "feature": "stone_floor"
+  },
+  {
+   "id": "rim_right",
+   "type": "rock_cluster",
+   "location": [
+    4.4,
+    -1.4,
+    -0.25
+   ],
+   "params": {
+    "radius": 1.6,
+    "inner": 1.0,
+    "count": 18,
+    "ring": true,
+    "ratio": 0.95,
+    "seed": 38
+   },
+   "material": "stone_base",
+   "feature": "stone_floor"
+  },
+  {
+   "id": "rim_back",
+   "type": "rock_cluster",
+   "location": [
+    0.0,
+    3.1,
+    -0.25
+   ],
+   "params": {
+    "radius": 2.4,
+    "inner": 1.6,
+    "count": 20,
+    "ring": true,
+    "ratio": 0.55,
+    "seed": 39
+   },
+   "material": "stone_base",
+   "feature": "stone_floor"
+  },
+  {
+   "id": "rim_front",
+   "type": "rock_cluster",
+   "location": [
+    0.0,
+    -3.1,
+    -0.25
+   ],
+   "params": {
+    "radius": 2.6,
+    "inner": 1.7,
+    "count": 20,
+    "ring": true,
+    "ratio": 0.55,
+    "seed": 40
+   },
+   "material": "stone_base",
+   "feature": "stone_floor"
+  },
+  {
+   "id": "platform_top",
+   "type": "box",
+   "location": [
+    0,
+    0,
+    -0.1
+   ],
+   "params": {
+    "size": [
+     9.2,
+     6.6,
+     0.22
+    ]
+   },
+   "material": "stone_base",
+   "feature": "stone_floor"
+  },
+  {
+   "id": "floor",
+   "type": "slab_patch",
+   "location": [
+    0,
+    0,
+    0.0
+   ],
+   "params": {
+    "area": [
+     8.2,
+     5.6
+    ],
+    "count": 46,
+    "seed": 22
+   },
+   "material": "stone_slab",
+   "feature": "stone_floor",
+   "grounded": true
+  },
+  {
+   "id": "floor_front",
+   "type": "slab_patch",
+   "location": [
+    -0.4,
+    -1.5,
+    0.03
+   ],
+   "params": {
+    "area": [
+     5.6,
+     2.2
+    ],
+    "count": 18,
+    "seed": 23
+   },
+   "material": "stone_slab",
+   "feature": "stone_floor",
+   "grounded": true
+  },
+  {
+   "id": "shelf",
+   "type": "bookshelf",
+   "location": [
+    -1.55,
+    0.05,
+    0.0
+   ],
+   "params": {
+    "width": 1.95,
+    "height": 2.55,
+    "depth": 0.66,
+    "seed": 12,
+    "book_materials": [
+     "book_red",
+     "book_blue",
+     "book_green",
+     "book_yellow",
+     "book_brown",
+     "book_cream"
+    ]
+   },
+   "material": "wood",
+   "feature": "bookshelf",
+   "grounded": true,
+   "subject": true
+  },
+  {
+   "id": "wall_behind_shelf",
+   "type": "wall_patch",
+   "location": [
+    -1.4,
+    1.15,
+    0.0
+   ],
+   "params": {
+    "width": 4.2,
+    "height": 3.4,
+    "depth": 0.45,
+    "layers": 8,
+    "block": 0.5,
+    "seed": 32,
+    "ruined": 0.15
+   },
+   "material": "stone_dark",
+   "feature": "stone_wall"
+  },
+  {
+   "id": "wall_left",
+   "type": "wall_patch",
+   "location": [
+    -3.8,
+    0.35,
+    0.0
+   ],
+   "params": {
+    "width": 2.2,
+    "height": 2.4,
+    "depth": 0.4,
+    "layers": 6,
+    "block": 0.45,
+    "seed": 33,
+    "ruined": 0.18
+   },
+   "material": "stone_dark",
+   "feature": "stone_wall"
+  },
+  {
+   "id": "window",
+   "type": "arch_frame",
+   "location": [
+    2.25,
+    0.86,
+    0.18
+   ],
+   "params": {
+    "width": 2.45,
+    "height": 4.65,
+    "thickness": 0.3,
+    "depth": 0.42,
+    "spring": 0.55
+   },
+   "material": "stone_trim",
+   "feature": "gothic_window",
+   "subject": true
+  },
+  {
+   "id": "window_glass",
+   "type": "arch_glass",
+   "location": [
+    2.25,
+    0.86,
+    0.3
+   ],
+   "params": {
+    "width": 2.05,
+    "height": 4.18,
+    "rows": 18,
+    "cols": 6,
+    "seed": 7,
+    "offset": 0.1,
+    "glass_materials": [
+     "glass_red",
+     "glass_yellow",
+     "glass_green",
+     "glass_blue",
+     "glass_amber"
+    ]
+   },
+   "feature": "stained_glass",
+   "subject": true
+  },
+  {
+   "id": "wall_right",
+   "type": "wall_patch",
+   "location": [
+    3.95,
+    0.9,
+    0.0
+   ],
+   "params": {
+    "width": 1.5,
+    "height": 4.0,
+    "depth": 0.45,
+    "layers": 9,
+    "block": 0.42,
+    "seed": 34,
+    "ruined": 0.16
+   },
+   "material": "stone_dark",
+   "feature": "stone_wall"
+  },
+  {
+   "id": "wall_arch_top",
+   "type": "wall_patch",
+   "location": [
+    2.3,
+    0.9,
+    4.55
+   ],
+   "params": {
+    "width": 3.2,
+    "height": 0.65,
+    "depth": 0.45,
+    "layers": 2,
+    "block": 0.45,
+    "seed": 35,
+    "ruined": 0.1
+   },
+   "material": "stone_dark",
+   "feature": "stone_wall"
+  },
+  {
+   "id": "sill_rocks",
+   "type": "rock_cluster",
+   "location": [
+    2.25,
+    0.4,
+    0.0
+   ],
+   "params": {
+    "radius": 1.5,
+    "count": 10,
+    "seed": 36,
+    "height": 0.2
+   },
+   "material": "stone_dark",
+   "feature": "stone_wall"
+  },
+  {
+   "id": "globe",
+   "type": "globe",
+   "location": [
+    -3.0,
+    -0.15,
+    0.0
+   ],
+   "params": {
+    "radius": 0.33,
+    "metal_material": "metal"
+   },
+   "material": "globe",
+   "feature": "globe",
+   "grounded": true
+  },
+  {
+   "id": "chest_body",
+   "type": "box",
+   "location": [
+    2.85,
+    -1.35,
+    0.22
+   ],
+   "rotation": [
+    0,
+    0,
+    -0.28
+   ],
+   "params": {
+    "size": [
+     1.15,
+     0.58,
+     0.42
+    ]
+   },
+   "material": "wood_dark",
+   "feature": "chest"
+  },
+  {
+   "id": "chest_lid",
+   "type": "box",
+   "location": [
+    3.02,
+    -1.62,
+    0.48
+   ],
+   "rotation": [
+    0.42,
+    0,
+    -0.28
+   ],
+   "params": {
+    "size": [
+     1.12,
+     0.5,
+     0.1
+    ]
+   },
+   "material": "wood_dark",
+   "feature": "chest"
+  },
+  {
+   "id": "chest_band",
+   "type": "box",
+   "location": [
+    2.85,
+    -1.35,
+    0.43
+   ],
+   "rotation": [
+    0,
+    0,
+    -0.28
+   ],
+   "params": {
+    "size": [
+     1.18,
+     0.6,
+     0.04
+    ]
+   },
+   "material": "metal",
+   "feature": "chest"
+  },
+  {
+   "id": "beam_left",
+   "type": "box",
+   "location": [
+    -3.35,
+    -0.95,
+    0.12
+   ],
+   "rotation": [
+    0,
+    0,
+    0.35
+   ],
+   "params": {
+    "size": [
+     1.55,
+     0.18,
+     0.16
+    ]
+   },
+   "material": "wood_dark",
+   "feature": "fallen_wood",
+   "grounded": true
+  },
+  {
+   "id": "beam_left2",
+   "type": "box",
+   "location": [
+    -2.65,
+    -1.55,
+    0.1
+   ],
+   "rotation": [
+    0,
+    0,
+    -0.6
+   ],
+   "params": {
+    "size": [
+     1.3,
+     0.15,
+     0.13
+    ]
+   },
+   "material": "wood_dark",
+   "feature": "fallen_wood",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_0",
+   "type": "box",
+   "location": [
+    1.036560790747303,
+    -2.0399741874655994,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    0.8635920596790345
+   ],
+   "params": {
+    "size": [
+     0.2512495033408352,
+     0.23364712141640126,
+     0.055
+    ]
+   },
+   "material": "book_cream",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_1",
+   "type": "box",
+   "location": [
+    1.6440064680060553,
+    -0.7911203190039606,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    1.8541464890899846
+   ],
+   "params": {
+    "size": [
+     0.2244495751274497,
+     0.16936952398615926,
+     0.055
+    ]
+   },
+   "material": "book_blue",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_2",
+   "type": "box",
+   "location": [
+    0.23213172862017473,
+    -2.036313672758727,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    0.6243502231560762
+   ],
+   "params": {
+    "size": [
+     0.31098382128913327,
+     0.2144941480603217,
+     0.055
+    ]
+   },
+   "material": "book_blue",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_3",
+   "type": "box",
+   "location": [
+    -0.10474572229687817,
+    -1.4323423002464097,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    2.7296030072898128
+   ],
+   "params": {
+    "size": [
+     0.3262330313981674,
+     0.175965931637689,
+     0.055
+    ]
+   },
+   "material": "book_yellow",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_4",
+   "type": "box",
+   "location": [
+    -0.7584969008920486,
+    -1.7268492004517244,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    3.005649046729293
+   ],
+   "params": {
+    "size": [
+     0.26712323631576773,
+     0.1692745843380148,
+     0.055
+    ]
+   },
+   "material": "book_red",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_5",
+   "type": "box",
+   "location": [
+    -0.6461237170922294,
+    -1.2745062660504693,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    0.830595523077121
+   ],
+   "params": {
+    "size": [
+     0.22608306200923362,
+     0.20594248796718426,
+     0.055
+    ]
+   },
+   "material": "book_red",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_6",
+   "type": "box",
+   "location": [
+    3.0386945838762243,
+    -1.1915174946999518,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    1.733407582197933
+   ],
+   "params": {
+    "size": [
+     0.33611665299541926,
+     0.2218519752364246,
+     0.055
+    ]
+   },
+   "material": "book_green",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_7",
+   "type": "box",
+   "location": [
+    0.6641128715405724,
+    -0.4090275930841838,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    0.14388856467877936
+   ],
+   "params": {
+    "size": [
+     0.25190575859121656,
+     0.18893879636021071,
+     0.055
+    ]
+   },
+   "material": "book_red",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "book_floor_8",
+   "type": "box",
+   "location": [
+    2.3319063260908814,
+    -0.02043919978735298,
+    0.09
+   ],
+   "rotation": [
+    0,
+    0,
+    1.1935963466229818
+   ],
+   "params": {
+    "size": [
+     0.28347744233158095,
+     0.24341104266407504,
+     0.055
+    ]
+   },
+   "material": "book_blue",
+   "feature": "book",
+   "grounded": true
+  },
+  {
+   "id": "vine_wall_left",
+   "type": "vine",
+   "location": [
+    0,
+    0,
+    0
+   ],
+   "params": {
+    "points": [
+     [
+      -3.55,
+      1.05,
+      0.05
+     ],
+     [
+      -3.45,
+      1.1,
+      0.9
+     ],
+     [
+      -3.2,
+      1.15,
+      1.8
+     ],
+     [
+      -2.9,
+      1.1,
+      2.6
+     ],
+     [
+      -2.55,
+      1.05,
+      3.2
+     ]
+    ],
+    "radius": 0.032,
+    "seed": 51,
+    "leaves": 42,
+    "flowers": 12,
+    "thorns": 18,
+    "leaf_material": "leaf",
+    "flower_material": "flower_red",
+    "flower_white_material": "flower_white",
+    "thorn_material": "thorn"
+   },
+   "material": "vine",
+   "feature": "vine"
+  },
+  {
+   "id": "vine_shelf",
+   "type": "vine",
+   "location": [
+    0,
+    0,
+    0
+   ],
+   "params": {
+    "points": [
+     [
+      -0.55,
+      0.0,
+      0.1
+     ],
+     [
+      -0.45,
+      0.15,
+      0.9
+     ],
+     [
+      -0.3,
+      0.35,
+      1.7
+     ],
+     [
+      -0.18,
+      0.5,
+      2.4
+     ],
+     [
+      -0.05,
+      0.55,
+      3.0
+     ]
+    ],
+    "radius": 0.028,
+    "seed": 52,
+    "leaves": 34,
+    "flowers": 10,
+    "thorns": 14,
+    "leaf_material": "leaf",
+    "flower_material": "flower_red",
+    "flower_white_material": "flower_white",
+    "thorn_material": "thorn"
+   },
+   "material": "vine",
+   "feature": "vine"
+  },
+  {
+   "id": "vine_window_left",
+   "type": "vine",
+   "location": [
+    0,
+    0,
+    0
+   ],
+   "params": {
+    "points": [
+     [
+      0.95,
+      0.7,
+      0.2
+     ],
+     [
+      0.9,
+      0.72,
+      1.2
+     ],
+     [
+      1.0,
+      0.72,
+      2.3
+     ],
+     [
+      1.25,
+      0.74,
+      3.5
+     ],
+     [
+      1.6,
+      0.76,
+      4.35
+     ]
+    ],
+    "radius": 0.034,
+    "seed": 53,
+    "leaves": 46,
+    "flowers": 15,
+    "thorns": 20,
+    "leaf_material": "leaf",
+    "flower_material": "flower_red",
+    "flower_white_material": "flower_white",
+    "thorn_material": "thorn"
+   },
+   "material": "vine",
+   "feature": "vine"
+  },
+  {
+   "id": "vine_window_right",
+   "type": "vine",
+   "location": [
+    0,
+    0,
+    0
+   ],
+   "params": {
+    "points": [
+     [
+      3.55,
+      0.9,
+      0.15
+     ],
+     [
+      3.62,
+      0.9,
+      1.1
+     ],
+     [
+      3.55,
+      0.9,
+      2.1
+     ],
+     [
+      3.35,
+      0.9,
+      3.0
+     ]
+    ],
+    "radius": 0.03,
+    "seed": 54,
+    "leaves": 34,
+    "flowers": 11,
+    "thorns": 14,
+    "leaf_material": "leaf",
+    "flower_material": "flower_red",
+    "flower_white_material": "flower_white",
+    "thorn_material": "thorn"
+   },
+   "material": "vine",
+   "feature": "vine"
+  },
+  {
+   "id": "vine_foreground",
+   "type": "vine",
+   "location": [
+    0,
+    0,
+    0
+   ],
+   "params": {
+    "points": [
+     [
+      3.4,
+      -1.2,
+      0.05
+     ],
+     [
+      3.05,
+      -1.45,
+      0.45
+     ],
+     [
+      2.65,
+      -1.65,
+      0.85
+     ],
+     [
+      2.2,
+      -1.85,
+      1.15
+     ]
+    ],
+    "radius": 0.026,
+    "seed": 55,
+    "leaves": 26,
+    "flowers": 9,
+    "thorns": 10,
+    "leaf_material": "leaf",
+    "flower_material": "flower_red",
+    "flower_white_material": "flower_white",
+    "thorn_material": "thorn"
+   },
+   "material": "vine",
+   "feature": "vine"
+  },
+  {
+   "id": "moss_left",
+   "type": "moss_patch",
+   "location": [
+    -3.0,
+    -1.0,
+    0.02
+   ],
+   "params": {
+    "radius": 1.25,
+    "clumps": 22,
+    "blades": 46,
+    "seed": 61,
+    "grass_material": "grass"
+   },
+   "material": "moss",
+   "feature": "moss",
+   "grounded": true
+  },
+  {
+   "id": "moss_front",
+   "type": "moss_patch",
+   "location": [
+    -0.3,
+    -2.25,
+    0.02
+   ],
+   "params": {
+    "radius": 1.15,
+    "clumps": 18,
+    "blades": 38,
+    "seed": 62,
+    "grass_material": "grass"
+   },
+   "material": "moss",
+   "feature": "moss",
+   "grounded": true
+  },
+  {
+   "id": "moss_right",
+   "type": "moss_patch",
+   "location": [
+    2.7,
+    -1.75,
+    0.02
+   ],
+   "params": {
+    "radius": 1.25,
+    "clumps": 22,
+    "blades": 44,
+    "seed": 63,
+    "grass_material": "grass"
+   },
+   "material": "moss",
+   "feature": "moss",
+   "grounded": true
+  },
+  {
+   "id": "moss_window",
+   "type": "moss_patch",
+   "location": [
+    2.3,
+    -0.55,
+    0.02
+   ],
+   "params": {
+    "radius": 0.75,
+    "clumps": 12,
+    "blades": 24,
+    "seed": 64,
+    "grass_material": "grass"
+   },
+   "material": "moss",
+   "feature": "moss",
+   "grounded": true
+  },
+  {
+   "id": "caustic",
+   "type": "caustic_patch",
+   "location": [
+    1.55,
+    -1.05,
+    0.035
+   ],
+   "params": {
+    "size": [
+     3.2,
+     2.3
+    ],
+    "nx": 7,
+    "ny": 6,
+    "seed": 71,
+    "emission": 3.6,
+    "alpha": 0.5,
+    "materials": [
+     "caustic_red",
+     "caustic_yellow",
+     "caustic_green",
+     "caustic_blue"
+    ]
+   },
+   "feature": "caustic",
+   "grounded": true
+  }
+ ],
+ "lights": [
+  {
+   "name": "Key",
+   "type": "AREA",
+   "location": [
+    -4.5,
+    -5.5,
+    6.0
+   ],
+   "target": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "energy": 440,
+   "size": 4.2,
+   "color": [
+    1.0,
+    0.95,
+    0.86
+   ]
+  },
+  {
+   "name": "WindowGlow",
+   "type": "AREA",
+   "location": [
+    2.3,
+    1.7,
+    2.8
+   ],
+   "target": [
+    1.7,
+    -1.8,
+    0.3
+   ],
+   "energy": 760,
+   "size": 2.6,
+   "size_y": 3.2,
+   "color": [
+    1.0,
+    0.74,
+    0.34
+   ]
+  },
+  {
+   "name": "Fill",
+   "type": "AREA",
+   "location": [
+    5.5,
+    -3.5,
+    4.5
+   ],
+   "target": [
+    1.5,
+    0.0,
+    2.0
+   ],
+   "energy": 150,
+   "size": 3.0,
+   "color": [
+    0.55,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "name": "Rim",
+   "type": "AREA",
+   "location": [
+    -1.0,
+    4.0,
+    5.5
+   ],
+   "target": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "energy": 230,
+   "size": 3.2,
+   "color": [
+    0.75,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "name": "WindowCore",
+   "type": "POINT",
+   "location": [
+    2.3,
+    0.9,
+    2.2
+   ],
+   "energy": 120,
+   "radius": 0.5,
+   "color": [
+    1.0,
+    0.8,
+    0.45
+   ]
+  },
+  {
+   "name": "WindowSpot",
+   "type": "SPOT",
+   "location": [
+    2.2,
+    0.45,
+    3.6
+   ],
+   "target": [
+    1.25,
+    -1.35,
+    0.1
+   ],
+   "energy": 700,
+   "spot_size": 78,
+   "spot_blend": 0.45,
+   "color": [
+    1.0,
+    0.78,
+    0.4
+   ]
+  },
+  {
+   "name": "CausticRed",
+   "type": "POINT",
+   "location": [
+    0.8,
+    -1.1,
+    0.45
+   ],
+   "energy": 32,
+   "radius": 0.45,
+   "color": [
+    1.0,
+    0.15,
+    0.1
+   ]
+  },
+  {
+   "name": "CausticBlue",
+   "type": "POINT",
+   "location": [
+    1.9,
+    -1.55,
+    0.4
+   ],
+   "energy": 30,
+   "radius": 0.45,
+   "color": [
+    0.2,
+    0.45,
+    1.0
+   ]
+  },
+  {
+   "name": "CausticGreen",
+   "type": "POINT",
+   "location": [
+    2.55,
+    -0.8,
+    0.35
+   ],
+   "energy": 22,
+   "radius": 0.4,
+   "color": [
+    0.3,
+    1.0,
+    0.3
+   ]
+  },
+  {
+   "name": "CausticYellow",
+   "type": "POINT",
+   "location": [
+    1.4,
+    -0.5,
+    0.55
+   ],
+   "energy": 38,
+   "radius": 0.4,
+   "color": [
+    1.0,
+    0.85,
+    0.2
+   ]
+  }
+ ],
+ "cameras": [
+  {
+   "name": "Camera_Hero",
+   "location": [
+    -8.4,
+    -14.6,
+    8.7
+   ],
+   "look_at": [
+    0.4,
+    0.0,
+    2.0
+   ],
+   "lens": 46
+  },
+  {
+   "name": "Camera_Window",
+   "location": [
+    0.4,
+    -4.8,
+    3.1
+   ],
+   "look_at": [
+    2.1,
+    0.5,
+    2.6
+   ],
+   "lens": 70
+  }
+ ],
+ "render": {
+  "engine": "BLENDER_EEVEE",
+  "resolution": [
+   1280,
+   720
+  ],
+  "samples": 32,
+  "view_transform": "Standard",
+  "look": "None"
+ },
+ "world": {
+  "color": [
+   0.035,
+   0.035,
+   0.045,
+   1
+  ],
+  "strength": 0.55
+ }
+}

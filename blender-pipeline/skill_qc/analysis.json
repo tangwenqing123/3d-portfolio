@@ -1,0 +1,124 @@
+{
+ "path": "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\generated\\7713887747685846825\\refs\\ref_01.png",
+ "size": [
+  921,
+  541
+ ],
+ "aspect": 1.7024,
+ "orientation": "landscape",
+ "mean_brightness": 0.311,
+ "brightness_std": 0.2139,
+ "mean_saturation": 0.283,
+ "high_saturation_fraction": 0.2395,
+ "dark_fraction": 0.2027,
+ "edge_density": 0.1316,
+ "dominant_colors": [
+  {
+   "hex": "#2d2827",
+   "share": 0.542
+  },
+  {
+   "hex": "#534632",
+   "share": 0.138
+  },
+  {
+   "hex": "#796648",
+   "share": 0.105
+  },
+  {
+   "hex": "#daba78",
+   "share": 0.077
+  },
+  {
+   "hex": "#a88c5f",
+   "share": 0.075
+  },
+  {
+   "hex": "#e8ddba",
+   "share": 0.063
+  }
+ ],
+ "crops": [
+  {
+   "row": 1,
+   "col": 1,
+   "path": "skill_qc\\crops\\grid_r1c1.png",
+   "size": [
+    307,
+    180
+   ]
+  },
+  {
+   "row": 1,
+   "col": 2,
+   "path": "skill_qc\\crops\\grid_r1c2.png",
+   "size": [
+    307,
+    180
+   ]
+  },
+  {
+   "row": 1,
+   "col": 3,
+   "path": "skill_qc\\crops\\grid_r1c3.png",
+   "size": [
+    307,
+    180
+   ]
+  },
+  {
+   "row": 2,
+   "col": 1,
+   "path": "skill_qc\\crops\\grid_r2c1.png",
+   "size": [
+    307,
+    180
+   ]
+  },
+  {
+   "row": 2,
+   "col": 2,
+   "path": "skill_qc\\crops\\grid_r2c2.png",
+   "size": [
+    307,
+    180
+   ]
+  },
+  {
+   "row": 2,
+   "col": 3,
+   "path": "skill_qc\\crops\\grid_r2c3.png",
+   "size": [
+    307,
+    180
+   ]
+  },
+  {
+   "row": 3,
+   "col": 1,
+   "path": "skill_qc\\crops\\grid_r3c1.png",
+   "size": [
+    307,
+    181
+   ]
+  },
+  {
+   "row": 3,
+   "col": 2,
+   "path": "skill_qc\\crops\\grid_r3c2.png",
+   "size": [
+    307,
+    181
+   ]
+  },
+  {
+   "row": 3,
+   "col": 3,
+   "path": "skill_qc\\crops\\grid_r3c3.png",
+   "size": [
+    307,
+    181
+   ]
+  }
+ ]
+}

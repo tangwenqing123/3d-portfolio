@@ -1,0 +1,112 @@
+{
+ "path": "C:\\Users\\25714\\Desktop\\3D项目\\blender-pipeline\\skill_qc\\synthetic_ref.png",
+ "size": [
+  640,
+  360
+ ],
+ "aspect": 1.7778,
+ "orientation": "landscape",
+ "mean_brightness": 0.2423,
+ "brightness_std": 0.1928,
+ "mean_saturation": 0.274,
+ "high_saturation_fraction": 0.4194,
+ "dark_fraction": 0.5806,
+ "edge_density": 0.0056,
+ "dominant_colors": [
+  {
+   "hex": "#141414",
+   "share": 0.576
+  },
+  {
+   "hex": "#b4783c",
+   "share": 0.374
+  },
+  {
+   "hex": "#50b45a",
+   "share": 0.05
+  }
+ ],
+ "crops": [
+  {
+   "row": 1,
+   "col": 1,
+   "path": "skill_qc\\synthetic_crops\\grid_r1c1.png",
+   "size": [
+    213,
+    120
+   ]
+  },
+  {
+   "row": 1,
+   "col": 2,
+   "path": "skill_qc\\synthetic_crops\\grid_r1c2.png",
+   "size": [
+    213,
+    120
+   ]
+  },
+  {
+   "row": 1,
+   "col": 3,
+   "path": "skill_qc\\synthetic_crops\\grid_r1c3.png",
+   "size": [
+    214,
+    120
+   ]
+  },
+  {
+   "row": 2,
+   "col": 1,
+   "path": "skill_qc\\synthetic_crops\\grid_r2c1.png",
+   "size": [
+    213,
+    120
+   ]
+  },
+  {
+   "row": 2,
+   "col": 2,
+   "path": "skill_qc\\synthetic_crops\\grid_r2c2.png",
+   "size": [
+    213,
+    120
+   ]
+  },
+  {
+   "row": 2,
+   "col": 3,
+   "path": "skill_qc\\synthetic_crops\\grid_r2c3.png",
+   "size": [
+    214,
+    120
+   ]
+  },
+  {
+   "row": 3,
+   "col": 1,
+   "path": "skill_qc\\synthetic_crops\\grid_r3c1.png",
+   "size": [
+    213,
+    120
+   ]
+  },
+  {
+   "row": 3,
+   "col": 2,
+   "path": "skill_qc\\synthetic_crops\\grid_r3c2.png",
+   "size": [
+    213,
+    120
+   ]
+  },
+  {
+   "row": 3,
+   "col": 3,
+   "path": "skill_qc\\synthetic_crops\\grid_r3c3.png",
+   "size": [
+    214,
+    120
+   ]
+  }
+ ]
+}
