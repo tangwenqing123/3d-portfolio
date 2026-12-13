@@ -43,21 +43,30 @@
 - 设计/计划：`docs/superpowers/specs/2026-11-29-city-roam-design.md`（含实测校准与 builder check）、`docs/superpowers/plans/2026-11-29-city-roam.md`
 - 数据事实（已核实）：osmbuildings.org 已失效；overpass-api.de 主站及 kumi/osm.jp 镜像本网络不可达；**maps.mail.ru 镜像可用**。bbox 实测 1140 栋建筑（西扩原因：陆家嘴为大地块低密度 CBD，原候选 bbox 仅 216 栋）
 - 管线：`download_osm.py`（下载/解析/投影/自检）→ `build_city.py`（Blender 5.0 headless：挤出/材质/路灯/水面/取向探针）→ Three.js r186 离线页面
-- 验收：V1–V8 全过（331,825 tris、glb 2.85MB、断网可开、0 报错；五张截图为证）
+- 验收：V1–V8 全过（GLB 35,838 tris / 运行时约 233k tris/帧、glb 3.99MB、断网可开、0 报错；五张截图为证）
 - 运行：`cd city-roam && python -m http.server 8791`
 
 ### 项目一 V2·生动化（2026-11-29 完成）
 
-四包全做：🚗 交通与行人（260 车/200 人实例化沿真实路网，建筑与过江段剔除）· 🏢 程序化窗格（夜 42% 随机亮窗）· 🌳 109 块真实绿地 + 行道树（真实 42 点 + 补植注明）· 🚦 12 处斑马线 + 134 真实红绿灯 + 87 真实公交站。设计/计划：`docs/superpowers/specs|plans/2026-11-29-city-roam-v2*.md`；验收 V2.1–V2.6 全过（165fps、0 报错、离线）。
+四包全做：🚗 交通与行人（179 车（动态 80–260）/200 人实例化沿真实路网，建筑与过江段剔除）· 🏢 程序化窗格（夜 42% 随机亮窗）· 🌳 109 块真实绿地 + 行道树（真实 42 点 + 补植注明）· 🚦 12 处斑马线 + 134 真实红绿灯 + 87 真实公交站。设计/计划：`docs/superpowers/specs|plans/2026-11-29-city-roam-v2*.md`；验收 V2.1–V2.6 全过（本机无头 d3d11 约 61–72fps、0 报错、离线）。
 ## 项目四：Three.js & Blender 资源中心 — 完成记录（2026-11-30）
 
 **目标**：把 `Three.js & Blender.html` 资源中心页面系统化落地为「数据集 + 语料 + 教程 + 离线前台」四件套。
 
 - 双轨抓取（`scripts/fetch_external.py`）：页面引用的三个 GitHub 技能包仓库**全部真实存在**，zipball 抓取 4/4 成功（含 threejs.org 官方 llms-full.txt 372KB）；manifest.json 记录 URL/大小/sha256 溯源，失败走本地编写回退不阻塞
-- 数据集（`data/*.json`）：41 条资源 / 6 分类 · 4 技能包（页面 14 条目 ↔ 真实 33 技能，authored↔real 路径全对齐）· 五步工作流（修正原页 GLTFLoader 示例语法错误）；`build_dataset.py` 校验 schema/URL/教程存在性
-- 内容（`content/workflow/`）：5 篇中文实战教程，结合 city-roam（Blender headless/GLB 2.85MB）与 parts-showcase（拾取/信息卡）管线经验，每篇带检查清单
+- 数据集（`data/*.json`）：42 条资源 / 6 分类 · 4 技能包（页面 14 条目 ↔ 真实 33 技能，authored↔real 路径全对齐）· 五步工作流（修正原页 GLTFLoader 示例语法错误）；`build_dataset.py` 校验 schema/URL/教程存在性
+- 内容（`content/workflow/`）：6 篇中文实战教程，结合 city-roam（Blender headless/GLB 3.99MB）与 parts-showcase（拾取/信息卡）管线经验，每篇带检查清单
 - 前台（`web/`）：数据驱动渲染 + 分区搜索（命中计数）+ 技能目录展开 + 教程弹窗（自写迷你 md 渲染器）+ three.js 线框 hero；Three.js r186 本地化，断网可开
 - 技能安装（`skills/`）：`hub-resource-lookup`（教 AI 代理检索本中心）+ `install_skills.py`（19 技能，默认 dry-run）
 - 验收：渲染/交互断言全过、教程弹窗 md 完整、服务日志 0×404（favicon 内联）、双截图存档
 - 追加（同日）：**调度矩阵**（26 条任务映射）与 **35 个技能**安装至 `~/.agents/skills/`；**电影制作全流程**作为 step-6 扩展环节（教程 06 + Blender Studio 开放电影工程收录），教程 6 篇 / 资源 42 条
 - 运行：`cd resource-hub/web && python -m http.server 8792`
+
+## 质检整改（2026-12-02）
+
+- 报告：`qa/QA-REPORT.md`（C 级 7.36/10：P1×2 / P2×16 / P3×10）
+- 设计：`docs/superpowers/specs/2026-12-02-qa-remediation-design.md`（决策 A/B/C、口径与回滚）
+- 计划：`docs/superpowers/plans/2026-12-02-qa-remediation.md`（Task 0–12，逐项验收锚点）
+- 摘要：`qa/FIX-PLAN.md`
+- 状态：**待执行**。顺序 Phase 1（消 P1 + 高影响 P2）→ Phase 2（一致性/门禁）→ Phase 3（回归/性能）。
+- 现有历史记录中的 331,825 tris / 2.85MB / 260 车等数字，以 QA 报告与整改任务 Task 2 的更新为准。

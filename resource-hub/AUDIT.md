@@ -2,16 +2,19 @@
 
 审计时间：2026-11-30T08:00:11 ｜ 结果：**65/65 项通过** ｜ 语料 1,003 KB ｜ 前台数据构建于 2026-11-30T08:00:11
 
+> 统计口径：本报告的 1,003KB 为**解包后**的 SKILL.md 与 llms-full.txt 合计；
+> `data/stats.json` 的 550KB 为抓取源文件（zip + llms）。两者差异来自解包/zip 体积，不是数据缺失。
+
 ## 各板块状态
 
-| 板块 | 性质 | 状态 | 绝对位置 |
+| 板块 | 性质 | 状态 | 位置（相对仓库根） |
 |---|---|---|---|
-| 技能包语料（33 技能） | ✅ 实体下载（3 仓库全量解包） | 全部落盘 | `C:\Users\25714\Desktop\3D项目\resource-hub\external\repos` |
-| Three.js 官方 API 正文 | ✅ 实体下载（llms-full.txt 全量） | 全部落盘 | `C:\Users\25714\Desktop\3D项目\resource-hub\external\threejs\llms-full.txt` |
-| 工作流教程（6 篇中文） | ✅ 本地编写 + web 副本 | 全部落盘 | `C:\Users\25714\Desktop\3D项目\resource-hub\content\workflow` |
-| 结构化数据集（5 个 JSON） | ✅ 本地整理 | 全部落盘 | `C:\Users\25714\Desktop\3D项目\resource-hub\data` |
-| 已安装技能（35 个） | ✅ 安装至用户技能目录 | 全部就位 | `C:\Users\25714\.agents\skills` |
-| 前台站点 + 本地化 three.js | ✅ 离线可用 | 全部落盘 | `C:\Users\25714\Desktop\3D项目\resource-hub\web` |
+| 技能包语料（33 技能） | ✅ 实体下载（3 仓库全量解包） | 全部落盘 | `resource-hub\external\repos` |
+| Three.js 官方 API 正文 | ✅ 实体下载（llms-full.txt 全量） | 全部落盘 | `resource-hub\external\threejs\llms-full.txt` |
+| 工作流教程（6 篇中文） | ✅ 本地编写 + web 副本 | 全部落盘 | `resource-hub\content\workflow` |
+| 结构化数据集（5 个 JSON） | ✅ 本地整理 | 全部落盘 | `resource-hub\data` |
+| 已安装技能（35 个） | ✅ 安装至用户技能目录 | 全部就位 | `~/.agents/skills` |
+| 前台站点 + 本地化 three.js | ✅ 离线可用 | 全部落盘 | `resource-hub\web` |
 | 官方文档入口 / 工具 / 学习 / 社区（其余条目） | 🔗 活网页链接收录（数据库可检索） | 链接层 | `data/resources.json` |
 
 ## 明细（65 项）

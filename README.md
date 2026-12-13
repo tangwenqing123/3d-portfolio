@@ -8,7 +8,7 @@
 
 | # | 项目 | 核心内容 | 技术关键词 | 目录 | 状态 |
 |---|---|---|---|---|---|
-| 1 | 🌐 **城市虚拟漫游** | 上海外滩+陆家嘴真实 OSM 街区：1140 栋建筑、昼夜循环、第一人称漫游、夜景自动巡航；260 辆车 / 200 名行人沿真实路网运动，109 块绿地、134 个红绿灯、87 个公交站 | OSM / Overpass · Blender 5.0 headless · glTF · Three.js r186 | [`city-roam/`](city-roam/) | ✅ |
+| 1 | 🌐 **城市虚拟漫游** | 上海外滩+陆家嘴真实 OSM 街区：1140 栋建筑、昼夜循环、第一人称漫游、夜景自动巡航；179 辆车（动态 80–260）/ 200 名行人沿真实路网运动，109 块绿地、134 个红绿灯、87 个公交站 | OSM / Overpass · Blender 5.0 headless · glTF · Three.js r186 | [`city-roam/`](city-roam/) | ✅ |
 | 2 | 🔧 **机械零件交互展台** | 10 个参数化机械零件一行展示：自转、悬停高亮、点击信息侧栏；爆炸拆解、线框+转台、数字孪生温度漂移与随机故障模拟 | numpy 参数化建模 · OBJ · Three.js r186 | [`parts-showcase/`](parts-showcase/) | ✅ |
 | 3 | 🤖 **3D 物体 AI 识别** | 拖入任意 OBJ/STL/PLY/OFF，浏览器内纯 JS 推理 40 类 ModelNet40 物体；展墙同步高亮命中类别并给出概率分布 | PointNet-lite · numpy 手写训练 · 纯 JS 前向推理 | [`model-classifier/`](model-classifier/) | ✅ |
 | 4 | 🧠 **人-场景交互知识图谱** | SMPL-X 参数化人体 + 7 个程序动作 + 250 段 AMASS 真实动捕（共 257 个动画）；KD-Tree 接触判定生成三元组，支持「坐在沙发上」「靠墙」等中文查询并联动 3D | SMPL-X · AMASS ACCAD · KD-Tree · 知识图谱 · Three.js | [`3d-scene-knowledge-graph/`](3d-scene-knowledge-graph/) | ✅ |
@@ -65,7 +65,7 @@ python -I studio/cli.py matrix 降面
 | 目录 | 体积 | 内容 |
 |---|---|---|
 | `3d-scene-knowledge-graph/data/raw/` | ~2.2 GB | AMASS 原始动捕数据 |
-| `3d-scene-knowledge-graph/web/assets/anims/` | ~3.9 GB | 257 段烘焙动画 |
+| `3d-scene-knowledge-graph/web/assets/anims/` | ~4.2 GB | 257 段烘焙动画 |
 | `model-classifier/data_raw/` | ~12 GB | ModelNet40 原始数据集 |
 
 - 城市漫游、零件展台、物体识别、资源中心、Studio 克隆后即可运行；
@@ -80,6 +80,13 @@ python -I studio/cli.py matrix 降面
 
 ## 验收记录
 
-- 城市漫游 V1–V8 全过：331,825 tris、glb 2.85MB、断网可开、0 控制台报错；
+- 城市漫游 V1–V8 全过：GLB 35,838 tris / 运行时约 233k tris/帧、glb 3.99MB、断网可开、0 控制台报错；
 - 零件展台 Phase 1 + Phase 2 验收 V1–V6 全过；
 - Studio：64 项单元测试全绿，5 阶段端到端演练通过。
+
+## 质检
+
+- 报告：[`qa/QA-REPORT.md`](qa/QA-REPORT.md) ｜ 评分卡：[`qa/scorecard.json`](qa/scorecard.json)
+- 框架：[`qa/RUBRIC.md`](qa/RUBRIC.md)（六维 / P0–P3 / 证据规则）
+- 整改设计与计划：[`docs/superpowers/specs/2026-12-02-qa-remediation-design.md`](docs/superpowers/specs/2026-12-02-qa-remediation-design.md)、[`docs/superpowers/plans/2026-12-02-qa-remediation.md`](docs/superpowers/plans/2026-12-02-qa-remediation.md)
+- 复跑：`python -I qa/static_audit.py` → `qa/runtime_audit.py` → `qa/studio_smoke.py` → `qa/score.py`

@@ -32,7 +32,7 @@
 ### Task 0: 仓库初始化（git）
 
 **Files:**
-- Create: `C:\Users\25714\Desktop\3D项目\.gitignore`
+- Create: `.gitignore`
 
 **Interfaces:**
 - Produces: git 仓库（后续每任务末尾 commit 步骤依赖）

@@ -36,7 +36,7 @@
 
 - 纯静态站点：`python -m http.server` 即可运行（同展台）
 - 本网络实测（2026-11-29）：overpass-api.de 主站及 kumi/private.coffee/osm.jp 镜像**不可达**；**maps.mail.ru 镜像可用**（实测查询成功，数据基线新鲜）。脚本须含超时与重试
-- Blender 5.0.0：`D:\04_工具\Blender\5.0.0\blender.exe`（另有 5.2；路径作为脚本顶部常量可改）；glTF 导出器内置
+- Blender 5.0.0：`<Blender 安装目录>\blender.exe`（另有 5.2；路径作为脚本顶部常量可改）；glTF 导出器内置
 - Python 3.14.4，**无 Node**；Python 仅用标准库
 - three.js r186 本地化（`three.module.min.js` + `three.core.js` 自 `parts-showcase/libs/three/` 拷贝）；**注意**：本地 addons 现仅有 OrbitControls/OBJLoader，本项目所需的 **GLTFLoader 与 PointerLockControls 需构建时一次性 vendor**（unpkg / jsdelivr / raw.githubusercontent 三源实测均可达，取 `three@0.186.0/examples/jsm` 对应文件），vendor 后页面完全离线
 - 性能预算：约 1.2 千栋建筑（bbox 实测 1167）、三角形 ≤ 3M、加载秒级（合批/实例化策略由构建者定）
