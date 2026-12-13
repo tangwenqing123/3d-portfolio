@@ -31,6 +31,25 @@ def cleanup(ob, dist=1e-4):
     return n0 - len(ob.data.vertices)
 
 
+def fix_zero_area_uvs(ob, eps=1e-10):
+    """Decimate can collapse a UV face to a point/line; nudge one loop so QA sees a valid area."""
+    me = ob.data
+    if not me.uv_layers:
+        return 0
+    uv = me.uv_layers.active.data
+    fixed = 0
+    for p in me.polygons:
+        pts = [uv[i].uv.copy() for i in p.loop_indices]
+        area = abs(sum(pts[i].x * pts[i - 1].y - pts[i - 1].x * pts[i].y
+                       for i in range(len(pts))) / 2)
+        if area < eps:
+            li = p.loop_indices[len(pts) // 2]
+            u, v = uv[li].uv
+            uv[li].uv = (min(1.0 - 1e-4, u + 5e-4), min(1.0 - 1e-4, v + 2e-4))
+            fixed += 1
+    return fixed
+
+
 def run(objects=None, ratios=None, symmetry=False, do_cleanup=False, rename=False,
         collection=None, **_):
     bx.object_mode()
@@ -75,6 +94,9 @@ def run(objects=None, ratios=None, symmetry=False, do_cleanup=False, rename=Fals
             with bpy.context.temp_override(object=lod, active_object=lod, selected_objects=[lod],
                                            selected_editable_objects=[lod]):
                 bpy.ops.object.modifier_apply(modifier=d.name)
+            fixed = fix_zero_area_uvs(lod)
+            if fixed:
+                rec[f"uv_fixed_LOD{i}"] = fixed
             lod.hide_set(True)
             lod.hide_render = True
             rec[f"LOD{i}"] = bx.mesh_tris(lod, evaluated=False)

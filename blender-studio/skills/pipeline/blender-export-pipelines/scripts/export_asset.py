@@ -132,11 +132,21 @@ def run(preset="gltf", objects=None, collection=None, out="", batch=False, no_an
     obs = _gather(objects, collection)
     if not obs:
         raise ValueError("nothing to export")
+    # Hidden objects are skipped by both exporters even when selected (make_lods hides LOD1+).
+    # Unhide the export set for the call, then restore the exact visibility state.
+    vis = {o: (o.hide_get(), o.hide_render, o.hide_viewport, o.hide_select) for o in obs}
+    hidden = [o.name for o, v in vis.items() if any(v)]
+    if hidden:
+        for o in obs:
+            o.hide_set(False)
+            o.hide_render = o.hide_viewport = o.hide_select = False
     warn = [f"{o.name}: unapplied scale {tuple(round(s, 3) for s in o.scale)}" for o in obs
             if o.type == "MESH" and any(abs(s - 1) > 1e-4 for s in o.scale)]
     warn += [f"{o.name}: n-gons present; tangents need tris/quads" for o in obs
              if o.type == "MESH" and fmt == "fbx" and kw.get("use_tspace") and not kw.get("use_triangles")
              and any(len(p.vertices) > 4 for p in o.data.polygons)]
+    if hidden:  # exported anyway: otherwise the exporter silently writes the visible subset only
+        warn.append(f"unhid for export: {hidden} (hidden objects are skipped by exporters)")
     # glTF single-armature mode adds EVERY armature action in the file, even ones driving other rigs
     # (e.g. the Rigify control rig's clip baked onto GAME_*): it lands as a bogus extra clip.
     if fmt == "gltf" and kw.get("export_animations") and "export_anim_single_armature" not in kw:
@@ -164,26 +174,31 @@ def run(preset="gltf", objects=None, collection=None, out="", batch=False, no_an
     else:
         jobs.append((out, obs, None))
     files = []
-    for path, members, root in jobs:
-        bx.select_only(members, active=members[0])
-        loc = None
-        if root is not None:
-            loc = root.location.copy()
-            root.location = Vector()
-        jkw = kw
-        if fmt == "fbx" and kw.get("bake_anim") and not any(_animated(m) for m in members):
-            jkw = dict(kw, bake_anim=False)  # static props: no baked transform "take" in the FBX
-        try:
-            res = _export(fmt, path, jkw)
-        finally:
-            if loc is not None:
-                root.location = loc
-        rec = {"file": path, "ok": res == {"FINISHED"} and os.path.exists(path),
-               "kb": round(os.path.getsize(path) / 1024, 1) if os.path.exists(path) else 0,
-               "objects": [m.name for m in members]}
-        if path.endswith(".glb") and rec["ok"]:
-            rec["summary"] = glb_summary(path)
-        files.append(rec)
+    try:
+        for path, members, root in jobs:
+            bx.select_only(members, active=members[0])
+            loc = None
+            if root is not None:
+                loc = root.location.copy()
+                root.location = Vector()
+            jkw = kw
+            if fmt == "fbx" and kw.get("bake_anim") and not any(_animated(m) for m in members):
+                jkw = dict(kw, bake_anim=False)  # static props: no baked transform "take" in the FBX
+            try:
+                res = _export(fmt, path, jkw)
+            finally:
+                if loc is not None:
+                    root.location = loc
+            rec = {"file": path, "ok": res == {"FINISHED"} and os.path.exists(path),
+                   "kb": round(os.path.getsize(path) / 1024, 1) if os.path.exists(path) else 0,
+                   "objects": [m.name for m in members]}
+            if path.endswith(".glb") and rec["ok"]:
+                rec["summary"] = glb_summary(path)
+            files.append(rec)
+    finally:
+        for o, (h_get, h_render, h_viewport, h_select) in vis.items():
+            o.hide_render, o.hide_viewport, o.hide_select = h_render, h_viewport, h_select
+            o.hide_set(h_get)
     return {"ok": all(f["ok"] for f in files), "preset": preset, "format": fmt, "files": files,
             "warnings": warn}
 

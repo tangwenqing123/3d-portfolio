@@ -18,6 +18,7 @@ import re
 import sys
 
 import bpy
+import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 import _bpyx as bx  # noqa: E402
@@ -56,6 +57,23 @@ PRESETS = {
 
 def _srgb_to_lin(c):
     return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _map_mean(img, channel=0):
+    """Mean of one channel of an image (viewport-display value for material/solid preview)."""
+    if img is None or not img.pixels:
+        return None
+    arr = np.empty(len(img.pixels), dtype=np.float32)
+    img.pixels.foreach_get(arr)
+    return float(arr.reshape(-1, 4)[:, channel].mean())
+
+
+def _map_rgb_mean(img):
+    if img is None or not img.pixels:
+        return None
+    arr = np.empty(len(img.pixels), dtype=np.float32)
+    img.pixels.foreach_get(arr)
+    return tuple(float(x) for x in arr.reshape(-1, 4)[:, :3].mean(0))
 
 
 def classify(path):
@@ -155,6 +173,9 @@ def run(name="M_Material", textures=None, preset=None, color=None, objects=None,
         if "basecolor" in maps:
             n = tex("basecolor", 400, "sRGB")
             nt.links.new(n.outputs["Color"], bsdf.inputs["Base Color"])
+            rgb = _map_rgb_mean(n.image)
+            if rgb:  # Workbench "material" shading and the viewport use this, not the node tree
+                mat.diffuse_color = (*rgb, 1.0)
             if alpha and "opacity" not in maps:
                 nt.links.new(n.outputs["Alpha"], bsdf.inputs["Alpha"])
         if "orm" in maps:
@@ -165,11 +186,17 @@ def run(name="M_Material", textures=None, preset=None, color=None, objects=None,
             nt.links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
             nt.links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
             ao_out = sep.outputs["Red"]
+            mat.roughness = _map_mean(n.image, 1) or mat.roughness
+            mat.metallic = _map_mean(n.image, 2) or mat.metallic
         else:
             if "roughness" in maps:
-                nt.links.new(tex("roughness", 100, "Non-Color").outputs["Color"], bsdf.inputs["Roughness"])
+                rn = tex("roughness", 100, "Non-Color")
+                nt.links.new(rn.outputs["Color"], bsdf.inputs["Roughness"])
+                mat.roughness = _map_mean(rn.image, 0) or mat.roughness
             if "metallic" in maps:
-                nt.links.new(tex("metallic", -100, "Non-Color").outputs["Color"], bsdf.inputs["Metallic"])
+                mn = tex("metallic", -100, "Non-Color")
+                nt.links.new(mn.outputs["Color"], bsdf.inputs["Metallic"])
+                mat.metallic = _map_mean(mn.image, 0) or mat.metallic
             if "ao" in maps:
                 ao_out = tex("ao", 250, "Non-Color").outputs["Color"]
         if ao_out is not None:  # Principled has no AO input: glTF group carries it to export
