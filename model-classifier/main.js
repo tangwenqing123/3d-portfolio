@@ -414,7 +414,7 @@ async function demoClassify(item, upload = null) {
   demoMesh.scale.setScalar(0.01);
   stageHolder.add(demoMesh);
   setStageTag(upload ? `📤 识别上传模型：${upload.name}` : `🧊 样本：${classes[ci].zh} · ${item.split} 集 · ${item.id.slice(0, 12)}…`);
-  await tween(600, k => demoMesh.scale.setScalar(k));
+  await tween(600, k => { if (!alive() || !demoMesh) return; demoMesh.scale.setScalar(k); });
   if (!alive()) return;
   await sleep(300);
   if (!alive()) return;
@@ -428,6 +428,7 @@ async function demoClassify(item, upload = null) {
   const colAttr = demoPoints.geometry.getAttribute('color');
   await Promise.all([
     tween(500, k => {
+      if (!alive() || !demoPoints || !demoMesh) return;
       demoMesh.material.opacity = 1 - k;
       demoPoints.material.opacity = k * 0.95;
     }),
@@ -439,6 +440,7 @@ async function demoClassify(item, upload = null) {
   setStageTag('🔍 特征提取：扫描面掠过点云 …');
   const y0 = bb.min.y - 0.15, y1 = bb.max.y + 0.15;
   await tween(1000, k => {
+    if (!alive() || !demoPoints) return;
     const sy = y0 + (y1 - y0) * k;
     demoPoints.material.opacity = 0.95;
     for (let i = 0; i < posAttr.count; i++) {
@@ -451,7 +453,10 @@ async function demoClassify(item, upload = null) {
 
   // ④ 推断（真实前向）
   setStageTag('🧠 神经网络推断中（逐点特征 → max-pool → 全连接）…');
-  await tween(420, k => { demoPoints.material.size = 0.055 + Math.sin(k * Math.PI) * 0.05; });
+  await tween(420, k => {
+    if (!alive() || !demoPoints) return;
+    demoPoints.material.size = 0.055 + Math.sin(k * Math.PI) * 0.05;
+  });
   await sleep(60);
   const pts1024 = new Float32Array(1024 * 3);
   for (let i = 0; i < 1024; i++) for (let j = 0; j < 3; j++) pts1024[i * 3 + j] = pts2048[(i * 2) * 3 + j];
@@ -473,6 +478,7 @@ async function demoClassify(item, upload = null) {
   setStageTag(`🧠 AI 判断：${classes[best].zh}（置信 ${(res.probs[best] * 100).toFixed(1)}%）`,
     upload ? false : best !== ci);
   await tween(450, k => {
+    if (!alive() || !demoPoints || !demoMesh) return;
     demoPoints.material.opacity = 0.95 * (1 - k);
     demoMesh.visible = true;
     demoMesh.material.opacity = k;
