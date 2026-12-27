@@ -55,3 +55,11 @@ blender-pipeline/generated/**/*.png
 
 # blender-studio-test：试跑过程的中间 .blend 不入库（脚本、贴图、导出与审图入库）
 blender-studio-test/work/*.blend
+
+# ---- 2026-12-27 git 收尾 ----
+# 安全扫描插件的本地状态缓存
+/.mimosa/
+# 仓库根的白膜接单过程目录（blend/渲染/裁图/日志，与 blender-pipeline/generated 同类）
+/work/
+# 规则文件的原地改备份
+.gitignore_bak_*
